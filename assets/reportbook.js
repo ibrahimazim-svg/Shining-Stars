@@ -14,6 +14,7 @@ st.textContent=`.rb2{box-sizing:border-box;width:182mm;height:268mm;margin:0 aut
 .rb2-cov .lg{width:140px;height:140px;border-radius:28px;object-fit:cover;border:3px solid #D6191F}
 .rb2-cov h1{margin:0;font-size:27px;letter-spacing:.04em;color:#D6191F}
 .rb2-cov .tm{font-size:15px;font-weight:600;margin:0}.rb2-cov .dt{margin:0;color:#555}
+.rb2-cov .nm{margin:10px 0 0;font-size:26px;font-weight:700;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
 .rb2-dl{display:grid;grid-template-columns:150px 1fr;width:100%;text-align:start;border:1px solid #e3e3e3;border-radius:10px;overflow:hidden;margin:6px 0 0}
 .rb2-dl b{background:#fdf0f0;padding:7px 12px;border-bottom:1px solid #eee;font-weight:600}
 .rb2-dl span{padding:7px 12px;border-bottom:1px solid #eee;overflow-wrap:anywhere}
@@ -45,14 +46,13 @@ const foot=p=>`<div class="rb2-f"><span>${SCHOOL} · Report Book</span><span dir
 const row=(k,v)=>`<b>${k}</b><span dir="auto">${v==null||v===''?'–':esc(v)}</span>`;
 const place=[s.address,s.island].filter(Boolean).join(', ');
 const p1=`<section class="rb2">${head()}<div class="rb2-b rb2-cov"><img class="lg" src="${LOGO}" alt=""><h1>STUDENT REPORT BOOK</h1><p class="tm">${esc(d.term)}</p><p class="dt">${esc(fdate(d.from))} – ${esc(fdate(d.to))}</p>
-<div class="rb2-dl">${row('Student name',s.name)}${row('ID card number',s.id_card)}${row('Registration no.',s.reg_no)}${row('Class',s.class_name)}${row('Date of birth',s.dob?fdate(s.dob)+' ('+ageOf(s.dob)+')':'')}${row('Gender',s.gender)}${row('Mother',[s.mother_name,s.mother_phone].filter(Boolean).join(' · '))}${row('Father',[s.father_name,s.father_phone].filter(Boolean).join(' · '))}${row('Address',place)}${row('Class teacher',tnameOf(d))}</div></div>${foot(1)}</section>`;
+<p class="nm" dir="auto">${esc(s.name||'')}</p></div>${foot(1)}</section>`;
 const box=(t,v)=>`<div class="rb2-g"><h3>${t}</h3><div class="rb2-box" dir="auto">${esc(v||'')}</div></div>`;
 const shown=its.slice(0,20);
 const p2=`<section class="rb2">${head()}<div class="rb2-b"><div><h3>Attendance</h3><div class="rb2-stats"><div><b>${a.present||0}</b><span>Present</span></div><div><b>${a.late||0}</b><span>Late</span></div><div><b>${a.absent||0}</b><span>Absent</span></div><div><b>${pct==null?'–':pct+'%'}</b><span>Attendance (${days} school days)</span></div></div></div>
 <div><h3>Learning progress · ${done} of ${its.length} skills</h3><ul class="rb2-sk">${shown.map(i=>`<li class="${i.done?'y':''}">${i.done?'✓':'○'} ${esc(i.title)}</li>`).join('')||'<li>No checklist items</li>'}${its.length>shown.length?`<li>+ ${its.length-shown.length} more</li>`:''}</ul></div>
-${d.effort?`<div><h3>Effort</h3><div>${esc(d.effort)}</div></div>`:''}
 ${box('Need to improve',d.next_steps)}${box('Student improvements',sn.improve)}${box('Class teacher comment',d.comment)}
-<div class="rb2-sg"><div><div class="rb2-sl">${sigOn(d)?`<img src="${SIG}" alt="">`:''}</div><b dir="auto">${esc(tnameOf(d))}</b><br>Class teacher</div><div><div class="rb2-sl"></div>Principal</div><div><div class="rb2-sl"></div>Parent</div></div></div>${foot(2)}</section>`;
+<div class="rb2-sg"><div><div class="rb2-sl">${sigOn(d)?`<img src="${SIG}" alt="">`:''}</div><b dir="auto">${esc(tnameOf(d))}</b><br>Class teacher</div></div></div>${foot(2)}</section>`;
 return p1+p2}
 
 function printHtml(h){const o=document.getElementById('pb');if(o)o.remove();const x=document.createElement('div');x.id='pb';x.innerHTML=h;document.body.appendChild(x);
@@ -62,28 +62,28 @@ const lib=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.
 async function libs(){if(!window.html2canvas)await lib('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');if(!window.jspdf)await lib('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js')}
 const fname=s=>String(s||'').replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'-').slice(0,60)||'report';
 let working=false;
-async function makePdf(list,file){if(working)return;working=true;let host;
+async function makePdf(list,file,render){if(working)return;working=true;let host;const per=render?1:2;render=render||pages;
 try{toast('Preparing PDF…');await libs();
-host=document.createElement('div');host.id='rbx';host.innerHTML=list.map(pages).join('');document.body.appendChild(host);
+host=document.createElement('div');host.id='rbx';host.innerHTML=list.map(render).join('');document.body.appendChild(host);
 if(document.fonts&&document.fonts.ready)await document.fonts.ready;
 await Promise.all([...host.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
 const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true}),secs=[...host.querySelectorAll('.rb2')];
-for(let i=0;i<secs.length;i++){if(secs.length>2&&i%2===0)toast('Preparing report '+(i/2+1)+' of '+secs.length/2+'…');
+for(let i=0;i<secs.length;i++){if(secs.length>per&&i%per===0)toast('Preparing '+(i/per+1)+' of '+secs.length/per+'…');
 const c=await window.html2canvas(secs[i],{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
 if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',14,14,182,268,undefined,'FAST')}
 pdf.save(file);toast('Downloaded '+file)}
-catch(e){console.error(e);if(host)host.remove();host=null;if(/PDF tools/.test(String(e&&e.message))){toast('PDF download is not available right now. Opening the print view: choose Save as PDF.',true);printHtml(list.map(pages).join(''))}else toast(errText(e),true)}
+catch(e){console.error(e);if(host)host.remove();host=null;if(/PDF tools/.test(String(e&&e.message))){toast('PDF download is not available right now. Opening the print view: choose Save as PDF.',true);printHtml(list.map(render).join(''))}else toast(errText(e),true)}
 finally{if(host)host.remove();working=false}}
 
 const attOf=(sid,from,to)=>all(()=>sb.from('attendance').select('*').eq('student_id',sid).gte('day',from).lte('day',to).order('day'));
 const snapOf=(s,att)=>{const c=k=>att.filter(a=>a.status===k).length;return{att:{present:c('present'),absent:c('absent'),late:c('late'),marked:att.length},items:S.items.filter(i=>i.active).map(i=>({title:i.title,done:S.marks.some(m=>m.student_id===s.id&&m.item_id===i.id&&m.done)}))}};
 
 function keep(){const d=ui.rbd,f=document.querySelector('#ov form[data-s=rb-save]');if(!d||!f)return;const v=fm(f);
-d.effort=nul(v.effort);d.next_steps=v.next_steps||'';d.comment=v.comment||'';d.snap=Object.assign({},d.snap,{improve:v.improve||'',teacher:(v.tname||'').trim()||TEACHER,sig:v.sig?1:0})}
+d.next_steps=v.next_steps||'';d.comment=v.comment||'';d.snap=Object.assign({},d.snap,{improve:v.improve||'',teacher:(v.tname||'').trim()||TEACHER,sig:v.sig?1:0})}
 function sheetHtml(d){const s=stu(d.sid)||{},a=(d.snap||{}).att||{present:0,late:0,absent:0},its=(d.snap||{}).items||[],done=its.filter(i=>i.done).length,sn=d.snap||{};
 return`<div class="row nw">${av(s.name,'lg')}<div class="fl"><h2 class="wrap" dir="auto" style="font-size:19px">${esc(s.name)}</h2><div class="mut sm">${esc(d.term)} · ${esc(fdate(d.from))} – ${esc(fdate(d.to))}</div><div class="mt2">${d.id?badge('Saved','ok'):badge('Not saved yet','warn')}</div></div></div>
 <div class="grid mt">${kpi('check','Present',(a.present||0)+(a.late||0),'ok',(a.late||0)+' late · '+(a.absent||0)+' absent')}${kpi('list','Skills learned',done+'/'+its.length,'info')}</div>
-<form data-s="rb-save" class="mt" novalidate><label class="f"><span>Effort</span><select name="effort"><option value="">–</option>${['Excellent','Very good','Good','Needs support'].map(e=>`<option ${d.effort===e?'selected':''}>${e}</option>`).join('')}</select></label>
+<form data-s="rb-save" class="mt" novalidate>
 <label class="f"><span>Need to improve</span><textarea name="next_steps" dir="auto" maxlength="450" rows="3">${esc(d.next_steps||'')}</textarea></label>
 <label class="f"><span>Student improvements</span><textarea name="improve" dir="auto" maxlength="450" rows="3">${esc(sn.improve||'')}</textarea></label>
 <label class="f"><span>Class teacher comment</span><textarea name="comment" dir="auto" maxlength="600" rows="4">${esc(d.comment||'')}</textarea></label>
@@ -108,7 +108,7 @@ if(!l.length)return toast('No saved report books for this term',true);
 for(const d of l)if(!d.snap.att)d.snap=Object.assign({},d.snap,snapOf(stu(d.sid),await attOf(d.sid,d.from,d.to)));
 await makePdf(l,'Report-Books-'+fname(ui.rbc||'All-classes')+'-'+fname(T.term)+'.pdf')})},true);
 
-window.RB2={pages,fromRow};
+window.RB2={pages,fromRow,makePdf,printHtml,fname};
 document.addEventListener('submit',e=>{const f=e.target;if(f.dataset.s!=='rb-save')return;e.preventDefault();e.stopImmediatePropagation();
 guard(async()=>{keep();const r=ui.rbd,sn=Object.assign({},r.snap);
 await must(sb.from('report_books').upsert({student_id:r.sid,term:r.term,from_date:r.from,to_date:r.to,effort:nul(r.effort),comment:nul(r.comment),next_steps:nul(r.next_steps),snapshot:sn},{onConflict:'student_id,term'}));
