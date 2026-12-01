@@ -11,7 +11,7 @@ st.textContent=`.rb2{box-sizing:border-box;width:182mm;height:268mm;margin:0 aut
 .rb2-b{flex:1;min-height:0;padding:14px 20px;display:flex;flex-direction:column;gap:9px}
 .rb2-f{display:flex;justify-content:space-between;gap:10px;padding:8px 18px;border-top:2px solid #D6191F;font-size:10.5px;color:#555}
 .rb2-cov{align-items:center;text-align:center;justify-content:center;gap:14px}
-.rb2-cov .lg{width:330px;max-width:84%;height:auto;border:0;border-radius:0;background:none;object-fit:contain}
+.rb2-cov .lg{width:210px;max-width:60%;height:auto;border:0;border-radius:0;background:none;object-fit:contain}
 .rb2-cov h1{margin:0;font-size:27px;letter-spacing:.04em;color:#D6191F}
 .rb2-cov .tm{font-size:15px;font-weight:600;margin:0}.rb2-cov .dt{margin:0;color:#555}
 .rb2-cov .nm{margin:10px 0 0;font-size:26px;font-weight:700;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
@@ -56,6 +56,10 @@ const bufs=await Promise.all(FP[fam].map(p=>fetch('assets/fonts/p/'+p).then(x=>{
 const f=new FontFace(fam,await new Blob(bufs).arrayBuffer());await f.load();document.fonts.add(f)})).catch(e=>{console.error('Dhivehi fonts',e);fontsP=null});
 return fontsP}
 loadFonts();
+/* cover logo: rasterised once (sharp PNG) so every browser's PDF tool shows it whole */
+let COVER='assets/logo.svg';
+const coverP=fetch('assets/logo.svg').then(r=>r.text()).then(t=>new Promise(ok=>{const u=URL.createObjectURL(new Blob([t.replace('width="586" height="552"','width="1400" height="1319"')],{type:'image/svg+xml'})),i=new Image();
+i.onload=()=>{try{const c=document.createElement('canvas');c.width=1400;c.height=1319;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1400,1319);x.drawImage(i,0,0,1400,1319);COVER=c.toDataURL('image/png')}catch(e){console.error(e)}URL.revokeObjectURL(u);ok()};i.onerror=()=>ok();i.src=u})).catch(()=>{});
 const sigOn=d=>{const s=d.snap||{};return s.sig===undefined?!d.id:!!s.sig};
 const tnameOf=d=>{const t=(d.snap||{}).teacher;return !t||t===TEACHER_DV?TEACHER:t};
 const fromRow=r=>({sid:r.student_id,id:r.id,term:r.term,from:r.from_date,to:r.to_date,snap:r.snapshot||{},effort:r.effort,comment:r.comment||'',next_steps:r.next_steps||''});
@@ -68,7 +72,7 @@ const head=p=>`<div class="rb2-h"><img src="${LOGO}" alt=""><div><b>${dv?X.sch:S
 const foot=p=>`<div class="rb2-f"><span>${dv?X.sch+' · '+X.rep:SCHOOL+' · Report Book'}</span><span dir="auto">${esc((dv&&s.name_dv)||s.name||'')}</span><span>${dv?X.pg+' '+p+' / 2':'Page '+p+' of 2'}</span></div>`;
 const row=(k,v)=>`<b>${k}</b><span dir="auto">${v==null||v===''?'–':esc(v)}</span>`;
 const place=[s.address,s.island].filter(Boolean).join(', ');
-const p1=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b rb2-cov"><img class="lg" src="assets/logo.svg" alt=""><h1>${dv?X.sub:'STUDENT REPORT BOOK'}</h1><p class="tm">${esc(tm)}</p><p class="dt">${esc(fd(d.from))} – ${esc(fd(d.to))}</p>
+const p1=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b rb2-cov"><img class="lg" src="${COVER}" alt=""><h1>${dv?X.sub:'STUDENT REPORT BOOK'}</h1><p class="tm">${esc(tm)}</p><p class="dt">${esc(fd(d.from))} – ${esc(fd(d.to))}</p>
 <p class="nm" dir="auto">${esc((dv&&s.name_dv)||s.name||'')}</p></div>${foot(1)}</section>`;
 const box=(t,v)=>`<div class="rb2-g"><h3>${t}</h3><div class="rb2-box" dir="auto">${esc(v||'')}</div></div>`;
 const shown=its.slice(0,20);
@@ -76,7 +80,7 @@ const p2=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b">${box(dv?X.
 <div class="rb2-sg"><div><div class="rb2-sl">${sigOn(d)?`<img src="${SIG}" alt="">`:''}</div><b dir="auto">${esc(tnameOf(d))}</b><br>${dv?X.ct:'Class teacher'}</div></div></div>${foot(2)}</section>`;
 return p1+p2}
 
-async function printHtml(h){await loadFonts();const o=document.getElementById('pb');if(o)o.remove();const x=document.createElement('div');x.id='pb';x.innerHTML=h;document.body.appendChild(x);
+async function printHtml(h){await loadFonts();await coverP;const o=document.getElementById('pb');if(o)o.remove();const x=document.createElement('div');x.id='pb';x.innerHTML=h;document.body.appendChild(x);
 Promise.all([...x.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>setTimeout(()=>window.print(),80))}
 
 const lib=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Could not load the PDF tools. Check your internet connection and try again.'));document.head.appendChild(s)});
@@ -84,7 +88,7 @@ async function libs(){if(!window.html2canvas)await lib('https://cdn.jsdelivr.net
 const fname=s=>String(s||'').replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'-').slice(0,60)||'report';
 let working=false;
 async function makePdf(list,file,render){if(working)return;working=true;let host;const per=render?1:2;render=render||pages;
-try{toast('Preparing PDF…');await libs();
+try{toast('Preparing PDF…');await libs();await coverP;
 host=document.createElement('div');host.id='rbx';host.innerHTML=list.map(render).join('');document.body.appendChild(host);
 await loadFonts();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
 await Promise.all([...host.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
