@@ -1,6 +1,6 @@
 /* Report book v2: 2-page report (cover + progress), class teacher fields, signature, header/footer, PDF download (single and all). Loaded after books.js. */
 (function(){
-const SCHOOL='Shining Stars Pre-school',TEACHER='Aminath Wasma',SIG='assets/sig.png';
+const SCHOOL='Shining Stars Pre-school',TEACHER='Aminath Wasma',TEACHER_DV='އާމިނަތު ވަސްމާ',SIG='assets/sig.png';
 const st=document.createElement('style');
 st.textContent=`.rb2{box-sizing:border-box;width:182mm;height:268mm;margin:0 auto;background:#fff;color:#1a1a1a;font:12px/1.45 'Public Sans','Noto Sans Thaana',system-ui,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden;border:2px solid #D6191F;border-radius:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rb2 *{box-sizing:border-box}
@@ -30,29 +30,44 @@ st.textContent=`.rb2{box-sizing:border-box;width:182mm;height:268mm;margin:0 aut
 .rb2-sg>div{flex:1;text-align:center;font-size:11px}
 .rb2-sl{height:48px;border-bottom:1px solid #111;display:flex;align-items:flex-end;justify-content:center;margin-bottom:3px}
 .rb2-sl img{height:46px;max-width:100%;object-fit:contain}
+@font-face{font-family:'MV Elaaf';src:url('assets/fonts/MV_Elaaf_Normal.woff') format('woff');font-display:swap}
+@font-face{font-family:'MV Waheed';src:url('assets/fonts/MV_Waheed.woff') format('woff');font-display:swap}
+.rb2.dv{direction:rtl;font:15px/1.65 'MV Elaaf','Noto Sans Thaana',sans-serif;font-synthesis:none}
+.rb2.dv h3,.rb2.dv .rb2-h b,.rb2.dv h1,.rb2.dv .nm,.rb2.dv .tm,.rb2.dv .rb2-stats b+span{font-family:'MV Waheed','MV Elaaf',sans-serif;font-weight:400;letter-spacing:0;text-transform:none}
+.rb2.dv h3{font-size:18px}.rb2.dv .rb2-h b{font-size:23px}.rb2.dv .rb2-h span,.rb2.dv .rb2-h .r{font-size:14.5px}
+.rb2.dv .rb2-cov h1{font-size:40px}.rb2.dv .rb2-cov .tm{font-size:24px}.rb2.dv .rb2-cov .dt{font-size:17px}.rb2.dv .rb2-cov .nm{font-size:40px;font-weight:400}
+.rb2.dv .rb2-box{font-size:16.5px;line-height:1.75}.rb2.dv .rb2-sk{font-size:14px}.rb2.dv .rb2-stats span{font-size:14px}.rb2.dv .rb2-stats b{font-size:20px}.rb2.dv .rb2-f{font-size:13.5px}.rb2.dv .rb2-sg>div{font-size:15px}
+.rb2.dv .rb2-sg b,.rb2.dv .rb2-stats b{font-weight:400}
+@page{size:A4;margin:14mm}
 #rbx{position:fixed;left:-10000px;top:0;width:182mm}
 @media print{.rb2{break-after:page;page-break-after:always;border-radius:0}.rb2:last-child{break-after:auto;page-break-after:auto}}`;
 document.head.appendChild(st);
 
+const MON=['ޖެނުއަރީ','ފެބްރުއަރީ','މާރިޗު','އޭޕްރިލް','މެއި','ޖޫން','ޖުލައި','އޯގަސްޓް','ސެޕްޓެމްބަރު','އޮކްޓޯބަރު','ނޮވެމްބަރު','ޑިސެމްބަރު'];
+const dvDate=v=>{if(!v)return'–';const [y,m,d]=String(v).slice(0,10).split('-').map(Number);return d+' '+MON[m-1]+' '+y};
+const dvTerm=t=>{const m=/^Term\s*(\d+)\s*(\d{4})?/i.exec(t||'');return m?'ޓާމް '+m[1]+(m[2]?' '+m[2]:''):t};
+const DV={sch:'ޝައިނިންގ ސްޓާޒް ޕްރީ ސްކޫލް',sub:'ދަރިވަރުގެ ރިޕޯޓް ބުކް',att:'ހާޒިރީ',pr:'ހާޒިރު',la:'ލަސްވި',ab:'ނުހާޒިރު',days:'ސްކޫލް ދުވަސް',lp:'ދަސްކުރުމުގެ ކުރިއެރުން',sk:'ހުނަރު',none:'ޗެކްލިސްޓް ނެތް',more:'އިތުރު',imp:'އިތުރަށް މަސައްކަތް ކޮށްލަންވީ ބައިތައް',won:'ދަރިވަރުގެ ކާމިޔާބީ',cm:'ކުލާސް ޓީޗަރުގެ ކޮމެންޓް',ct:'ކުލާސް ޓީޗަރު',pg:'ސަފްޙާ',rep:'ރިޕޯޓް ބުކް'};
+const isDv=d=>(d.snap||{}).lang==='dv';
 const sigOn=d=>{const s=d.snap||{};return s.sig===undefined?!d.id:!!s.sig};
-const tnameOf=d=>((d.snap||{}).teacher||TEACHER);
+const tnameOf=d=>((d.snap||{}).teacher||(isDv(d)?TEACHER_DV:TEACHER));
 const fromRow=r=>({sid:r.student_id,id:r.id,term:r.term,from:r.from_date,to:r.to_date,snap:r.snapshot||{},effort:r.effort,comment:r.comment||'',next_steps:r.next_steps||''});
 
 function pages(d){
 const sn=d.snap||{},s=Object.assign({},sn,stu(d.sid)||{}),a=sn.att||{},its=sn.items||[],done=its.filter(i=>i.done).length;
 const to=d.to<today()?d.to:today(),days=CAL.count(d.from,to),pct=a.marked?Math.round(((a.present||0)+(a.late||0))/a.marked*100):null;
-const head=p=>`<div class="rb2-h"><img src="${LOGO}" alt=""><div><b>${SCHOOL}</b><span>Student Report Book</span></div><div class="r">${esc(d.term)}<br>${esc(fdate(d.from))} – ${esc(fdate(d.to))}</div></div>`;
-const foot=p=>`<div class="rb2-f"><span>${SCHOOL} · Report Book</span><span dir="auto">${esc(s.name||'')}</span><span>Page ${p} of 2</span></div>`;
+const dv=isDv(d),X=dv?DV:null,fd=dv?dvDate:fdate,tm=dv?dvTerm(d.term):d.term,cl=dv?' dv':'',dr=dv?' dir="rtl"':'';
+const head=p=>`<div class="rb2-h"><img src="${LOGO}" alt=""><div><b>${dv?X.sch:SCHOOL}</b><span>${dv?X.sub:'Student Report Book'}</span></div><div class="r">${esc(tm)}<br>${esc(fd(d.from))} – ${esc(fd(d.to))}</div></div>`;
+const foot=p=>`<div class="rb2-f"><span>${dv?X.sch+' · '+X.rep:SCHOOL+' · Report Book'}</span><span dir="auto">${esc(s.name||'')}</span><span>${dv?X.pg+' '+p+' / 2':'Page '+p+' of 2'}</span></div>`;
 const row=(k,v)=>`<b>${k}</b><span dir="auto">${v==null||v===''?'–':esc(v)}</span>`;
 const place=[s.address,s.island].filter(Boolean).join(', ');
-const p1=`<section class="rb2">${head()}<div class="rb2-b rb2-cov"><img class="lg" src="${LOGO}" alt=""><h1>STUDENT REPORT BOOK</h1><p class="tm">${esc(d.term)}</p><p class="dt">${esc(fdate(d.from))} – ${esc(fdate(d.to))}</p>
+const p1=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b rb2-cov"><img class="lg" src="${LOGO}" alt=""><h1>${dv?X.sub:'STUDENT REPORT BOOK'}</h1><p class="tm">${esc(tm)}</p><p class="dt">${esc(fd(d.from))} – ${esc(fd(d.to))}</p>
 <p class="nm" dir="auto">${esc(s.name||'')}</p></div>${foot(1)}</section>`;
 const box=(t,v)=>`<div class="rb2-g"><h3>${t}</h3><div class="rb2-box" dir="auto">${esc(v||'')}</div></div>`;
 const shown=its.slice(0,20);
-const p2=`<section class="rb2">${head()}<div class="rb2-b"><div><h3>Attendance</h3><div class="rb2-stats"><div><b>${a.present||0}</b><span>Present</span></div><div><b>${a.late||0}</b><span>Late</span></div><div><b>${a.absent||0}</b><span>Absent</span></div><div><b>${pct==null?'–':pct+'%'}</b><span>Attendance (${days} school days)</span></div></div></div>
-<div><h3>Learning progress · ${done} of ${its.length} skills</h3><ul class="rb2-sk">${shown.map(i=>`<li class="${i.done?'y':''}">${i.done?'✓':'○'} ${esc(i.title)}</li>`).join('')||'<li>No checklist items</li>'}${its.length>shown.length?`<li>+ ${its.length-shown.length} more</li>`:''}</ul></div>
-${box('Need to improve',d.next_steps)}${box('Student improvements',sn.improve)}${box('Class teacher comment',d.comment)}
-<div class="rb2-sg"><div><div class="rb2-sl">${sigOn(d)?`<img src="${SIG}" alt="">`:''}</div><b dir="auto">${esc(tnameOf(d))}</b><br>Class teacher</div></div></div>${foot(2)}</section>`;
+const p2=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b"><div><h3>${dv?X.att:'Attendance'}</h3><div class="rb2-stats"><div><b>${a.present||0}</b><span>${dv?X.pr:'Present'}</span></div><div><b>${a.late||0}</b><span>${dv?X.la:'Late'}</span></div><div><b>${a.absent||0}</b><span>${dv?X.ab:'Absent'}</span></div><div><b>${pct==null?'–':pct+'%'}</b><span>${dv?X.att+' ('+days+' '+X.days+')':'Attendance ('+days+' school days)'}</span></div></div></div>
+<div><h3>${dv?X.lp+' · '+done+' / '+its.length+' '+X.sk:'Learning progress · '+done+' of '+its.length+' skills'}</h3><ul class="rb2-sk">${shown.map(i=>`<li dir="auto" class="${i.done?'y':''}">${i.done?'✓':'○'} ${esc(i.title)}</li>`).join('')||'<li>'+(dv?X.none:'No checklist items')+'</li>'}${its.length>shown.length?`<li>+ ${its.length-shown.length} ${dv?X.more:'more'}</li>`:''}</ul></div>
+${box(dv?X.imp:'Need to improve',d.next_steps)}${box(dv?X.won:'Student improvements',sn.improve)}${box(dv?X.cm:'Class teacher comment',d.comment)}
+<div class="rb2-sg"><div><div class="rb2-sl">${sigOn(d)?`<img src="${SIG}" alt="">`:''}</div><b dir="auto">${esc(tnameOf(d))}</b><br>${dv?X.ct:'Class teacher'}</div></div></div>${foot(2)}</section>`;
 return p1+p2}
 
 function printHtml(h){const o=document.getElementById('pb');if(o)o.remove();const x=document.createElement('div');x.id='pb';x.innerHTML=h;document.body.appendChild(x);
@@ -65,7 +80,7 @@ let working=false;
 async function makePdf(list,file,render){if(working)return;working=true;let host;const per=render?1:2;render=render||pages;
 try{toast('Preparing PDF…');await libs();
 host=document.createElement('div');host.id='rbx';host.innerHTML=list.map(render).join('');document.body.appendChild(host);
-if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+if(document.fonts){try{await Promise.all([document.fonts.load("20px 'MV Elaaf'",'ހ'),document.fonts.load("20px 'MV Waheed'",'ހ')])}catch(_){}await document.fonts.ready}
 await Promise.all([...host.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
 const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true}),secs=[...host.querySelectorAll('.rb2')];
 for(let i=0;i<secs.length;i++){if(secs.length>per&&i%per===0)toast('Preparing '+(i/per+1)+' of '+secs.length/per+'…');
@@ -79,14 +94,15 @@ const attOf=(sid,from,to)=>all(()=>sb.from('attendance').select('*').eq('student
 const snapOf=(s,att)=>{const c=k=>att.filter(a=>a.status===k).length;return{att:{present:c('present'),absent:c('absent'),late:c('late'),marked:att.length},items:S.items.filter(i=>i.active).map(i=>({title:i.title,done:S.marks.some(m=>m.student_id===s.id&&m.item_id===i.id&&m.done)}))}};
 
 function keep(){const d=ui.rbd,f=document.querySelector('#ov form[data-s=rb-save]');if(!d||!f)return;const v=fm(f);
-d.next_steps=v.next_steps||'';d.comment=v.comment||'';d.snap=Object.assign({},d.snap,{improve:v.improve||'',teacher:(v.tname||'').trim()||TEACHER,sig:v.sig?1:0})}
-function sheetHtml(d){const s=stu(d.sid)||{},a=(d.snap||{}).att||{present:0,late:0,absent:0},its=(d.snap||{}).items||[],done=its.filter(i=>i.done).length,sn=d.snap||{};
+d.next_steps=v.next_steps||'';d.comment=v.comment||'';d.snap=Object.assign({},d.snap,{improve:v.improve||'',teacher:(v.tname||'').trim()||TEACHER,sig:v.sig?1:0,lang:v.lang==='dv'?'dv':'en'})}
+function sheetHtml(d){const s=stu(d.sid)||{},a=(d.snap||{}).att||{present:0,late:0,absent:0},its=(d.snap||{}).items||[],done=its.filter(i=>i.done).length,sn=d.snap||{},dvOn=isDv(d);
 return`<div class="row nw">${av(s.name,'lg')}<div class="fl"><h2 class="wrap" dir="auto" style="font-size:19px">${esc(s.name)}</h2><div class="mut sm">${esc(d.term)} · ${esc(fdate(d.from))} – ${esc(fdate(d.to))}</div><div class="mt2">${d.id?badge('Saved','ok'):badge('Not saved yet','warn')}</div></div></div>
 <div class="grid mt">${kpi('check','Present',(a.present||0)+(a.late||0),'ok',(a.late||0)+' late · '+(a.absent||0)+' absent')}${kpi('list','Skills learned',done+'/'+its.length,'info')}</div>
 <form data-s="rb-save" class="mt" novalidate>
-<label class="f"><span>Need to improve</span><textarea name="next_steps" dir="auto" maxlength="450" rows="3">${esc(d.next_steps||'')}</textarea></label>
-<label class="f"><span>Student improvements</span><textarea name="improve" dir="auto" maxlength="450" rows="3">${esc(sn.improve||'')}</textarea></label>
-<label class="f"><span>Class teacher comment</span><textarea name="comment" dir="auto" maxlength="600" rows="4">${esc(d.comment||'')}</textarea></label>
+<label class="f"><span>Report book language</span><select name="lang" data-i="rblang"><option value="en" ${dvOn?'':'selected'}>English</option><option value="dv" ${dvOn?'selected':''}>ދިވެހި (Dhivehi)</option></select></label>
+<label class="f"><span>Need to improve${dvOn?' · '+DV.imp:''}</span><textarea name="next_steps" dir="auto" ${dvOn?'style="font-family:\'MV Elaaf\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(d.next_steps||'')}</textarea></label>
+<label class="f"><span>Student improvements${dvOn?' · '+DV.won:''}</span><textarea name="improve" dir="auto" ${dvOn?'style="font-family:\'MV Elaaf\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(sn.improve||'')}</textarea></label>
+<label class="f"><span>Class teacher comment${dvOn?' · '+DV.cm:''}</span><textarea name="comment" dir="auto" ${dvOn?'style="font-family:\'MV Elaaf\',sans-serif;font-size:17px"':''} maxlength="600" rows="4">${esc(d.comment||'')}</textarea></label>
 <label class="f"><span>Class teacher</span><input name="tname" dir="auto" maxlength="80" value="${esc(tnameOf(d))}"></label>
 <label class="row nw" style="gap:10px;margin-bottom:14px"><input type="checkbox" name="sig" value="1" ${sigOn(d)?'checked':''} style="width:auto;min-height:0"><span>Add teacher signature (${TEACHER})</span></label>
 <div class="row"><button class="btn p fl">Save</button><button type="button" class="btn fl" data-a="rb2-dl">${ic('download',16)} Download PDF</button></div>
@@ -108,6 +124,8 @@ if(!l.length)return toast('No saved report books for this term',true);
 for(const d of l)if(!d.snap.att)d.snap=Object.assign({},d.snap,snapOf(stu(d.sid),await attOf(d.sid,d.from,d.to)));
 await makePdf(l,'Report-Books-'+fname(ui.rbc||'All-classes')+'-'+fname(T.term)+'.pdf')})},true);
 
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.i!=='rblang'||!ui.rbd)return;e.stopImmediatePropagation();const d=ui.rbd,old=tnameOf(d);keep();const dv=d.snap.lang==='dv';
+if(old===TEACHER||old===TEACHER_DV)d.snap.teacher=dv?TEACHER_DV:TEACHER;closeSheet();_os(sheetHtml(d))},true);
 window.RB2={pages,fromRow,makePdf,printHtml,fname};
 document.addEventListener('submit',e=>{const f=e.target;if(f.dataset.s!=='rb-save')return;e.preventDefault();e.stopImmediatePropagation();
 guard(async()=>{keep();const r=ui.rbd,sn=Object.assign({},r.snap);
