@@ -30,7 +30,7 @@ st.textContent=`.rb2{box-sizing:border-box;width:182mm;height:268mm;margin:0 aut
 .rb2-sg>div{flex:1;text-align:center;font-size:11px}
 .rb2-sl{height:48px;border-bottom:1px solid #111;display:flex;align-items:flex-end;justify-content:center;margin-bottom:3px}
 .rb2-sl img{height:46px;max-width:100%;object-fit:contain}
-.rb2.dv{direction:rtl;font:15px/1.65 'Faruma','Noto Sans Thaana',sans-serif;font-synthesis:none}
+.rb2.dv{direction:rtl;font:15px/1.65 'Faruma','Noto Sans Thaana',sans-serif;font-synthesis:none;word-spacing:.35em}
 .rb2.dv .rb2-h b,.rb2.dv h1,.rb2.dv .nm,.rb2.dv .tm,.rb2.dv .rb2-stats b+span{font-family:'MV Waheed','Faruma',sans-serif;font-weight:400;letter-spacing:0;text-transform:none}
 .rb2.dv h3{font-family:'Faruma','Noto Sans Thaana',sans-serif;font-weight:400;letter-spacing:0;text-transform:none;font-size:19px}.rb2.dv .rb2-h b{font-size:23px}.rb2.dv .rb2-h span,.rb2.dv .rb2-h .r{font-size:14.5px}
 .rb2.dv .rb2-cov h1{font-size:40px}.rb2.dv .rb2-cov .tm{font-size:24px}.rb2.dv .rb2-cov .dt{font-size:17px}.rb2.dv .rb2-cov .nm{font-size:40px;font-weight:400}
