@@ -43,8 +43,8 @@ AUDG.salaries=/^salaries/;AUDG.reports=/^report_books/;
 const repOf=(sid,term)=>S.reports.find(r=>r.student_id===sid&&r.term===term);
 const salOf=(uid,m)=>S.sal.find(x=>x.teacher_user===uid&&x.month===m);
 const net=x=>Number(x.basic||0)+Number(x.allowance||0)-Number(x.deductions||0);
-const rbTerm=(y,k)=>{const r={1:['01-01','04-30'],2:['05-01','08-31'],3:['09-01','12-31']}[k];return{term:`Term ${k} ${y}`,from:`${y}-${r[0]}`,to:`${y}-${r[1]}`}};
-const rbDef=()=>{const n=new Date(),m=n.getMonth();return rbTerm(n.getFullYear(),m<4?1:m<8?2:3)};
+const rbPresets=()=>CAL.TERMS.map(t=>({term:t.name,from:t.from,to:t.to}));
+const rbDef=()=>{const p=rbPresets(),td=today(),c=CAL.term(td);return p.find(x=>c&&x.term===c.name)||p.filter(x=>x.from<=td).pop()||p[0]};
 const attOf=(sid,from,to)=>all(()=>sb.from('attendance').select('*').eq('student_id',sid).gte('day',from).lte('day',to).order('day'));
 function mkSnap(s,att){const c=k=>att.filter(a=>a.status===k).length;
 return{name:s.name,reg_no:s.reg_no,class_name:s.class_name,dob:s.dob,att:{present:c('present'),absent:c('absent'),late:c('late'),marked:att.length},items:S.items.filter(i=>i.active).map(i=>({title:i.title,done:S.marks.some(m=>m.student_id===s.id&&m.item_id===i.id&&m.done)}))}}
@@ -52,7 +52,7 @@ function printHtml(h){const o=$('pb');if(o)o.remove();const d=document.createEle
 function rbHtml(x){const s=x.snap||{},a=s.att||{},its=s.items||[],done=its.filter(i=>i.done).length,pct=a.marked?Math.round(((a.present||0)+(a.late||0))/a.marked*100):null;
 return`<section class="rb-page"><header><img src="${LOGO}" alt=""><div><h1>Shining Stars Pre-school</h1><p>Report book · ${esc(x.term)}</p><p class="rbs">${esc(fdate(x.from_date))} – ${esc(fdate(x.to_date))}</p></div></header>
 <table class="rbt"><tr><th>Student</th><td dir="auto">${esc(s.name)}</td><th>Reg. no.</th><td>${esc(s.reg_no||'–')}</td></tr><tr><th>Class</th><td>${esc(s.class_name||'–')}</td><th>Age</th><td>${s.dob?esc(ageOf(s.dob)):'–'}</td></tr></table>
-<h2>Attendance</h2><table class="rbt"><tr><th>Present</th><td>${a.present||0}</td><th>Late</th><td>${a.late||0}</td><th>Absent</th><td>${a.absent||0}</td><th>Days marked</th><td>${a.marked||0}${pct==null?'':` (${pct}%)`}</td></tr></table>
+<h2>Attendance</h2><table class="rbt"><tr><th>Present</th><td>${a.present||0}</td><th>Late</th><td>${a.late||0}</td><th>Absent</th><td>${a.absent||0}</td><th>School days</th><td>${CAL.count(x.from_date,x.to_date<today()?x.to_date:today())}</td><th>Days marked</th><td>${a.marked||0}${pct==null?'':` (${pct}%)`}</td></tr></table>
 <h2>Learning progress <small>${done} of ${its.length}</small></h2><ul class="rbk">${its.map(i=>`<li class="${i.done?'y':''}"><b>${i.done?'✓':'○'}</b>${esc(i.title)}</li>`).join('')||'<li>No checklist items</li>'}</ul>
 ${x.effort?`<h2>Effort</h2><p>${esc(x.effort)}</p>`:''}${x.comment?`<h2>Teacher’s comment</h2><p class="rbc" dir="auto">${esc(x.comment)}</p>`:''}${x.next_steps?`<h2>Next steps</h2><p class="rbc" dir="auto">${esc(x.next_steps)}</p>`:''}
 <footer><div><i></i>Class teacher${s.teacher?': '+esc(s.teacher):''}</div><div><i></i>Principal</div><div><i></i>Parent</div></footer></section>`}
@@ -64,10 +64,10 @@ function rbClass(){return active().filter(s=>!ui.rbc||s.class_name===ui.rbc)}
 function rbList(){const q=(ui.rbq||'').trim().toLowerCase(),l=rbClass().filter(s=>!q||s.name.toLowerCase().includes(q)||String(s.reg_no||'').toLowerCase().includes(q));return l.length?l.map(rbRow).join(''):empty('users','No students')}
 function vReports(){
 if(!ui.rb)ui.rb=rbDef();
-const t=ui.rb,y=new Date().getFullYear(),pre=[];[y,y-1].forEach(yy=>[1,2,3].forEach(k=>pre.push(rbTerm(yy,k))));
+const t=ui.rb,pre=rbPresets();
 const cl=[...new Set(active().map(s=>s.class_name).filter(Boolean))].sort(),saved=rbClass().filter(s=>repOf(s.id,t.term)).length;
 return head('Report books','Generate, save and print each child’s report')+
-`<div class="card"><label class="f"><span>Term</span><select data-i="rbpre">${pre.map(p=>`<option value="${esc(p.term)}" ${p.term===t.term?'selected':''}>${esc(p.term)}</option>`).join('')}</select></label><div class="g2"><label class="f" style="margin:0"><span>From</span><input type="date" data-i="rbfrom" value="${t.from}"></label><label class="f" style="margin:0"><span>To</span><input type="date" data-i="rbto" value="${t.to}"></label></div><p class="xs mut mt2">Attendance is counted between these dates. Learning progress comes from the Checklist.</p></div>
+`<div class="card"><label class="f"><span>Term</span><select data-i="rbpre">${pre.map(p=>`<option value="${esc(p.term)}" ${p.term===t.term?'selected':''}>${esc(p.term)}</option>`).join('')}</select></label><div class="g2"><label class="f" style="margin:0"><span>From</span><input type="date" data-i="rbfrom" value="${t.from}"></label><label class="f" style="margin:0"><span>To</span><input type="date" data-i="rbto" value="${t.to}"></label></div><p class="xs mut mt2">Terms follow the Ministry of Education academic calendar. Attendance is counted between these dates; learning progress comes from the Checklist.</p></div>
 <div class="grid">${kpi('ok','Saved',saved,'ok','of '+rbClass().length)}${kpi('list','Checklist items',S.items.filter(i=>i.active).length,'info')}</div>
 <div class="srch">${ic('search',18)}<input data-i="rbq" type="search" placeholder="Search student" value="${esc(ui.rbq||'')}" aria-label="Search students"></div>
 <div class="row nw mt2"><select data-i="rbc" class="fl" aria-label="Class"><option value="">All classes</option>${cl.map(x=>`<option ${ui.rbc===x?'selected':''} value="${esc(x)}">${esc(x)}</option>`).join('')}</select><button class="btn" data-a="rb-printall" ${saved?'':'disabled'}>${ic('file',16)} Print all (${saved})</button></div>
@@ -131,7 +131,7 @@ if(a==='exp-sal'){const m=ui.month;return download(`salaries-${m}.csv`,csv([['Te
 });
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.i==='rbq'){ui.rbq=t.value;const l=$('rblist');if(l)l.innerHTML=rbList()}});
 document.addEventListener('change',e=>{const t=e.target,i=t.dataset&&t.dataset.i;if(!i||i.slice(0,2)!=='rb')return;
-if(i==='rbpre'){const [,k,y]=t.value.match(/^Term (\d) (\d{4})$/)||[];if(k)ui.rb=rbTerm(+y,+k)}
+if(i==='rbpre'){const p=rbPresets().find(x=>x.term===t.value);if(p)ui.rb=p}
 if(i==='rbfrom'||i==='rbto'){const f=i==='rbfrom'?t.value:ui.rb.from,to=i==='rbto'?t.value:ui.rb.to;if(!f||!to)return;if(f>to){toast('The start date must be before the end date',true);return redraw()}ui.rb=Object.assign({},ui.rb,{from:f,to})}
 if(i==='rbc')ui.rbc=t.value;
 redraw()});
