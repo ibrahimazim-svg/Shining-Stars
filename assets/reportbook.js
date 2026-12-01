@@ -36,6 +36,7 @@ st.textContent=`.rb2{box-sizing:border-box;width:182mm;height:268mm;margin:0 aut
 .rb2.dv .rb2-cov h1{font-size:40px}.rb2.dv .rb2-cov .tm{font-size:24px}.rb2.dv .rb2-cov .dt{font-size:17px}.rb2.dv .rb2-cov .nm{font-size:40px;font-weight:400}
 .rb2.dv .rb2-box{font-size:16.5px;line-height:1.75}.rb2.dv .rb2-sk{font-size:14px}.rb2.dv .rb2-stats span{font-size:14px}.rb2.dv .rb2-stats b{font-size:20px}.rb2.dv .rb2-f{font-size:13.5px}.rb2.dv .rb2-sg>div{font-size:15px}
 .rb2.dv .rb2-sg b,.rb2.dv .rb2-stats b{font-weight:400}
+.rb2.dv.p2,.rb2.dv.p2 *{letter-spacing:.07em!important}
 @page{size:A4;margin:14mm}
 #rbx{position:fixed;left:-10000px;top:0;width:182mm}
 @media print{.rb2{break-after:page;page-break-after:always;border-radius:0}.rb2:last-child{break-after:auto;page-break-after:auto}}`;
@@ -76,7 +77,7 @@ const p1=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b rb2-cov"><im
 <p class="nm" dir="auto">${esc((dv&&s.name_dv)||s.name||'')}</p></div>${foot(1)}</section>`;
 const box=(t,v)=>`<div class="rb2-g"><h3>${t}</h3><div class="rb2-box" dir="auto">${esc(v||'')}</div></div>`;
 const shown=its.slice(0,20);
-const p2=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b">${box(dv?X.imp:'Need to improve',d.next_steps)}${box(dv?X.won:'Student improvements',sn.improve)}${box(dv?X.cm:'Class teacher comment',d.comment)}
+const p2=`<section class="rb2${cl}${dv?' p2':''}"${dr}>${head()}<div class="rb2-b">${box(dv?X.imp:'Need to improve',d.next_steps)}${box(dv?X.won:'Student improvements',sn.improve)}${box(dv?X.cm:'Class teacher comment',d.comment)}
 <div class="rb2-sg"><div><div class="rb2-sl">${sigOn(d)?`<img src="${SIG}" alt="">`:''}</div><b dir="auto">${esc(tnameOf(d))}</b><br>${dv?X.ct:'Class teacher'}</div></div></div>${foot(2)}</section>`;
 return p1+p2}
 
