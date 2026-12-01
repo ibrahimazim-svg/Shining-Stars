@@ -4,7 +4,7 @@ const THAANA=/[ހ-޿]/;
 let pending=null,timer=0;
 const _sf=stuForm;
 stuForm=function(s){let h=_sf(s);s=s||{};
-const f=`<label class="f"><span>Student name in Dhivehi * · ދަރިވަރުގެ ނަން</span><input name="name_dv" dir="rtl" lang="dv" maxlength="120" value="${esc(s.name_dv||'')}" required placeholder="ދަރިވަރުގެ ނަން ޖަހާ" style="font-size:17px;font-family:'Noto Sans Thaana','MV Elaaf',sans-serif"></label>`;
+const f=`<label class="f"><span>Student name in Dhivehi * · ދަރިވަރުގެ ނަން</span><input name="name_dv" dir="rtl" lang="dv" maxlength="120" value="${esc(s.name_dv||'')}" required placeholder="ދަރިވަރުގެ ނަން ޖަހާ" style="font-size:17px;font-family:'Noto Sans Thaana','Faruma',sans-serif"></label>`;
 const i=h.indexOf('name="name"');if(i<0)return h;const j=h.indexOf('</label>',i);return j<0?h:h.slice(0,j+8)+f+h.slice(j+8)};
 document.addEventListener('submit',e=>{const f=e.target;if(!f||f.dataset.s!=='stu-save')return;
 const v=((f.elements.name_dv||{}).value||'').trim();

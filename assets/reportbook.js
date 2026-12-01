@@ -11,7 +11,7 @@ st.textContent=`.rb2{box-sizing:border-box;width:182mm;height:268mm;margin:0 aut
 .rb2-b{flex:1;min-height:0;padding:14px 20px;display:flex;flex-direction:column;gap:9px}
 .rb2-f{display:flex;justify-content:space-between;gap:10px;padding:8px 18px;border-top:2px solid #D6191F;font-size:10.5px;color:#555}
 .rb2-cov{align-items:center;text-align:center;justify-content:center;gap:14px}
-.rb2-cov .lg{width:140px;height:140px;border-radius:28px;object-fit:cover;border:3px solid #D6191F}
+.rb2-cov .lg{width:300px;max-width:80%;height:auto;border:0;border-radius:0;background:none;object-fit:contain}
 .rb2-cov h1{margin:0;font-size:27px;letter-spacing:.04em;color:#D6191F}
 .rb2-cov .tm{font-size:15px;font-weight:600;margin:0}.rb2-cov .dt{margin:0;color:#555}
 .rb2-cov .nm{margin:10px 0 0;font-size:26px;font-weight:700;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
@@ -30,9 +30,9 @@ st.textContent=`.rb2{box-sizing:border-box;width:182mm;height:268mm;margin:0 aut
 .rb2-sg>div{flex:1;text-align:center;font-size:11px}
 .rb2-sl{height:48px;border-bottom:1px solid #111;display:flex;align-items:flex-end;justify-content:center;margin-bottom:3px}
 .rb2-sl img{height:46px;max-width:100%;object-fit:contain}
-.rb2.dv{direction:rtl;font:15px/1.65 'MV Elaaf','Noto Sans Thaana',sans-serif;font-synthesis:none}
-.rb2.dv h3,.rb2.dv .rb2-h b,.rb2.dv h1,.rb2.dv .nm,.rb2.dv .tm,.rb2.dv .rb2-stats b+span{font-family:'MV Waheed','MV Elaaf',sans-serif;font-weight:400;letter-spacing:0;text-transform:none}
-.rb2.dv h3{font-size:18px}.rb2.dv .rb2-h b{font-size:23px}.rb2.dv .rb2-h span,.rb2.dv .rb2-h .r{font-size:14.5px}
+.rb2.dv{direction:rtl;font:15px/1.65 'Faruma','Noto Sans Thaana',sans-serif;font-synthesis:none}
+.rb2.dv .rb2-h b,.rb2.dv h1,.rb2.dv .nm,.rb2.dv .tm,.rb2.dv .rb2-stats b+span{font-family:'MV Waheed','Faruma',sans-serif;font-weight:400;letter-spacing:0;text-transform:none}
+.rb2.dv h3{font-family:'Faruma','Noto Sans Thaana',sans-serif;font-weight:400;letter-spacing:0;text-transform:none;font-size:19px}.rb2.dv .rb2-h b{font-size:23px}.rb2.dv .rb2-h span,.rb2.dv .rb2-h .r{font-size:14.5px}
 .rb2.dv .rb2-cov h1{font-size:40px}.rb2.dv .rb2-cov .tm{font-size:24px}.rb2.dv .rb2-cov .dt{font-size:17px}.rb2.dv .rb2-cov .nm{font-size:40px;font-weight:400}
 .rb2.dv .rb2-box{font-size:16.5px;line-height:1.75}.rb2.dv .rb2-sk{font-size:14px}.rb2.dv .rb2-stats span{font-size:14px}.rb2.dv .rb2-stats b{font-size:20px}.rb2.dv .rb2-f{font-size:13.5px}.rb2.dv .rb2-sg>div{font-size:15px}
 .rb2.dv .rb2-sg b,.rb2.dv .rb2-stats b{font-weight:400}
@@ -43,11 +43,12 @@ document.head.appendChild(st);
 
 const MON=['ޖެނުއަރީ','ފެބްރުއަރީ','މާރިޗު','އޭޕްރިލް','މެއި','ޖޫން','ޖުލައި','އޯގަސްޓް','ސެޕްޓެމްބަރު','އޮކްޓޯބަރު','ނޮވެމްބަރު','ޑިސެމްބަރު'];
 const dvDate=v=>{if(!v)return'–';const [y,m,d]=String(v).slice(0,10).split('-').map(Number);return d+' '+MON[m-1]+' '+y};
-const dvTerm=t=>{const m=/^Term\s*(\d+)\s*(\d{4})?/i.exec(t||'');return m?'ޓާމް '+m[1]+(m[2]?' '+m[2]:''):t};
+const semEn=t=>String(t||'').replace(/^Term\b/i,'Semester');
+const dvTerm=t=>{const m=/^Term\s*(\d+)\s*(\d{4})?/i.exec(t||'');return m?'ސެމިސްޓަރ '+m[1]+(m[2]?' '+m[2]:''):t};
 const DV={sch:'ޝައިނިންގ ސްޓާރސް ޕްރީ-ސުކޫލް',sub:'ރިޕޯޓް ފޮތް',att:'ހާޒިރީ',pr:'ހާޒިރު',la:'ލަސްވި',ab:'ނުހާޒިރު',days:'ސްކޫލް ދުވަސް',lp:'ދަސްކުރުމުގެ ކުރިއެރުން',sk:'ހުނަރު',none:'ޗެކްލިސްޓް ނެތް',more:'އިތުރު',imp:'އިތުރަށް މަސައްކަތް ކޮށްލަންވީ ބައިތައް',won:'ދަރިވަރުގެ ކާމިޔާބީ',cm:'ކުލާސް ޓީޗަރުގެ ކޮމެންޓް',ct:'ކުލާސް ޓީޗަރު',pg:'ސަފްޙާ',rep:'ރިޕޯޓް ފޮތް'};
 const isDv=d=>(d.snap||{}).lang==='dv';
-/* Dhivehi fonts (MV Elaaf, MV Waheed) are stored as small pieces and joined in the browser */
-const FP={'MV Elaaf':'e0 e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11'.split(' '),'MV Waheed':'w0 w1 w2 w3 w4 w5 w6a w6b w7 w8 w9 w10 w11 w12 w13'.split(' ')};
+/* Dhivehi fonts (Faruma, MV Waheed) are stored as small pieces and joined in the browser */
+const FP={'Faruma':'f0 f1 f2 f3 f4 f5 f6 f7 f8 f9'.split(' '),'MV Waheed':'w0 w1 w2 w3 w4 w5 w6a w6b w7 w8 w9 w10 w11 w12 w13'.split(' ')};
 let fontsP=null;
 function loadFonts(){if(fontsP)return fontsP;
 fontsP=Promise.all(Object.keys(FP).map(async fam=>{if(!window.FontFace||!document.fonts)return;
@@ -62,12 +63,12 @@ const fromRow=r=>({sid:r.student_id,id:r.id,term:r.term,from:r.from_date,to:r.to
 function pages(d){
 const sn=d.snap||{},s=Object.assign({},sn,stu(d.sid)||{}),a=sn.att||{},its=sn.items||[],done=its.filter(i=>i.done).length;
 const to=d.to<today()?d.to:today(),days=CAL.count(d.from,to),pct=a.marked?Math.round(((a.present||0)+(a.late||0))/a.marked*100):null;
-const dv=isDv(d),X=dv?DV:null,fd=dv?dvDate:fdate,tm=dv?dvTerm(d.term):d.term,cl=dv?' dv':'',dr=dv?' dir="rtl"':'';
+const dv=isDv(d),X=dv?DV:null,fd=dv?dvDate:fdate,tm=dv?dvTerm(d.term):semEn(d.term),cl=dv?' dv':'',dr=dv?' dir="rtl"':'';
 const head=p=>`<div class="rb2-h"><img src="${LOGO}" alt=""><div><b>${dv?X.sch:SCHOOL}</b><span>${dv?X.sub:'Student Report Book'}</span></div><div class="r">${esc(tm)}<br>${esc(fd(d.from))} – ${esc(fd(d.to))}</div></div>`;
 const foot=p=>`<div class="rb2-f"><span>${dv?X.sch+' · '+X.rep:SCHOOL+' · Report Book'}</span><span dir="auto">${esc((dv&&s.name_dv)||s.name||'')}</span><span>${dv?X.pg+' '+p+' / 2':'Page '+p+' of 2'}</span></div>`;
 const row=(k,v)=>`<b>${k}</b><span dir="auto">${v==null||v===''?'–':esc(v)}</span>`;
 const place=[s.address,s.island].filter(Boolean).join(', ');
-const p1=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b rb2-cov"><img class="lg" src="${LOGO}" alt=""><h1>${dv?X.sub:'STUDENT REPORT BOOK'}</h1><p class="tm">${esc(tm)}</p><p class="dt">${esc(fd(d.from))} – ${esc(fd(d.to))}</p>
+const p1=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b rb2-cov"><img class="lg" src="assets/logo.svg" alt=""><h1>${dv?X.sub:'STUDENT REPORT BOOK'}</h1><p class="tm">${esc(tm)}</p><p class="dt">${esc(fd(d.from))} – ${esc(fd(d.to))}</p>
 <p class="nm" dir="auto">${esc((dv&&s.name_dv)||s.name||'')}</p></div>${foot(1)}</section>`;
 const box=(t,v)=>`<div class="rb2-g"><h3>${t}</h3><div class="rb2-box" dir="auto">${esc(v||'')}</div></div>`;
 const shown=its.slice(0,20);
@@ -89,8 +90,8 @@ await loadFonts();if(document.fonts&&document.fonts.ready)await document.fonts.r
 await Promise.all([...host.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
 const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true}),secs=[...host.querySelectorAll('.rb2')];
 for(let i=0;i<secs.length;i++){if(secs.length>per&&i%per===0)toast('Preparing '+(i/per+1)+' of '+secs.length/per+'…');
-const c=await window.html2canvas(secs[i],{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
-if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',14,14,182,268,undefined,'FAST')}
+const c=await window.html2canvas(secs[i],{scale:3,backgroundColor:'#ffffff',useCORS:true,logging:false});
+if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',14,14,182,268,undefined,'FAST')}
 pdf.save(file);toast('Downloaded '+file)}
 catch(e){console.error(e);if(host)host.remove();host=null;if(/PDF tools/.test(String(e&&e.message))){toast('PDF download is not available right now. Opening the print view: choose Save as PDF.',true);printHtml(list.map(render).join(''))}else toast(errText(e),true)}
 finally{if(host)host.remove();working=false}}
@@ -101,12 +102,12 @@ const snapOf=(s,att)=>{const c=k=>att.filter(a=>a.status===k).length;return{att:
 function keep(){const d=ui.rbd,f=document.querySelector('#ov form[data-s=rb-save]');if(!d||!f)return;const v=fm(f);
 d.next_steps=v.next_steps||'';d.comment=v.comment||'';d.snap=Object.assign({},d.snap,{improve:v.improve||'',teacher:(v.tname||'').trim()||TEACHER,sig:v.sig?1:0,lang:v.lang==='dv'?'dv':'en'})}
 function sheetHtml(d){const s=stu(d.sid)||{},a=(d.snap||{}).att||{present:0,late:0,absent:0},its=(d.snap||{}).items||[],done=its.filter(i=>i.done).length,sn=d.snap||{},dvOn=isDv(d);
-return`<div class="row nw">${av(s.name,'lg')}<div class="fl"><h2 class="wrap" dir="auto" style="font-size:19px">${esc(s.name)}</h2><div class="mut sm">${esc(d.term)} · ${esc(fdate(d.from))} – ${esc(fdate(d.to))}</div><div class="mt2">${d.id?badge('Saved','ok'):badge('Not saved yet','warn')}</div></div></div>
+return`<div class="row nw">${av(s.name,'lg')}<div class="fl"><h2 class="wrap" dir="auto" style="font-size:19px">${esc(s.name)}</h2><div class="mut sm">${esc(semEn(d.term))} · ${esc(fdate(d.from))} – ${esc(fdate(d.to))}</div><div class="mt2">${d.id?badge('Saved','ok'):badge('Not saved yet','warn')}</div></div></div>
 <form data-s="rb-save" class="mt" novalidate>
 <label class="f"><span>Report book language</span><select name="lang" data-i="rblang"><option value="en" ${dvOn?'':'selected'}>English</option><option value="dv" ${dvOn?'selected':''}>ދިވެހި (Dhivehi)</option></select></label>
-<label class="f"><span>Need to improve${dvOn?' · '+DV.imp:''}</span><textarea name="next_steps" dir="auto" ${dvOn?'style="font-family:\'MV Elaaf\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(d.next_steps||'')}</textarea></label>
-<label class="f"><span>Student improvements${dvOn?' · '+DV.won:''}</span><textarea name="improve" dir="auto" ${dvOn?'style="font-family:\'MV Elaaf\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(sn.improve||'')}</textarea></label>
-<label class="f"><span>Class teacher comment${dvOn?' · '+DV.cm:''}</span><textarea name="comment" dir="auto" ${dvOn?'style="font-family:\'MV Elaaf\',sans-serif;font-size:17px"':''} maxlength="600" rows="4">${esc(d.comment||'')}</textarea></label>
+<label class="f"><span>Need to improve${dvOn?' · '+DV.imp:''}</span><textarea name="next_steps" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(d.next_steps||'')}</textarea></label>
+<label class="f"><span>Student improvements${dvOn?' · '+DV.won:''}</span><textarea name="improve" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(sn.improve||'')}</textarea></label>
+<label class="f"><span>Class teacher comment${dvOn?' · '+DV.cm:''}</span><textarea name="comment" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="600" rows="4">${esc(d.comment||'')}</textarea></label>
 <label class="f"><span>Class teacher</span><input name="tname" dir="auto" maxlength="80" value="${esc(tnameOf(d))}"></label>
 <label class="row nw" style="gap:10px;margin-bottom:14px"><input type="checkbox" name="sig" value="1" ${sigOn(d)?'checked':''} style="width:auto;min-height:0"><span>Add teacher signature (${TEACHER})</span></label>
 <div class="row"><button class="btn p fl">Save</button><button type="button" class="btn fl" data-a="rb2-dl">${ic('download',16)} Download PDF</button></div>
@@ -116,7 +117,7 @@ return`<div class="row nw">${av(s.name,'lg')}<div class="fl"><h2 class="wrap" di
 const _os=openSheet;
 openSheet=function(h){if(typeof h==='string'&&h.indexOf('data-s="rb-save"')>=0&&ui.rbd)h=sheetHtml(ui.rbd);return _os(h)};
 const _page=page;
-page=function(){const h=_page();return tab!=='reports'?h:h.replace(/<button class="btn" data-a="rb-printall"[^>]*>[\s\S]*?<\/button>/,m=>{const n=Number((m.match(/\((\d+)\)/)||[])[1]||0);return`<button class="btn p" data-a="rb2-dlall" ${n?'':'disabled'}>${ic('download',16)} Download all (${n})</button>`})};
+page=function(){let h=_page();if(tab==='reports')h=h.replace('<span>Term</span>','<span>Semester</span>').replace(/(<option [^>]*>)Term /g,'$1Semester ');return tab!=='reports'?h:h.replace(/<button class="btn" data-a="rb-printall"[^>]*>[\s\S]*?<\/button>/,m=>{const n=Number((m.match(/\((\d+)\)/)||[])[1]||0);return`<button class="btn p" data-a="rb2-dlall" ${n?'':'disabled'}>${ic('download',16)} Download all (${n})</button>`})};
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;if(a.slice(0,3)!=='rb2')return;e.stopImmediatePropagation();
 if(a==='rb2-dl'){keep();const d=ui.rbd,s=stu(d.sid)||{};return makePdf([d],'Report-Book-'+fname(s.name)+'-'+fname(d.term)+'.pdf')}
