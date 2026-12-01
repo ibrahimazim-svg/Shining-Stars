@@ -48,7 +48,7 @@ const dvTerm=t=>{const m=/^Term\s*(\d+)\s*(\d{4})?/i.exec(t||'');return m?'ސެ�
 const DV={sch:'ޝައިނިންގ ސްޓާރސް ޕްރީ-ސުކޫލް',sub:'ރިޕޯޓް ފޮތް',att:'ހާޒިރީ',pr:'ހާޒިރު',la:'ލަސްވި',ab:'ނުހާޒިރު',days:'ސްކޫލް ދުވަސް',lp:'ދަސްކުރުމުގެ ކުރިއެރުން',sk:'ހުނަރު',none:'ޗެކްލިސްޓް ނެތް',more:'އިތުރު',imp:'އިތުރަށް މަސައްކަތް ކޮށްލަންވީ ބައިތައް',won:'ދަރިވަރުގެ ކާމިޔާބީ',cm:'ކުލާސް ޓީޗަރުގެ ކޮމެންޓް',ct:'ކުލާސް ޓީޗަރު',pg:'ސަފްޙާ',rep:'ރިޕޯޓް ފޮތް'};
 const isDv=d=>(d.snap||{}).lang==='dv';
 /* Dhivehi fonts (Faruma, MV Waheed) are stored as small pieces and joined in the browser */
-const FP={'Faruma':'f0 f1 f2 f3 f4 f5 f6 f7 f8 f9'.split(' '),'MV Waheed':'w0 w1 w2 w3 w4 w5 w6a w6b w7 w8 w9 w10 w11 w12 w13'.split(' ')};
+const FP={'Faruma':'f0 f1 f2 f3 g0 g1 g2 g3 g4 g5 g6 g7 g8 g9 g10'.split(' '),'MV Waheed':'w0 w1 w2 w3 w4 w5 w6a w6b w7 w8 w9 w10 w11 w12 w13'.split(' ')};
 let fontsP=null;
 function loadFonts(){if(fontsP)return fontsP;
 fontsP=Promise.all(Object.keys(FP).map(async fam=>{if(!window.FontFace||!document.fonts)return;
