@@ -11,7 +11,7 @@ st.textContent=`.rb2{box-sizing:border-box;width:182mm;height:268mm;margin:0 aut
 .rb2-b{flex:1;min-height:0;padding:14px 20px;display:flex;flex-direction:column;gap:9px}
 .rb2-f{display:flex;justify-content:space-between;gap:10px;padding:8px 18px;border-top:2px solid #D6191F;font-size:10.5px;color:#555}
 .rb2-cov{align-items:center;text-align:center;justify-content:center;gap:14px}
-.rb2-cov .lg{width:300px;max-width:80%;height:auto;border:0;border-radius:0;background:none;object-fit:contain}
+.rb2-cov .lg{width:330px;max-width:84%;height:auto;border:0;border-radius:0;background:none;object-fit:contain}
 .rb2-cov h1{margin:0;font-size:27px;letter-spacing:.04em;color:#D6191F}
 .rb2-cov .tm{font-size:15px;font-weight:600;margin:0}.rb2-cov .dt{margin:0;color:#555}
 .rb2-cov .nm{margin:10px 0 0;font-size:26px;font-weight:700;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
@@ -46,9 +46,9 @@ const dvDate=v=>{if(!v)return'–';const [y,m,d]=String(v).slice(0,10).split('-'
 const semEn=t=>String(t||'').replace(/^Term\b/i,'Semester');
 const dvTerm=t=>{const m=/^Term\s*(\d+)\s*(\d{4})?/i.exec(t||'');return m?'ސެމިސްޓަރ '+m[1]+(m[2]?' '+m[2]:''):t};
 const DV={sch:'ޝައިނިންގ ސްޓާރސް ޕްރީ-ސުކޫލް',sub:'ރިޕޯޓް ފޮތް',att:'ހާޒިރީ',pr:'ހާޒިރު',la:'ލަސްވި',ab:'ނުހާޒިރު',days:'ސްކޫލް ދުވަސް',lp:'ދަސްކުރުމުގެ ކުރިއެރުން',sk:'ހުނަރު',none:'ޗެކްލިސްޓް ނެތް',more:'އިތުރު',imp:'އިތުރަށް މަސައްކަތް ކޮށްލަންވީ ބައިތައް',won:'ދަރިވަރުގެ ކާމިޔާބީ',cm:'ކުލާސް ޓީޗަރުގެ ކޮމެންޓް',ct:'ކުލާސް ޓީޗަރު',pg:'ސަފްޙާ',rep:'ރިޕޯޓް ފޮތް'};
-const isDv=d=>(d.snap||{}).lang==='dv';
+const isDv=d=>false;
 /* Dhivehi fonts (Faruma, MV Waheed) are stored as small pieces and joined in the browser */
-const FP={'Faruma':'f0 f1 f2 f3 g0 g1 g2 g3 g4 g5 g6 g7 g8 g9 g10'.split(' '),'MV Waheed':'w0 w1 w2 w3 w4 w5 w6a w6b w7 w8 w9 w10 w11 w12 w13'.split(' ')};
+const FP={};
 let fontsP=null;
 function loadFonts(){if(fontsP)return fontsP;
 fontsP=Promise.all(Object.keys(FP).map(async fam=>{if(!window.FontFace||!document.fonts)return;
@@ -57,7 +57,7 @@ const f=new FontFace(fam,await new Blob(bufs).arrayBuffer());await f.load();docu
 return fontsP}
 loadFonts();
 const sigOn=d=>{const s=d.snap||{};return s.sig===undefined?!d.id:!!s.sig};
-const tnameOf=d=>((d.snap||{}).teacher||(isDv(d)?TEACHER_DV:TEACHER));
+const tnameOf=d=>{const t=(d.snap||{}).teacher;return !t||t===TEACHER_DV?TEACHER:t};
 const fromRow=r=>({sid:r.student_id,id:r.id,term:r.term,from:r.from_date,to:r.to_date,snap:r.snapshot||{},effort:r.effort,comment:r.comment||'',next_steps:r.next_steps||''});
 
 function pages(d){
@@ -104,7 +104,6 @@ d.next_steps=v.next_steps||'';d.comment=v.comment||'';d.snap=Object.assign({},d.
 function sheetHtml(d){const s=stu(d.sid)||{},a=(d.snap||{}).att||{present:0,late:0,absent:0},its=(d.snap||{}).items||[],done=its.filter(i=>i.done).length,sn=d.snap||{},dvOn=isDv(d);
 return`<div class="row nw">${av(s.name,'lg')}<div class="fl"><h2 class="wrap" dir="auto" style="font-size:19px">${esc(s.name)}</h2><div class="mut sm">${esc(semEn(d.term))} · ${esc(fdate(d.from))} – ${esc(fdate(d.to))}</div><div class="mt2">${d.id?badge('Saved','ok'):badge('Not saved yet','warn')}</div></div></div>
 <form data-s="rb-save" class="mt" novalidate>
-<label class="f"><span>Report book language</span><select name="lang" data-i="rblang"><option value="en" ${dvOn?'':'selected'}>English</option><option value="dv" ${dvOn?'selected':''}>ދިވެހި (Dhivehi)</option></select></label>
 <label class="f"><span>Need to improve${dvOn?' · '+DV.imp:''}</span><textarea name="next_steps" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(d.next_steps||'')}</textarea></label>
 <label class="f"><span>Student improvements${dvOn?' · '+DV.won:''}</span><textarea name="improve" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(sn.improve||'')}</textarea></label>
 <label class="f"><span>Class teacher comment${dvOn?' · '+DV.cm:''}</span><textarea name="comment" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="600" rows="4">${esc(d.comment||'')}</textarea></label>
