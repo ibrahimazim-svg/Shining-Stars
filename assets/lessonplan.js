@@ -29,18 +29,19 @@ badgeFor=function(k){return k==='lessons'&&isAdmin()?pendLp():_badge(k)};
 const _page=page;
 page=function(){return tab==='lessons'?vLP():_page()};
 
-const mine=()=>isAdmin()?S.lp.filter(p=>p.status!=='draft'):S.lp;
+const mine=()=>S.lp;
+const myName=()=>(me.full_name||'').trim()||String(me.email||'').split('@')[0];
 const shown=()=>mine().filter(p=>(ui.lpf==='all'||p.status===ui.lpf)&&(!ui.lpw||p.week_start===ui.lpw));
 const bdg=s=>badge(ST[s][0],ST[s][1]);
 function row(p){return`<button class="li" style="width:100%;border:0;background:none;text-align:start;cursor:pointer;color:inherit;font:inherit" data-a="lp-open" data-id="${p.id}"><div class="chip ${p.status==='approved'?'ok':p.status==='pending'?'warn':p.status==='rejected'?'bad':''}">${ic('book',20)}</div><div class="fl"><b class="ell" style="display:block">${esc(p.subject)} · <span class="mut" style="font-weight:500">${esc(wText(p.week_start))}</span></b><span class="mut xs ell" style="display:block" dir="auto">${esc(p.teacher_name)} — ${esc(p.activity.replace(/\s+/g,' ').slice(0,90))}</span></div>${bdg(p.status)}${ic('chev',18)}</button>`}
 function vLP(){
-const ad=isAdmin(),l=shown(),n=pendLp(),flt=ad?['all','pending','approved','rejected']:['all','draft','pending','approved','rejected'];
+const ad=isAdmin(),l=shown(),n=pendLp(),flt=['all','draft','pending','approved','rejected'];
 const fl={all:'All',draft:'Drafts',pending:ad?'To approve':'Waiting',approved:'Approved',rejected:'Returned'};
-return head('Lesson plans',ad?'Review and approve weekly plans from teachers':'Write weekly plans and send them to the office for approval',ad?'':`<button class="btn p" data-a="lp-new">${ic('plus',16)} New plan</button>`)+
+return head('Lesson plans',ad?'Drafts, waiting, approved and returned plans from all teachers':'Write weekly plans and send them to the office for approval',ad?'':`<button class="btn p" data-a="lp-new">${ic('plus',16)} New plan</button>`)+
 (ad&&n?`<div class="msg info" role="status">${ic('bell',16)} <b>${n}</b> lesson plan${n===1?'':'s'} waiting for your approval.</div>`:'')+
 `<div class="seg">${flt.map(k=>`<button data-a="lpf" data-v="${k}" aria-pressed="${ui.lpf===k}">${fl[k]}</button>`).join('')}</div>
 <div class="row nw" style="margin-bottom:12px"><select data-i="lpw" aria-label="Week" class="fl"><option value="">All weeks</option>${WEEKS.map(w=>`<option value="${w.v}" ${ui.lpw===w.v?'selected':''}>${esc(wLabel(w))}</option>`).join('')}</select><button class="btn" data-a="lp-dlall" ${l.length?'':'disabled'}>${ic('download',16)} Download all (${l.length})</button></div>
-<div class="card pad0">${l.length?l.map(row).join(''):empty('book',mine().length?'No lesson plans match':'No lesson plans yet',ad?'Plans appear here when teachers send them.':'Press New plan to write one.')}</div>`}
+<div class="card pad0">${l.length?l.map(row).join(''):empty('book',mine().length?'No lesson plans match':'No lesson plans yet',ad?'Plans appear here when teachers write them.':'Press New plan to write one.')}</div>`}
 
 /* ---------- sheets ---------- */
 function formSheet(p){p=p||{};const ro=p.id&&p.status==='approved';
@@ -49,7 +50,7 @@ return`<h2>${p.id?'Edit lesson plan':'New lesson plan'}</h2>${p.status==='reject
 <form data-s="lp-save" data-id="${p.id||''}" class="mt" novalidate>
 <label class="f"><span>Week *</span><select name="week">${wOpts(p.week_start||curWeek())}</select></label>
 <label class="f"><span>Subject *</span><select name="subject">${SUBJECTS.map(s=>`<option ${p.subject===s?'selected':''}>${s}</option>`).join('')}</select></label>
-<label class="f"><span>Teacher name (who made the plan) *</span><input name="tname" dir="auto" maxlength="80" value="${esc(p.teacher_name||me.full_name||'')}" required></label>
+<label class="f"><span>Teacher name (filled in automatically)</span><input name="tname" dir="auto" maxlength="80" value="${esc(p.teacher_name||myName())}"></label>
 <label class="f"><span>Activity *</span><textarea name="activity" dir="auto" rows="9" maxlength="3000" required>${esc(p.activity||'')}</textarea></label>
 <div class="row"><button type="submit" name="go" value="draft" class="btn fl">${p.status==='pending'?'Withdraw to draft':'Save draft'}</button><button type="submit" name="go" value="send" class="btn p fl">${ic('send',16)} ${p.status==='pending'?'Save and keep sent':'Send for approval'}</button></div>
 <div class="row mt2">${p.id?`<button type="button" class="btn fl" data-a="lp-dl" data-id="${p.id}">${ic('download',16)} Download PDF</button><button type="button" class="btn d fl" data-a="lp-del" data-id="${p.id}">${ic('trash',16)} Delete</button>`:''}<button type="button" class="btn g fl" data-a="close">Close</button></div></form>`}
@@ -86,7 +87,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.
 document.addEventListener('submit',e=>{const f=e.target,s=f.dataset.s;if(s!=='lp-save'&&s!=='lp-decide')return;e.preventDefault();e.stopImmediatePropagation();
 const v=fm(f),go=(e.submitter&&e.submitter.value)||'',id=f.dataset.id;
 if(s==='lp-decide')return guard(async()=>{if(go!=='approved'&&go!=='rejected')return;await must(sb.from('lesson_plans').update({status:go,admin_note:nul(v.note)}).eq('id',id));await reload('lp');closeSheet();redraw();toast(go==='approved'?'Lesson plan approved':'Returned to the teacher')});
-guard(async()=>{const tn=(v.tname||'').trim(),act=(v.activity||'').trim();
+guard(async()=>{const tn=(v.tname||'').trim()||myName(),act=(v.activity||'').trim();
 if(!wOf(v.week))return toast('Choose a week',true);if(!SUBJECTS.includes(v.subject))return toast('Choose a subject',true);if(!tn)return toast('Enter the teacher name',true);if(!act)return toast('Write the activity',true);
 const row={week_start:v.week,subject:v.subject,teacher_name:tn,activity:act,status:go==='send'?'pending':'draft'};
 const r=id?await sb.from('lesson_plans').update(row).eq('id',id):await sb.from('lesson_plans').insert(Object.assign({teacher_user:me.user_id},row));
