@@ -44,7 +44,7 @@ document.head.appendChild(st);
 const MON=['ޖެނުއަރީ','ފެބްރުއަރީ','މާރިޗު','އޭޕްރިލް','މެއި','ޖޫން','ޖުލައި','އޯގަސްޓް','ސެޕްޓެމްބަރު','އޮކްޓޯބަރު','ނޮވެމްބަރު','ޑިސެމްބަރު'];
 const dvDate=v=>{if(!v)return'–';const [y,m,d]=String(v).slice(0,10).split('-').map(Number);return d+' '+MON[m-1]+' '+y};
 const dvTerm=t=>{const m=/^Term\s*(\d+)\s*(\d{4})?/i.exec(t||'');return m?'ޓާމް '+m[1]+(m[2]?' '+m[2]:''):t};
-const DV={sch:'ޝައިނިންގ ސްޓާޒް ޕްރީ ސްކޫލް',sub:'ދަރިވަރުގެ ރިޕޯޓް ބުކް',att:'ހާޒިރީ',pr:'ހާޒިރު',la:'ލަސްވި',ab:'ނުހާޒިރު',days:'ސްކޫލް ދުވަސް',lp:'ދަސްކުރުމުގެ ކުރިއެރުން',sk:'ހުނަރު',none:'ޗެކްލިސްޓް ނެތް',more:'އިތުރު',imp:'އިތުރަށް މަސައްކަތް ކޮށްލަންވީ ބައިތައް',won:'ދަރިވަރުގެ ކާމިޔާބީ',cm:'ކުލާސް ޓީޗަރުގެ ކޮމެންޓް',ct:'ކުލާސް ޓީޗަރު',pg:'ސަފްޙާ',rep:'ރިޕޯޓް ބުކް'};
+const DV={sch:'ޝައިނިންގ ސްޓާރސް ޕްރީ-ސުކޫލް',sub:'ރިޕޯޓް ފޮތް',att:'ހާޒިރީ',pr:'ހާޒިރު',la:'ލަސްވި',ab:'ނުހާޒިރު',days:'ސްކޫލް ދުވަސް',lp:'ދަސްކުރުމުގެ ކުރިއެރުން',sk:'ހުނަރު',none:'ޗެކްލިސްޓް ނެތް',more:'އިތުރު',imp:'އިތުރަށް މަސައްކަތް ކޮށްލަންވީ ބައިތައް',won:'ދަރިވަރުގެ ކާމިޔާބީ',cm:'ކުލާސް ޓީޗަރުގެ ކޮމެންޓް',ct:'ކުލާސް ޓީޗަރު',pg:'ސަފްޙާ',rep:'ރިޕޯޓް ފޮތް'};
 const isDv=d=>(d.snap||{}).lang==='dv';
 /* Dhivehi fonts (MV Elaaf, MV Waheed) are stored as small pieces and joined in the browser */
 const FP={'MV Elaaf':'e0 e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11'.split(' '),'MV Waheed':'w0 w1 w2 w3 w4 w5 w6a w6b w7 w8 w9 w10 w11 w12 w13'.split(' ')};
@@ -71,9 +71,7 @@ const p1=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b rb2-cov"><im
 <p class="nm" dir="auto">${esc(s.name||'')}</p></div>${foot(1)}</section>`;
 const box=(t,v)=>`<div class="rb2-g"><h3>${t}</h3><div class="rb2-box" dir="auto">${esc(v||'')}</div></div>`;
 const shown=its.slice(0,20);
-const p2=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b"><div><h3>${dv?X.att:'Attendance'}</h3><div class="rb2-stats"><div><b>${a.present||0}</b><span>${dv?X.pr:'Present'}</span></div><div><b>${a.late||0}</b><span>${dv?X.la:'Late'}</span></div><div><b>${a.absent||0}</b><span>${dv?X.ab:'Absent'}</span></div><div><b>${pct==null?'–':pct+'%'}</b><span>${dv?X.att+' ('+days+' '+X.days+')':'Attendance ('+days+' school days)'}</span></div></div></div>
-<div><h3>${dv?X.lp+' · '+done+' / '+its.length+' '+X.sk:'Learning progress · '+done+' of '+its.length+' skills'}</h3><ul class="rb2-sk">${shown.map(i=>`<li dir="auto" class="${i.done?'y':''}">${i.done?'✓':'○'} ${esc(i.title)}</li>`).join('')||'<li>'+(dv?X.none:'No checklist items')+'</li>'}${its.length>shown.length?`<li>+ ${its.length-shown.length} ${dv?X.more:'more'}</li>`:''}</ul></div>
-${box(dv?X.imp:'Need to improve',d.next_steps)}${box(dv?X.won:'Student improvements',sn.improve)}${box(dv?X.cm:'Class teacher comment',d.comment)}
+const p2=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b">${box(dv?X.imp:'Need to improve',d.next_steps)}${box(dv?X.won:'Student improvements',sn.improve)}${box(dv?X.cm:'Class teacher comment',d.comment)}
 <div class="rb2-sg"><div><div class="rb2-sl">${sigOn(d)?`<img src="${SIG}" alt="">`:''}</div><b dir="auto">${esc(tnameOf(d))}</b><br>${dv?X.ct:'Class teacher'}</div></div></div>${foot(2)}</section>`;
 return p1+p2}
 
@@ -104,7 +102,6 @@ function keep(){const d=ui.rbd,f=document.querySelector('#ov form[data-s=rb-save
 d.next_steps=v.next_steps||'';d.comment=v.comment||'';d.snap=Object.assign({},d.snap,{improve:v.improve||'',teacher:(v.tname||'').trim()||TEACHER,sig:v.sig?1:0,lang:v.lang==='dv'?'dv':'en'})}
 function sheetHtml(d){const s=stu(d.sid)||{},a=(d.snap||{}).att||{present:0,late:0,absent:0},its=(d.snap||{}).items||[],done=its.filter(i=>i.done).length,sn=d.snap||{},dvOn=isDv(d);
 return`<div class="row nw">${av(s.name,'lg')}<div class="fl"><h2 class="wrap" dir="auto" style="font-size:19px">${esc(s.name)}</h2><div class="mut sm">${esc(d.term)} · ${esc(fdate(d.from))} – ${esc(fdate(d.to))}</div><div class="mt2">${d.id?badge('Saved','ok'):badge('Not saved yet','warn')}</div></div></div>
-<div class="grid mt">${kpi('check','Present',(a.present||0)+(a.late||0),'ok',(a.late||0)+' late · '+(a.absent||0)+' absent')}${kpi('list','Skills learned',done+'/'+its.length,'info')}</div>
 <form data-s="rb-save" class="mt" novalidate>
 <label class="f"><span>Report book language</span><select name="lang" data-i="rblang"><option value="en" ${dvOn?'':'selected'}>English</option><option value="dv" ${dvOn?'selected':''}>ދިވެހި (Dhivehi)</option></select></label>
 <label class="f"><span>Need to improve${dvOn?' · '+DV.imp:''}</span><textarea name="next_steps" dir="auto" ${dvOn?'style="font-family:\'MV Elaaf\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(d.next_steps||'')}</textarea></label>
@@ -113,7 +110,7 @@ return`<div class="row nw">${av(s.name,'lg')}<div class="fl"><h2 class="wrap" di
 <label class="f"><span>Class teacher</span><input name="tname" dir="auto" maxlength="80" value="${esc(tnameOf(d))}"></label>
 <label class="row nw" style="gap:10px;margin-bottom:14px"><input type="checkbox" name="sig" value="1" ${sigOn(d)?'checked':''} style="width:auto;min-height:0"><span>Add teacher signature (${TEACHER})</span></label>
 <div class="row"><button class="btn p fl">Save</button><button type="button" class="btn fl" data-a="rb2-dl">${ic('download',16)} Download PDF</button></div>
-<div class="row mt2"><button type="button" class="btn fl" data-a="rb2-print">${ic('file',16)} Print</button><button type="button" class="btn fl" data-a="rb2-refresh">Refresh data</button>${isAdmin()&&d.id?`<button type="button" class="btn d fl" data-a="rb-del">Delete</button>`:''}</div>
+<div class="row mt2"><button type="button" class="btn fl" data-a="rb2-print">${ic('file',16)} Print</button>${isAdmin()&&d.id?`<button type="button" class="btn d fl" data-a="rb-del">Delete</button>`:''}</div>
 <button type="button" class="btn g blk mt2" style="min-height:40px;font-size:14px" data-a="close">Close</button></form>`}
 
 const _os=openSheet;
