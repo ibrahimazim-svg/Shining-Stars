@@ -30,8 +30,6 @@ st.textContent=`.rb2{box-sizing:border-box;width:182mm;height:268mm;margin:0 aut
 .rb2-sg>div{flex:1;text-align:center;font-size:11px}
 .rb2-sl{height:48px;border-bottom:1px solid #111;display:flex;align-items:flex-end;justify-content:center;margin-bottom:3px}
 .rb2-sl img{height:46px;max-width:100%;object-fit:contain}
-@font-face{font-family:'MV Elaaf';src:url('assets/fonts/MV_Elaaf_Normal.woff') format('woff');font-display:swap}
-@font-face{font-family:'MV Waheed';src:url('assets/fonts/MV_Waheed.woff') format('woff');font-display:swap}
 .rb2.dv{direction:rtl;font:15px/1.65 'MV Elaaf','Noto Sans Thaana',sans-serif;font-synthesis:none}
 .rb2.dv h3,.rb2.dv .rb2-h b,.rb2.dv h1,.rb2.dv .nm,.rb2.dv .tm,.rb2.dv .rb2-stats b+span{font-family:'MV Waheed','MV Elaaf',sans-serif;font-weight:400;letter-spacing:0;text-transform:none}
 .rb2.dv h3{font-size:18px}.rb2.dv .rb2-h b{font-size:23px}.rb2.dv .rb2-h span,.rb2.dv .rb2-h .r{font-size:14.5px}
@@ -48,6 +46,15 @@ const dvDate=v=>{if(!v)return'–';const [y,m,d]=String(v).slice(0,10).split('-'
 const dvTerm=t=>{const m=/^Term\s*(\d+)\s*(\d{4})?/i.exec(t||'');return m?'ޓާމް '+m[1]+(m[2]?' '+m[2]:''):t};
 const DV={sch:'ޝައިނިންގ ސްޓާޒް ޕްރީ ސްކޫލް',sub:'ދަރިވަރުގެ ރިޕޯޓް ބުކް',att:'ހާޒިރީ',pr:'ހާޒިރު',la:'ލަސްވި',ab:'ނުހާޒިރު',days:'ސްކޫލް ދުވަސް',lp:'ދަސްކުރުމުގެ ކުރިއެރުން',sk:'ހުނަރު',none:'ޗެކްލިސްޓް ނެތް',more:'އިތުރު',imp:'އިތުރަށް މަސައްކަތް ކޮށްލަންވީ ބައިތައް',won:'ދަރިވަރުގެ ކާމިޔާބީ',cm:'ކުލާސް ޓީޗަރުގެ ކޮމެންޓް',ct:'ކުލާސް ޓީޗަރު',pg:'ސަފްޙާ',rep:'ރިޕޯޓް ބުކް'};
 const isDv=d=>(d.snap||{}).lang==='dv';
+/* Dhivehi fonts (MV Elaaf, MV Waheed) are stored as small pieces and joined in the browser */
+const FP={'MV Elaaf':'e0 e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11'.split(' '),'MV Waheed':'w0 w1 w2 w3 w4 w5 w6a w6b w7 w8 w9 w10 w11 w12 w13'.split(' ')};
+let fontsP=null;
+function loadFonts(){if(fontsP)return fontsP;
+fontsP=Promise.all(Object.keys(FP).map(async fam=>{if(!window.FontFace||!document.fonts)return;
+const bufs=await Promise.all(FP[fam].map(p=>fetch('assets/fonts/p/'+p).then(x=>{if(!x.ok)throw new Error('font');return x.arrayBuffer()})));
+const f=new FontFace(fam,await new Blob(bufs).arrayBuffer());await f.load();document.fonts.add(f)})).catch(e=>{console.error('Dhivehi fonts',e);fontsP=null});
+return fontsP}
+loadFonts();
 const sigOn=d=>{const s=d.snap||{};return s.sig===undefined?!d.id:!!s.sig};
 const tnameOf=d=>((d.snap||{}).teacher||(isDv(d)?TEACHER_DV:TEACHER));
 const fromRow=r=>({sid:r.student_id,id:r.id,term:r.term,from:r.from_date,to:r.to_date,snap:r.snapshot||{},effort:r.effort,comment:r.comment||'',next_steps:r.next_steps||''});
@@ -70,7 +77,7 @@ ${box(dv?X.imp:'Need to improve',d.next_steps)}${box(dv?X.won:'Student improveme
 <div class="rb2-sg"><div><div class="rb2-sl">${sigOn(d)?`<img src="${SIG}" alt="">`:''}</div><b dir="auto">${esc(tnameOf(d))}</b><br>${dv?X.ct:'Class teacher'}</div></div></div>${foot(2)}</section>`;
 return p1+p2}
 
-function printHtml(h){const o=document.getElementById('pb');if(o)o.remove();const x=document.createElement('div');x.id='pb';x.innerHTML=h;document.body.appendChild(x);
+async function printHtml(h){await loadFonts();const o=document.getElementById('pb');if(o)o.remove();const x=document.createElement('div');x.id='pb';x.innerHTML=h;document.body.appendChild(x);
 Promise.all([...x.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>setTimeout(()=>window.print(),80))}
 
 const lib=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Could not load the PDF tools. Check your internet connection and try again.'));document.head.appendChild(s)});
@@ -80,7 +87,7 @@ let working=false;
 async function makePdf(list,file,render){if(working)return;working=true;let host;const per=render?1:2;render=render||pages;
 try{toast('Preparing PDF…');await libs();
 host=document.createElement('div');host.id='rbx';host.innerHTML=list.map(render).join('');document.body.appendChild(host);
-if(document.fonts){try{await Promise.all([document.fonts.load("20px 'MV Elaaf'",'ހ'),document.fonts.load("20px 'MV Waheed'",'ހ')])}catch(_){}await document.fonts.ready}
+await loadFonts();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
 await Promise.all([...host.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
 const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true}),secs=[...host.querySelectorAll('.rb2')];
 for(let i=0;i<secs.length;i++){if(secs.length>per&&i%per===0)toast('Preparing '+(i/per+1)+' of '+secs.length/per+'…');
