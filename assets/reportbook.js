@@ -64,11 +64,11 @@ const sn=d.snap||{},s=Object.assign({},sn,stu(d.sid)||{}),a=sn.att||{},its=sn.it
 const to=d.to<today()?d.to:today(),days=CAL.count(d.from,to),pct=a.marked?Math.round(((a.present||0)+(a.late||0))/a.marked*100):null;
 const dv=isDv(d),X=dv?DV:null,fd=dv?dvDate:fdate,tm=dv?dvTerm(d.term):d.term,cl=dv?' dv':'',dr=dv?' dir="rtl"':'';
 const head=p=>`<div class="rb2-h"><img src="${LOGO}" alt=""><div><b>${dv?X.sch:SCHOOL}</b><span>${dv?X.sub:'Student Report Book'}</span></div><div class="r">${esc(tm)}<br>${esc(fd(d.from))} – ${esc(fd(d.to))}</div></div>`;
-const foot=p=>`<div class="rb2-f"><span>${dv?X.sch+' · '+X.rep:SCHOOL+' · Report Book'}</span><span dir="auto">${esc(s.name||'')}</span><span>${dv?X.pg+' '+p+' / 2':'Page '+p+' of 2'}</span></div>`;
+const foot=p=>`<div class="rb2-f"><span>${dv?X.sch+' · '+X.rep:SCHOOL+' · Report Book'}</span><span dir="auto">${esc((dv&&s.name_dv)||s.name||'')}</span><span>${dv?X.pg+' '+p+' / 2':'Page '+p+' of 2'}</span></div>`;
 const row=(k,v)=>`<b>${k}</b><span dir="auto">${v==null||v===''?'–':esc(v)}</span>`;
 const place=[s.address,s.island].filter(Boolean).join(', ');
 const p1=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b rb2-cov"><img class="lg" src="${LOGO}" alt=""><h1>${dv?X.sub:'STUDENT REPORT BOOK'}</h1><p class="tm">${esc(tm)}</p><p class="dt">${esc(fd(d.from))} – ${esc(fd(d.to))}</p>
-<p class="nm" dir="auto">${esc(s.name||'')}</p></div>${foot(1)}</section>`;
+<p class="nm" dir="auto">${esc((dv&&s.name_dv)||s.name||'')}</p></div>${foot(1)}</section>`;
 const box=(t,v)=>`<div class="rb2-g"><h3>${t}</h3><div class="rb2-box" dir="auto">${esc(v||'')}</div></div>`;
 const shown=its.slice(0,20);
 const p2=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b">${box(dv?X.imp:'Need to improve',d.next_steps)}${box(dv?X.won:'Student improvements',sn.improve)}${box(dv?X.cm:'Class teacher comment',d.comment)}
