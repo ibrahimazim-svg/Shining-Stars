@@ -1,5 +1,1 @@
-{
-  "cleanUrls": true,
-  "redirects": [ { "source": "/admin", "destination": "/portal", "permanent": false } ],
-  "headers": [ { "source": "/portal", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-cache" } ] } ]
-}
+{"cleanUrls":true,"redirects":[{"source":"/admin","destination":"/portal","permanent":false}],"headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"X-Frame-Options","value":"DENY"}]},{"source":"/(portal|parent)","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"},{"key":"Cache-Control","value":"no-cache"}]},{"source":"/assets/(.*)\\.(js|css)","headers":[{"key":"Cache-Control","value":"no-cache"}]}]}

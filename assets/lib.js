@@ -1,0 +1,36 @@
+const SB_URL='https://ermwbpwtxdbtgvodvwgo.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVybXdicHd0eGRidGd2b2R2d2dvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDIzNzMsImV4cCI6MjExMTY3ODM3M30.Cwx5E7PKhFATO2xO553fIC5_KMLbQoxrVtv1ZwDK7gM';
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={home:'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',users:'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 19v-1a4 4 0 0 0-3-3.9M15.5 3.2a3.5 3.5 0 0 1 0 6.6',check:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9',calendar:'M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',wallet:'M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2zM16 14h2',mail:'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 7l9 6 9-6',bell:'M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0',mega:'M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12',upload:'M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',logout:'M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9',key:'M15 7a4 4 0 1 1-3.9 4.9L4 19v2h3v-2h2v-2h2l1.9-1.9A4 4 0 0 1 15 7z',plus:'M12 5v14M5 12h14',edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',trash:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-5-5',chev:'M9 6l6 6-6 6',back:'M15 6l-6 6 6 6',more:'M5 12h.01M12 12h.01M19 12h.01',file:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6',alert:'M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2',link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',download:'M12 4v12M7 11l5 5 5-5M4 20h16',x:'M6 6l12 12M18 6L6 18',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',book:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13',ok:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M8 12l3 3 5-6',inbox:'M4 13l2-8h12l2 8M4 13v6h16v-6M4 13h5l1 2h4l1-2h5',send:'M21 3L10 14M21 3l-7 18-4-7-7-4z'};
+const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]||''}"/></svg>`;
+const badge=(t,k)=>`<span class="badge ${k||''}">${esc(t)}</span>`;
+const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>[...w][0]||'').join('').toUpperCase()||'?';
+const av=(n,c)=>`<div class="av ${c||''}" aria-hidden="true">${esc(initials(n))}</div>`;
+const kpi=(i,l,v,k,sub)=>`<div class="card"><div class="kpi"><div class="chip ${k||''}">${ic(i,22)}</div><div class="fl"><div class="v">${v}</div><div class="l">${esc(l)}${sub?` · ${esc(sub)}`:''}</div></div></div></div>`;
+const empty=(i,t,s)=>`<div class="empty"><div class="chip">${ic(i,24)}</div><b>${esc(t)}</b>${s?`<div class="sm">${esc(s)}</div>`:''}</div>`;
+const skel=n=>Array.from({length:n||3},()=>'<div class="sk"></div>').join('');
+function toast(m,bad){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.className='toast'+(bad?' bad':'');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,bad?6000:2400)}
+function errText(e){const m=(e&&e.message)||String(e);return /Failed to fetch|NetworkError|Load failed|network/i.test(m)?'No internet connection. Nothing was saved.':m}
+let busy=false;
+async function guard(fn){if(busy)return;busy=true;try{return await fn()}catch(e){console.error(e);toast(errText(e),true)}finally{busy=false}}
+async function all(q){let out=[],from=0;for(;;){const r=await q().range(from,from+999);if(r.error)throw r.error;out=out.concat(r.data);if(r.data.length<1000)return out;from+=1000}}
+async function must(p){const r=await p;if(r&&r.error)throw r.error;return r}
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const dt=s=>new Date(String(s).length<=10?s+'T00:00:00':s);
+function ageOf(v){if(!v)return'';const [y,m,d]=v.split('-').map(Number),n=new Date();let mo=(n.getFullYear()-y)*12+(n.getMonth()+1-m);if(n.getDate()<d)mo--;if(mo<0)return'';const yy=Math.floor(mo/12),mm=mo%12;return yy+' yrs'+(mm?' '+mm+' mo':'')}
+const money=n=>Number(n||0).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const monthName=m=>{const [y,n]=m.split('-').map(Number);return new Date(y,n-1,1).toLocaleString('en',{month:'long',year:'numeric'})};
+const fdate=s=>s?dt(s).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}):'–';
+function ago(s){const d=(Date.now()-new Date(s).getTime())/1000;if(d<60)return'just now';if(d<3600)return Math.floor(d/60)+' min ago';if(d<86400)return Math.floor(d/3600)+' h ago';if(d<604800)return Math.floor(d/86400)+' d ago';return fdate(String(s).slice(0,10))}
+const csv=rows=>'\ufeff'+rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function openSheet(html){closeSheet();const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="sh" role="dialog" aria-modal="true">${html}</div>`;o.addEventListener('mousedown',e=>{if(e.target===o)closeSheet()});document.body.appendChild(o);const f=o.querySelector('input,select,textarea');if(f&&matchMedia('(min-width:600px)').matches)f.focus();return o}
+function closeSheet(){const o=$('ov');if(o)o.remove()}
+function ask(title,text,ok,danger){return new Promise(res=>{const o=openSheet(`<h2>${esc(title)}</h2><p class="mut mt2">${esc(text)}</p><div class="row mt"><button class="btn ${danger?'p':'p'} fl" data-y>${esc(ok||'Confirm')}</button><button class="btn fl" data-n>Cancel</button></div>`);o.querySelector('[data-y]').onclick=()=>{closeSheet();res(true)};o.querySelector('[data-n]').onclick=()=>{closeSheet();res(false)};o.addEventListener('mousedown',e=>{if(e.target===o)res(false)})})}
+function genPw(){const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint32Array(10);crypto.getRandomValues(b);return Array.from(b,x=>a[x%a.length]).join('')}
+const LOGO='assets/logo.jpg';
+const brand=s=>`<div class="brand"><img src="${LOGO}" alt=""><div><b>Shining Stars Pre-school</b><span>${esc(s||'')}</span></div></div>`;
