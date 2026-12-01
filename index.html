@@ -113,7 +113,7 @@ $('f').addEventListener('submit',async ev=>{
   if(!sb)return showErr(tr('fail'));
   const btn=$('go');btn.disabled=true;const old=btn.textContent;btn.textContent=tr('sending');
   try{
-    const id=crypto.randomUUID();let slip=null;
+    const id=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));let slip=null;
     if(file){const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,5)||'jpg';slip=id+'/slip.'+ext;
       const up=await sb.storage.from('slips').upload(slip,file,{contentType:file.type,upsert:false});if(up.error)throw up.error}
     const ins=await sb.from('applications').insert({id,student_name:v.name,dob:v.dob,gender:g.value,address:v.addr,island:v.island,mother_name:$('mn').value.trim()||null,mother_phone:$('mp').value.trim()||null,father_name:$('fn').value.trim()||null,father_phone:$('fp').value.trim()||null,slip_path:slip});

@@ -1,1 +1,5 @@
-{ "cleanUrls": true, "headers": [ { "source": "/admin", "headers": [ { "key": "X-Robots-Tag", "value": "noindex" } ] } ] }
+{
+  "cleanUrls": true,
+  "redirects": [ { "source": "/admin", "destination": "/portal", "permanent": false } ],
+  "headers": [ { "source": "/portal", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-cache" } ] } ]
+}

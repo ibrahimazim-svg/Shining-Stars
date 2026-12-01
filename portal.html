@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Staff Portal · Shining Stars Pre-school</title>
+<link rel="icon" href="assets/logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:'MV Elaaf';src:url(assets/MV-Elaaf.woff) format('woff');font-display:swap}
+:root{--bg:#F3F2F4;--surface:#fff;--ink:#1B1618;--muted:#6B6367;--line:#E0DBDD;--red:#D6191F;--red-ink:#B0121A;--red-soft:#FCE9EA;--ok:#17794F;--ok-soft:#E3F4EB;--warn:#9A5B00;--warn-soft:#FBF0DB;--bad:#A31621;--bad-soft:#FBE4E6;--on-red:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#110E10;--surface:#1D191B;--ink:#F3EFF0;--muted:#A99FA3;--line:#342E31;--red:#F0484F;--red-ink:#FF8A90;--red-soft:#3A1A1D;--ok:#4CC38A;--ok-soft:#173226;--warn:#E2B04D;--warn-soft:#3A2D12;--bad:#FF7A84;--bad-soft:#3F1A1E;--on-red:#140A0C;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Public Sans','MV Elaaf','Noto Sans Thaana',system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:60px}
+main{max-width:760px;margin:0 auto;min-width:0}
+header{display:flex;align-items:center;gap:12px;padding:14px 0 6px;flex-wrap:wrap}
+header img{width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid var(--line);padding:3px;object-fit:contain;flex:none}
+.hb{flex:1;min-width:150px}.hb b{display:block;color:var(--red);text-transform:uppercase;font-size:15px;line-height:1.2}.hb span{color:var(--muted);font-size:13px}
+.hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin-bottom:6px;-webkit-overflow-scrolling:touch}
+nav button{white-space:nowrap}
+nav button[aria-current=page]{background:var(--red);border-color:var(--red);color:var(--on-red)}
+h1{font-size:22px;margin:12px 0}
+h2{font-size:17px;margin:18px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;min-width:0}
+input,select,textarea{width:100%;max-width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:4px 0 10px;-webkit-appearance:none;appearance:none}
+input[type=date]{min-height:46px}
+input[type=checkbox]{width:22px;height:22px;margin:0;padding:0;accent-color:var(--red);-webkit-appearance:auto;appearance:auto}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+label{font-weight:600;font-size:13px;display:block}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:600;cursor:pointer}
+button.p{background:var(--red);border-color:var(--red);color:var(--on-red)}
+button.d{color:var(--bad);border-color:var(--bad)}
+button[disabled]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+@media (max-width:520px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.msg{background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 14px;margin-bottom:12px;overflow-wrap:anywhere}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}.msg.err{background:var(--bad-soft);color:var(--bad)}
+.pill{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--warn-soft);color:var(--warn)}
+.pill.enrolled,.pill.active,.pill.teacher{background:var(--ok-soft);color:var(--ok)}
+.pill.rejected,.pill.left,.pill.off{background:var(--bad-soft);color:var(--bad)}
+.pill.admin{background:var(--red-soft);color:var(--red-ink)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.top b{font-size:17px;overflow-wrap:anywhere}
+.sub{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:8px 0}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+a{color:var(--red-ink)}
+.chips{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on-red)}
+.empty{text-align:center;color:var(--muted);padding:26px}
+img.slip{max-width:100%;border-radius:12px;border:1px solid var(--line);margin-top:10px}
+.item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--surface);width:100%;text-align:start;border-radius:14px}
+.item[aria-pressed=true]{background:var(--ok-soft);border-color:var(--ok)}
+.box{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-weight:700;color:var(--on-red)}
+.item[aria-pressed=true] .box{background:var(--ok);border-color:var(--ok)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:start;position:sticky;inset-inline-start:0;background:var(--surface)}
+.toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:12px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;z-index:20;text-align:center}
+.toast.bad{background:var(--bad);color:#fff}
+.cred{font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere;user-select:all}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.sum div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px}.sum b{display:block;font-size:18px}
+.print-only{display:none}
+@media print{header,nav,.noprint,.toast{display:none!important}body{background:#fff;color:#000}.print-only{display:block}.card,.tw{border-color:#999}body[data-print=one] .ov{display:none}body[data-print=all] .one{display:none}}
+</style>
+</head>
+<body>
+<main id="app">
+<header><img src="assets/logo.jpg" alt=""><div class="hb"><b>Shining Stars Pre-school</b><span id="who">Staff portal</span></div><div class="hr" id="hr" hidden><button data-a="nav" data-t="pw">Change password</button><button data-a="out">Sign out</button></div></header>
+<nav id="nav" hidden></nav>
+<div id="view"><div class="empty">Loading…</div></div>
+</main>
+<div class="toast" id="toast" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL='https://ermwbpwtxdbtgvodvwgo.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVybXdicHd0eGRidGd2b2R2d2dvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDIzNzMsImV4cCI6MjExMTY3ODM3M30.Cwx5E7PKhFATO2xO553fIC5_KMLbQoxrVtv1ZwDK7gM';
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id),V=$('view');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me=null,tab='students',busy=false,armed='';
+const S={students:[],items:[],marks:[],apps:[],staff:[],fees:[]};
+const ui={q:'',st:'active',edit:null,stu:null,month:null,filter:'new',created:null,slip:{},pwFor:null,editStaff:null,msg:null};
+const isAdmin=()=>me&&me.role==='admin';
+function toast(m,bad){const t=$('toast');t.textContent=m;t.className='toast'+(bad?' bad':'');t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,bad?6000:2500)}
+function errText(e){const m=(e&&e.message)||String(e);return /Failed to fetch|NetworkError|Load failed/i.test(m)?'No internet connection. Nothing was saved.':m}
+async function guard(fn){if(busy)return;busy=true;try{return await fn()}catch(e){console.error(e);toast(errText(e),true)}finally{busy=false}}
+async function all(q){let out=[],from=0;for(;;){const r=await q().range(from,from+999);if(r.error)throw r.error;out=out.concat(r.data);if(r.data.length<1000)return out;from+=1000}}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function ageOf(v){if(!v)return'';const [y,m,d]=v.split('-').map(Number),n=new Date();let mo=(n.getFullYear()-y)*12+(n.getMonth()+1-m);if(n.getDate()<d)mo--;if(mo<0)return'';const yy=Math.floor(mo/12),mm=mo%12;return yy+' yrs'+(mm?' '+mm+' mo':'')}
+function two(t,key){if(armed===key){armed='';return true}armed=key;const o=t.textContent;t.textContent='Tap again to confirm';setTimeout(()=>{if(armed===key){armed='';if(t.isConnected)t.textContent=o}},4000);return false}
+function genPw(){const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint32Array(10);crypto.getRandomValues(b);return Array.from(b,x=>a[x%a.length]).join('')}
+function csv(rows){return '﻿'+rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* ---------- auth ---------- */
+function showLogin(msg){me=null;tab='students';ui.edit=null;ui.created=null;ui.stu=null;$('nav').hidden=true;$('hr').hidden=true;$('who').textContent='Staff portal';
+  V.innerHTML=`<h1>Sign in</h1><form class="card" data-s="login">${msg?`<div class="msg err">${esc(msg)}</div>`:''}<label for="em">Email</label><input id="em" name="email" type="email" autocomplete="username" autocapitalize="none" required><label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" required><div class="row"><button class="p" type="submit">Sign in</button></div><p class="sub">Staff only. Parents: use the admission form link instead.</p></form>`}
+async function boot(){
+  const {data:{session},error}=await sb.auth.getSession();
+  if(error||!session)return showLogin();
+  const r=await sb.from('profiles').select('*').eq('user_id',session.user.id).maybeSingle();
+  if(r.error)return showLogin(errText(r.error));
+  if(!r.data||!r.data.active){await sb.auth.signOut();return showLogin('This account does not have access. Ask the school admin.')}
+  me=r.data;$('who').textContent=(me.full_name||me.email)+' · '+me.role;$('hr').hidden=false;
+  try{await loadAll()}catch(e){console.error(e);return showLogin(errText(e))}
+  if(!isAdmin()&&['apps','fees','staff'].includes(tab))tab='students';
+  shell();
+}
+async function loadAll(){
+  const jobs=[all(()=>sb.from('students').select('*').order('name').order('id')),all(()=>sb.from('checklist_items').select('*').order('position').order('id')),all(()=>sb.from('checklist_marks').select('*').order('student_id').order('item_id'))];
+  if(isAdmin())jobs.push(all(()=>sb.from('applications').select('*').order('created_at',{ascending:false}).order('id')),all(()=>sb.from('profiles').select('*').order('created_at').order('user_id')));
+  const r=await Promise.all(jobs);S.students=r[0];S.items=r[1];S.marks=r[2];if(isAdmin()){S.apps=r[3];S.staff=r[4]}
+}
+async function reload(what){
+  if(what==='students')S.students=await all(()=>sb.from('students').select('*').order('name').order('id'));
+  if(what==='items')S.items=await all(()=>sb.from('checklist_items').select('*').order('position').order('id'));
+  if(what==='marks')S.marks=await all(()=>sb.from('checklist_marks').select('*').order('student_id').order('item_id'));
+  if(what==='apps')S.apps=await all(()=>sb.from('applications').select('*').order('created_at',{ascending:false}).order('id'));
+  if(what==='staff')S.staff=await all(()=>sb.from('profiles').select('*').order('created_at').order('user_id'));
+  if(what==='fees')S.fees=await all(()=>sb.from('fees').select('*').eq('month',ui.month).order('student_id'));
+}
+async function must(p){const r=await p;if(r&&r.error)throw r.error;return r}
+
+/* ---------- shell ---------- */
+function tabs(){const t=[['students','Students'],['checklist','Checklist']];if(isAdmin())t.push(['apps','Applications'],['fees','Fees'],['staff','Staff']);return t}
+function shell(){const n=$('nav');n.hidden=false;
+  const newApps=isAdmin()?S.apps.filter(a=>a.status==='new').length:0;
+  n.innerHTML=tabs().map(([k,l])=>`<button data-a="nav" data-t="${k}" ${tab===k?'aria-current="page"':''}>${l}${k==='apps'&&newApps?` (${newApps})`:''}</button>`).join('');render()}
+function render(){armed='';const f={students:vStudents,checklist:vChecklist,apps:vApps,fees:vFees,staff:vStaff,pw:vPw}[tab];if(tab!=='pw'&&!tabs().some(x=>x[0]===tab))tab='students';
+  if(tab==='pw'){$('nav').querySelectorAll('button').forEach(b=>b.removeAttribute('aria-current'))}
+  (f||vStudents)()}
+
+/* ---------- students ---------- */
+function stuForm(s){const v=s||{};const x=k=>esc(v[k]||'');
+  return `<form class="card" data-s="stu"><h2 style="margin-top:0">${s?'Edit student':'Add student'}</h2>
+  <label>Student name</label><input name="name" dir="auto" maxlength="120" value="${x('name')}" required>
+  <div class="grid2"><div><label>Date of birth</label><input name="dob" type="date" min="2000-01-01" max="${today()}" value="${x('dob')}"></div>
+  <div><label>Gender</label><select name="gender"><option value="">–</option><option ${v.gender==='Male'?'selected':''}>Male</option><option ${v.gender==='Female'?'selected':''}>Female</option></select></div>
+  <div><label>Class</label><input name="class_name" dir="auto" maxlength="60" value="${x('class_name')}" placeholder="e.g. Nursery"></div>
+  <div><label>Island</label><input name="island" dir="auto" maxlength="80" value="${x('island')}"></div></div>
+  <label>Address</label><input name="address" dir="auto" maxlength="200" value="${x('address')}">
+  <div class="grid2"><div><label>Mother name</label><input name="mother_name" dir="auto" maxlength="120" value="${x('mother_name')}"></div><div><label>Mother phone</label><input name="mother_phone" type="tel" inputmode="tel" maxlength="30" value="${x('mother_phone')}"></div>
+  <div><label>Father name</label><input name="father_name" dir="auto" maxlength="120" value="${x('father_name')}"></div><div><label>Father phone</label><input name="father_phone" type="tel" inputmode="tel" maxlength="30" value="${x('father_phone')}"></div></div>
+  <label>Notes</label><textarea name="notes" dir="auto" rows="2" maxlength="1000">${x('notes')}</textarea>
+  <div class="row"><button class="p" type="submit">Save</button><button type="button" data-a="stu-cancel">Cancel</button></div></form>`}
+function stuCard(s){const age=ageOf(s.dob);const tel=(n,p)=>p?`<a href="tel:${esc(p.replace(/[^0-9+]/g,''))}">${esc(p)}</a>`:'–';
+  return `<article class="card"><div class="top"><div><b dir="auto">${esc(s.name)}</b><div class="sub">${[s.gender,age,s.class_name,s.island].filter(Boolean).map(esc).join(' · ')}</div></div><span class="pill ${s.status}">${s.status==='active'?'Active':'Left'}</span></div>
+  <dl><dt>Mother</dt><dd dir="auto">${esc(s.mother_name||'–')} · ${tel('',s.mother_phone)}</dd><dt>Father</dt><dd dir="auto">${esc(s.father_name||'–')} · ${tel('',s.father_phone)}</dd>${s.address?`<dt>Address</dt><dd dir="auto">${esc(s.address)}</dd>`:''}${s.notes?`<dt>Notes</dt><dd dir="auto">${esc(s.notes)}</dd>`:''}</dl>
+  <div class="row"><button data-a="stu-edit" data-id="${s.id}">Edit</button><button data-a="stu-chk" data-id="${s.id}">Checklist</button><button data-a="stu-status" data-id="${s.id}">${s.status==='active'?'Mark as left':'Mark active'}</button>${isAdmin()?`<button class="d" data-a="stu-del" data-id="${s.id}">Delete</button>`:''}</div></article>`}
+function stuList(){const q=ui.q.trim().toLowerCase();const l=S.students.filter(s=>(ui.st==='all'||s.status===ui.st)&&(!q||[s.name,s.class_name,s.island,s.mother_phone,s.father_phone].some(x=>(x||'').toLowerCase().includes(q))));
+  $('slist').innerHTML=(l.length?l.map(stuCard).join(''):'<div class="empty">No students found.</div>')}
+function vStudents(){const act=S.students.filter(s=>s.status==='active').length;
+  V.innerHTML=`<h1>Students <span class="sub">(${act} active)</span></h1><div class="row noprint" style="margin-bottom:10px"><button class="p" data-a="stu-new">Add student</button></div>${ui.edit?stuForm(ui.edit==='new'?null:S.students.find(s=>s.id===ui.edit)):''}
+  <input type="search" data-i="stu-q" placeholder="Search name, class, island, phone" value="${esc(ui.q)}" aria-label="Search students">
+  <div class="chips">${[['active','Active'],['left','Left'],['all','All']].map(([k,l])=>`<button data-a="stu-filter" data-v="${k}" aria-pressed="${ui.st===k}">${l}</button>`).join('')}</div><div id="slist"></div>`;stuList()}
+
+/* ---------- checklist ---------- */
+const markOf=(sid,iid)=>S.marks.find(m=>m.student_id===sid&&m.item_id===iid);
+const activeItems=()=>S.items.filter(i=>i.active);
+function vChecklist(){
+  const stu=S.students.filter(s=>s.status==='active'),it=activeItems();
+  if(!stu.some(s=>s.id===ui.stu))ui.stu=null;
+  const cur=S.students.find(s=>s.id===ui.stu);
+  const one=cur?`<div class="one"><h2>${esc(cur.name)} <span class="sub">${it.filter(i=>{const m=markOf(cur.id,i.id);return m&&m.done}).length}/${it.length} done</span></h2>
+   ${it.map(i=>{const m=markOf(cur.id,i.id),on=!!(m&&m.done);return `<button class="item" data-a="mark" data-s="${cur.id}" data-i="${i.id}" aria-pressed="${on}"><span class="box">${on?'✓':''}</span><span dir="auto">${esc(i.title)}</span></button>`}).join('')||'<div class="empty">No checklist items yet.</div>'}
+   <div class="row noprint"><button data-a="one-csv">Download CSV</button><button data-a="one-print">Print / save PDF</button></div></div>`:'<div class="empty one">Choose a student to see and mark the checklist.</div>';
+  const ov=`<div class="ov"><h2>All students</h2><div class="tw"><table><thead><tr><th>Student</th>${it.map(i=>`<th dir="auto">${esc(i.title)}</th>`).join('')}<th>Done</th></tr></thead><tbody>${stu.map(s=>{const d=it.filter(i=>{const m=markOf(s.id,i.id);return m&&m.done}).length;return `<tr><td dir="auto">${esc(s.name)}</td>${it.map(i=>{const m=markOf(s.id,i.id);return `<td>${m&&m.done?'✓':''}</td>`}).join('')}<td>${d}/${it.length}</td></tr>`}).join('')||`<tr><td colspan="${it.length+2}">No active students.</td></tr>`}</tbody></table></div>
+   <div class="row noprint" style="margin-top:10px"><button data-a="all-csv">Download CSV</button><button data-a="all-print">Print / save PDF</button></div></div>`;
+  const mg=isAdmin()?`<div class="noprint"><h2>Manage checklist items</h2>${S.items.map((i,n)=>`<div class="card"><input data-c="item-title" data-id="${i.id}" dir="auto" maxlength="80" value="${esc(i.title)}" aria-label="Item name" style="margin-top:0"><div class="row"><button data-a="item-up" data-id="${i.id}" ${n===0?'disabled':''} aria-label="Move up">↑</button><button data-a="item-down" data-id="${i.id}" ${n===S.items.length-1?'disabled':''} aria-label="Move down">↓</button><button data-a="item-active" data-id="${i.id}">${i.active?'Hide':'Show'}</button><span class="pill ${i.active?'active':'off'}">${i.active?'In use':'Hidden'}</span><button class="d" data-a="item-del" data-id="${i.id}">Delete</button></div></div>`).join('')}<form class="row" data-s="item-add"><input name="title" dir="auto" maxlength="80" placeholder="New item (e.g. Reading)" style="flex:1;margin:0" required><button class="p" type="submit">Add</button></form><p class="sub">Delete also removes its marks. Use Hide to keep them.</p></div>`:'';
+  V.innerHTML=`<h1>Checklist</h1><div class="noprint"><label for="stusel">Student</label><select id="stusel" data-c="stu-pick"><option value="">Choose student…</option>${stu.map(s=>`<option value="${s.id}" ${s.id===ui.stu?'selected':''}>${esc(s.name)}${s.class_name?' — '+esc(s.class_name):''}</option>`).join('')}</select></div>${one}${ov}${mg}`}
+function chkRowsAll(){const it=activeItems();return [['Student','Class',...it.map(i=>i.title),'Done']].concat(S.students.filter(s=>s.status==='active').map(s=>{const f=it.map(i=>{const m=markOf(s.id,i.id);return m&&m.done?'Done':''});return [s.name,s.class_name||'',...f,f.filter(Boolean).length+'/'+it.length]}))}
+function printAs(k){document.body.dataset.print=k;setTimeout(()=>{window.print();setTimeout(()=>delete document.body.dataset.print,500)},50)}
+
+/* ---------- applications (admin) ---------- */
+function vApps(){const c=s=>S.apps.filter(a=>s==='all'||a.status===s).length,l=S.apps.filter(a=>ui.filter==='all'||a.status===ui.filter);
+  V.innerHTML=`<h1>Applications</h1><div class="chips">${[['new','New'],['enrolled','Enrolled'],['rejected','Rejected'],['all','All']].map(([k,t])=>`<button data-a="app-filter" data-v="${k}" aria-pressed="${ui.filter===k}">${t} (${c(k)})</button>`).join('')}</div>`+
+  (l.length?l.map(a=>{const done=S.students.some(s=>s.application_id===a.id);return `<article class="card"><div class="top"><div><b dir="auto">${esc(a.student_name)}</b><div class="sub">${[a.gender,ageOf(a.dob),a.island].filter(Boolean).map(esc).join(' · ')}</div></div><span class="pill ${a.status}">${esc(a.status)}</span></div>
+  <dl><dt>Date of birth</dt><dd>${esc(a.dob)}</dd><dt>Address</dt><dd dir="auto">${esc(a.address)}, ${esc(a.island)}</dd><dt>Mother</dt><dd dir="auto">${esc(a.mother_name||'–')} · ${esc(a.mother_phone||'–')}</dd><dt>Father</dt><dd dir="auto">${esc(a.father_name||'–')} · ${esc(a.father_phone||'–')}</dd><dt>Received</dt><dd>${esc(new Date(a.created_at).toLocaleString())}</dd><dt>Reference</dt><dd>${esc(a.id.slice(0,8).toUpperCase())}</dd></dl>
+  <div class="row">${a.slip_path?`<button data-a="app-slip" data-id="${a.id}">View payment slip</button>`:'<span class="sub">No payment slip</span>'}${a.status!=='enrolled'?`<button class="p" data-a="app-enrol" data-id="${a.id}">Enrol as student</button>`:done?'<span class="sub">Added to Students</span>':`<button class="p" data-a="app-enrol" data-id="${a.id}">Add to Students</button>`}${a.status!=='rejected'?`<button data-a="app-set" data-v="rejected" data-id="${a.id}">Reject</button>`:''}${a.status!=='new'?`<button data-a="app-set" data-v="new" data-id="${a.id}">Back to new</button>`:''}<button class="d" data-a="app-del" data-id="${a.id}">Delete</button></div><div id="sl-${a.id}"></div></article>`}).join(''):'<div class="empty">No applications here.</div>')}
+
+/* ---------- fees (admin) ---------- */
+function monthsList(){const out=[],d=new Date();d.setDate(1);d.setMonth(d.getMonth()+2);for(let i=0;i<16;i++){out.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));d.setMonth(d.getMonth()-1)}return out}
+function monthName(m){const [y,n]=m.split('-').map(Number);return new Date(y,n-1,1).toLocaleString('en',{month:'long',year:'numeric'})}
+async function vFees(){if(!ui.month)ui.month=today().slice(0,7);
+  V.innerHTML='<h1>Fees</h1><div class="empty">Loading…</div>';
+  try{await reload('fees')}catch(e){console.error(e);toast(errText(e),true)}
+  drawFees()}
+function drawFees(){const stu=S.students.filter(s=>s.status==='active'),fo=id=>S.fees.find(f=>f.student_id===id);
+  const paid=stu.filter(s=>{const f=fo(s.id);return f&&f.paid_on}),total=paid.reduce((t,s)=>t+Number(fo(s.id).amount||0),0),due=stu.reduce((t,s)=>t+Number((fo(s.id)||{}).amount||0),0);
+  V.innerHTML=`<h1>Fees</h1><label for="msel">Month</label><select id="msel" data-c="month">${monthsList().map(m=>`<option value="${m}" ${m===ui.month?'selected':''}>${esc(monthName(m))}</option>`).join('')}</select>
+  <div class="sum"><div><b>${paid.length}/${stu.length}</b>paid</div><div><b>${total.toFixed(2)}</b>collected</div><div><b>${Math.max(due-total,0).toFixed(2)}</b>still due</div></div>
+  ${stu.map(s=>{const f=fo(s.id)||{};return `<div class="card"><div class="top"><b dir="auto">${esc(s.name)}</b><span class="pill ${f.paid_on?'active':''}">${f.paid_on?'Paid '+esc(f.paid_on):'Unpaid'}</span></div><div class="row" style="margin-top:8px"><div style="flex:1;min-width:120px"><label>Amount</label><input type="number" inputmode="decimal" min="0" step="0.01" data-c="fee-amt" data-id="${s.id}" value="${f.amount!=null?esc(f.amount):''}" placeholder="0.00" style="margin-bottom:0"></div><label style="display:flex;gap:8px;align-items:center;margin-top:18px"><input type="checkbox" data-c="fee-paid" data-id="${s.id}" ${f.paid_on?'checked':''}> Paid</label></div></div>`}).join('')||'<div class="empty">No active students.</div>'}`}
+async function saveFee(sid,patch){await guard(async()=>{const cur=S.fees.find(f=>f.student_id===sid)||{};const row={student_id:sid,month:ui.month,amount:cur.amount!=null?Number(cur.amount):0,paid_on:cur.paid_on||null,...patch};await must(sb.from('fees').upsert(row,{onConflict:'student_id,month'}));await reload('fees');drawFees();toast('Saved')})}
+
+/* ---------- staff (admin) ---------- */
+function vStaff(){const cr=ui.created;
+  V.innerHTML=`<h1>Staff accounts</h1>${cr?`<div class="msg ok"><b>Account created.</b> Give these login details to ${esc(cr.name)}. The password is not shown again.<br>Portal: <span class="cred">${esc(location.origin+'/portal')}</span><br>Email: <span class="cred">${esc(cr.email)}</span><br>Password: <span class="cred">${esc(cr.password)}</span><div class="row" style="margin-top:8px"><button data-a="copy-cred">Copy</button><button data-a="cred-close">Done</button></div></div>`:''}
+  <form class="card" data-s="staff-add"><h2 style="margin-top:0">Add staff</h2><div class="grid2"><div><label>Full name</label><input name="name" dir="auto" maxlength="80" required></div><div><label>Role</label><select name="role"><option value="teacher">Teacher</option><option value="admin">Admin</option></select></div>
+  <div><label>Email (login)</label><input name="email" type="email" autocapitalize="none" required></div><div><label>Password (min 8)</label><input name="password" id="np-add" type="text" minlength="8" autocomplete="off" required></div></div>
+  <div class="row"><button class="p" type="submit">Create account</button><button type="button" data-a="gen-add">Generate password</button></div></form>
+  ${S.staff.map(p=>{const self=p.user_id===me.user_id;const ed=ui.editStaff===p.user_id,pw=ui.pwFor===p.user_id;return `<article class="card"><div class="top"><div><b dir="auto">${esc(p.full_name||p.email)}</b>${self?' <span class="sub">(you)</span>':''}<div class="sub">${esc(p.email)}</div></div><div><span class="pill ${p.role}">${p.role}</span> <span class="pill ${p.active?'active':'off'}">${p.active?'Active':'Disabled'}</span></div></div>
+  ${ed?`<form data-s="staff-edit" data-id="${p.user_id}" style="margin-top:10px"><label>Full name</label><input name="name" dir="auto" maxlength="80" value="${esc(p.full_name)}" required><div class="grid2"><div><label>Role</label><select name="role"><option value="teacher" ${p.role==='teacher'?'selected':''}>Teacher</option><option value="admin" ${p.role==='admin'?'selected':''}>Admin</option></select></div><div><label>Access</label><select name="active"><option value="1" ${p.active?'selected':''}>Active</option><option value="0" ${!p.active?'selected':''}>Disabled</option></select></div></div><div class="row"><button class="p" type="submit">Save</button><button type="button" data-a="staff-cancel">Cancel</button></div></form>`:''}
+  ${pw?`<form data-s="staff-pw" data-id="${p.user_id}" style="margin-top:10px"><label>New password (min 8)</label><input name="password" id="np-${p.user_id}" type="text" minlength="8" autocomplete="off" required><div class="row"><button class="p" type="submit">Set password</button><button type="button" data-a="gen-pw" data-id="${p.user_id}">Generate</button><button type="button" data-a="staff-cancel">Cancel</button></div></form>`:''}
+  ${(!ed&&!pw)?`<div class="row" style="margin-top:8px"><button data-a="staff-edit" data-id="${p.user_id}">Edit</button><button data-a="staff-pw" data-id="${p.user_id}">Reset password</button>${self?'':`<button class="d" data-a="staff-del" data-id="${p.user_id}">Delete</button>`}</div>`:''}</article>`}).join('')}
+  <h2>Backup</h2><div class="card"><p class="sub" style="margin-top:0">Download a copy of all school data (students, checklist, applications, fees, staff list — no passwords).</p><button data-a="backup">Download backup (JSON)</button></div>`}
+
+/* ---------- change password ---------- */
+function vPw(){V.innerHTML=`<h1>Change password</h1><form class="card" data-s="pw">${ui.msg?`<div class="msg ${ui.msg.ok?'ok':'err'}">${esc(ui.msg.t)}</div>`:''}<label for="a1">New password (at least 8 characters)</label><input id="a1" name="a" type="password" autocomplete="new-password" minlength="8" required><label for="a2">Repeat new password</label><input id="a2" name="b" type="password" autocomplete="new-password" minlength="8" required><div class="row"><button class="p" type="submit">Save password</button><button type="button" data-a="nav" data-t="students">Back</button></div></form>`;ui.msg=null}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)act(t.dataset.a,t)});
+document.addEventListener('change',e=>{const t=e.target.closest('[data-c]');if(t)chg(t.dataset.c,t)});
+document.addEventListener('input',e=>{const t=e.target.closest('[data-i]');if(t&&t.dataset.i==='stu-q'){ui.q=t.value;stuList()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.closest('[data-s]');if(f)sub(f.dataset.s,f)});
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&me)showLogin()});
+
+async function act(a,t){const id=t.dataset.id;
+  if(a==='nav'){tab=t.dataset.t;ui.msg=null;ui.edit=null;if(tab==='pw')return render();return shell()}
+  if(a==='out'){await sb.auth.signOut();return showLogin()}
+  if(a==='stu-new'){ui.edit='new';return vStudents()}
+  if(a==='stu-cancel'){ui.edit=null;return vStudents()}
+  if(a==='stu-edit'){ui.edit=id;vStudents();return $('app').querySelector('form[data-s=stu]')?.scrollIntoView({behavior:'smooth'})}
+  if(a==='stu-filter'){ui.st=t.dataset.v;return vStudents()}
+  if(a==='stu-chk'){ui.stu=id;tab='checklist';return shell()}
+  if(a==='stu-status')return guard(async()=>{const s=S.students.find(x=>x.id===id);await must(sb.from('students').update({status:s.status==='active'?'left':'active'}).eq('id',id));await reload('students');vStudents();toast('Saved')});
+  if(a==='stu-del'){if(!two(t,'sd'+id))return;return guard(async()=>{await must(sb.from('students').delete().eq('id',id));await Promise.all([reload('students'),reload('marks')]);vStudents();toast('Student deleted')})}
+  if(a==='mark')return guard(async()=>{const sid=t.dataset.s,iid=t.dataset.i,m=markOf(sid,iid);await must(sb.from('checklist_marks').upsert({student_id:sid,item_id:iid,done:!(m&&m.done),marked_by:me.user_id,marked_at:new Date().toISOString()},{onConflict:'student_id,item_id'}));await reload('marks');vChecklist()});
+  if(a==='one-csv'){const s=S.students.find(x=>x.id===ui.stu);if(!s)return;const rows=[['Student',s.name],['Class',s.class_name||''],['Date',today()],[],['Item','Status']].concat(activeItems().map(i=>{const m=markOf(s.id,i.id);return [i.title,m&&m.done?'Done':'Not yet']}));return download('checklist-'+s.name.replace(/[^\wހ-޿-]+/g,'_')+'.csv',csv(rows))}
+  if(a==='all-csv')return download('checklist-all-'+today()+'.csv',csv(chkRowsAll()));
+  if(a==='one-print')return printAs('one');
+  if(a==='all-print')return printAs('all');
+  if(a==='item-up'||a==='item-down')return guard(async()=>{const n=S.items.findIndex(i=>i.id===id),m=a==='item-up'?n-1:n+1;if(m<0||m>=S.items.length)return;const A=S.items[n],B=S.items[m];const arr=S.items.slice();arr.splice(n,1);arr.splice(m,0,A);await Promise.all(arr.map((it,k)=>it.position===k+1?null:sb.from('checklist_items').update({position:k+1}).eq('id',it.id)).filter(Boolean).map(p=>must(p)));await reload('items');vChecklist()});
+  if(a==='item-active')return guard(async()=>{const i=S.items.find(x=>x.id===id);await must(sb.from('checklist_items').update({active:!i.active}).eq('id',id));await reload('items');vChecklist()});
+  if(a==='item-del'){if(!two(t,'id'+id))return;return guard(async()=>{await must(sb.from('checklist_items').delete().eq('id',id));await Promise.all([reload('items'),reload('marks')]);vChecklist();toast('Item deleted')})}
+  if(a==='app-filter'){ui.filter=t.dataset.v;return vApps()}
+  if(a==='app-set')return guard(async()=>{await must(sb.from('applications').update({status:t.dataset.v}).eq('id',id));await reload('apps');shell()});
+  if(a==='app-slip')return guard(async()=>{const x=S.apps.find(p=>p.id===id),box=$('sl-'+id);const r=await sb.storage.from('slips').createSignedUrl(x.slip_path,300);if(r.error)throw r.error;box.innerHTML=/\.pdf$/i.test(x.slip_path)?`<p><a href="${esc(r.data.signedUrl)}" target="_blank" rel="noopener">Open the PDF slip</a></p>`:`<img class="slip" alt="Payment slip" src="${esc(r.data.signedUrl)}">`});
+  if(a==='app-enrol')return guard(async()=>{const x=S.apps.find(p=>p.id===id);if(!S.students.some(s=>s.application_id===id)){await must(sb.from('students').insert({name:x.student_name,dob:x.dob,gender:x.gender,address:x.address,island:x.island,mother_name:x.mother_name,mother_phone:x.mother_phone,father_name:x.father_name,father_phone:x.father_phone,application_id:id}))}
+    await must(sb.from('applications').update({status:'enrolled'}).eq('id',id));await Promise.all([reload('students'),reload('apps')]);shell();toast('Added to Students')});
+  if(a==='app-del'){if(!two(t,'ad'+id))return;return guard(async()=>{const x=S.apps.find(p=>p.id===id);if(x.slip_path)await sb.storage.from('slips').remove([x.slip_path]);await must(sb.from('applications').delete().eq('id',id));await Promise.all([reload('apps'),reload('students')]);shell();toast('Application deleted')})}
+  if(a==='staff-edit'){ui.editStaff=id;ui.pwFor=null;return vStaff()}
+  if(a==='staff-pw'){ui.pwFor=id;ui.editStaff=null;return vStaff()}
+  if(a==='staff-cancel'){ui.pwFor=null;ui.editStaff=null;return vStaff()}
+  if(a==='gen-add'){$('np-add').value=genPw();return}
+  if(a==='gen-pw'){$('np-'+id).value=genPw();return}
+  if(a==='cred-close'){ui.created=null;return vStaff()}
+  if(a==='copy-cred'){const c=ui.created;const txt=`Shining Stars Pre-school staff portal\n${location.origin}/portal\nEmail: ${c.email}\nPassword: ${c.password}`;try{await navigator.clipboard.writeText(txt);toast('Copied')}catch{toast('Select the text and copy it',true)}return}
+  if(a==='staff-del'){if(!two(t,'st'+id))return;return guard(async()=>{await must(sb.rpc('delete_staff',{p_user:id}));await reload('staff');vStaff();toast('Account deleted')})}
+  if(a==='backup')return guard(async()=>{const [students,items,marks,apps,fees,staff]=await Promise.all([all(()=>sb.from('students').select('*').order('id')),all(()=>sb.from('checklist_items').select('*').order('id')),all(()=>sb.from('checklist_marks').select('*').order('student_id').order('item_id')),all(()=>sb.from('applications').select('*').order('id')),all(()=>sb.from('fees').select('*').order('student_id').order('month')),all(()=>sb.from('profiles').select('*').order('user_id'))]);download('shining-stars-backup-'+today()+'.json',JSON.stringify({exported_at:new Date().toISOString(),students,checklist_items:items,checklist_marks:marks,applications:apps,fees,staff},null,2),'application/json')});
+}
+async function chg(c,t){
+  if(c==='stu-pick'){ui.stu=t.value||null;return vChecklist()}
+  if(c==='item-title'){const v=t.value.trim(),i=S.items.find(x=>x.id===t.dataset.id);if(!v){t.value=i.title;return toast('Name cannot be empty',true)}if(v===i.title)return;return guard(async()=>{await must(sb.from('checklist_items').update({title:v}).eq('id',i.id));await reload('items');toast('Saved')})}
+  if(c==='month'){ui.month=t.value;return vFees()}
+  if(c==='fee-amt'){const n=Number(t.value);if(!(n>=0)){return toast('Enter a valid amount',true)}return saveFee(t.dataset.id,{amount:n})}
+  if(c==='fee-paid'){const cur=S.fees.find(f=>f.student_id===t.dataset.id)||{};return saveFee(t.dataset.id,{paid_on:t.checked?(cur.paid_on||today()):null})}
+}
+async function sub(s,f){const d=Object.fromEntries(new FormData(f).entries()),id=f.dataset.id;
+  if(s==='login'){const b=f.querySelector('button');b.disabled=true;const r=await sb.auth.signInWithPassword({email:d.email.trim(),password:d.password});if(r.error){return showLogin(/network|fetch/i.test(r.error.message)?'No internet connection.':'Wrong email or password.')}return boot()}
+  if(s==='stu')return guard(async()=>{const row={name:d.name.trim(),dob:d.dob||null,gender:d.gender||null,class_name:d.class_name.trim()||null,island:d.island.trim()||null,address:d.address.trim()||null,mother_name:d.mother_name.trim()||null,mother_phone:d.mother_phone.trim()||null,father_name:d.father_name.trim()||null,father_phone:d.father_phone.trim()||null,notes:d.notes.trim()||null};if(!row.name)throw new Error('Enter the student name');
+    if(ui.edit==='new')await must(sb.from('students').insert(row));else await must(sb.from('students').update(row).eq('id',ui.edit));
+    ui.edit=null;await reload('students');vStudents();toast('Saved')});
+  if(s==='item-add')return guard(async()=>{const t=d.title.trim();if(!t)return;const pos=S.items.reduce((m,i)=>Math.max(m,i.position),0)+1;await must(sb.from('checklist_items').insert({title:t,position:pos}));await reload('items');vChecklist();toast('Item added')});
+  if(s==='staff-add')return guard(async()=>{const em=d.email.trim().toLowerCase();await must(sb.rpc('create_staff',{p_email:em,p_password:d.password,p_name:d.name.trim(),p_role:d.role}));ui.created={name:d.name.trim(),email:em,password:d.password};await reload('staff');vStaff();window.scrollTo({top:0})});
+  if(s==='staff-edit')return guard(async()=>{await must(sb.rpc('update_staff',{p_user:id,p_name:d.name.trim(),p_role:d.role,p_active:d.active==='1'}));ui.editStaff=null;await reload('staff');vStaff();toast('Saved')});
+  if(s==='staff-pw')return guard(async()=>{await must(sb.rpc('set_staff_password',{p_user:id,p_password:d.password}));ui.pwFor=null;ui.created={name:(S.staff.find(p=>p.user_id===id)||{}).full_name||'the user',email:(S.staff.find(p=>p.user_id===id)||{}).email||'',password:d.password};vStaff();window.scrollTo({top:0})});
+  if(s==='pw')return guard(async()=>{if(d.a.length<8){ui.msg={t:'Use at least 8 characters.'};return vPw()}if(d.a!==d.b){ui.msg={t:'The two passwords do not match.'};return vPw()}const r=await sb.auth.updateUser({password:d.a});if(r.error){ui.msg={t:r.error.message};return vPw()}ui.msg={ok:true,t:'Password changed.'};vPw()});
+}
+boot();
+</script>
+</body>
+</html>
