@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Admission Form · Shining Stars Pre-school</title>
+<title>Admission Form &#xB7; Shining Stars Pre-school</title>
 <meta name="description" content="Apply for a place at Shining Stars Pre-school">
 <link rel="icon" href="assets/logo.jpg">
 <script src="assets/theme.js" data-tokens="form"></script>
@@ -33,7 +33,7 @@ legend{font-weight:700;color:var(--red-ink);margin-bottom:8px;padding:0}
 .f{display:grid;gap:6px;min-width:0}
 label,.lab{font-weight:600;font-size:14px}
 .opt{color:var(--muted);font-weight:400}
-input[type=text],input[type=tel],input[type=date]{display:block;width:100%;max-width:100%;height:50px;-webkit-appearance:none;appearance:none;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+input[type=text],input[type=tel],input[type=date],input[type=password]{display:block;width:100%;max-width:100%;height:50px;-webkit-appearance:none;appearance:none;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
 input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .age{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;color:var(--muted)}
 .age b{color:var(--ink)}
@@ -46,8 +46,8 @@ input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid 
 .file{border:1px dashed var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px}
 .file{min-width:0}.file input{font:inherit;max-width:100%;width:100%;min-width:0}
 .hint{color:var(--muted);font-size:13px}
-button.go{border:0;border-radius:14px;background:var(--red);color:var(--on-red);font:inherit;font-weight:700;font-size:17px;padding:14px;cursor:pointer}
-button.go[disabled]{opacity:.6;cursor:wait}
+button.go,a.go{border:0;border-radius:14px;background:var(--red);color:var(--on-red);font:inherit;font-weight:700;font-size:17px;padding:14px;cursor:pointer}
+a.go{border-radius:14px;background:var(--red);font-weight:700;font-size:17px;padding:14px;width:100%}button.go[disabled]{opacity:.6;cursor:wait}
 .err{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:10px 14px;font-weight:600}
 .done{text-align:center;justify-items:center}
 .tick{width:64px;height:64px;border-radius:50%;background:var(--ok-soft);display:grid;place-items:center}
@@ -63,7 +63,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
 <body dir="ltr">
 <main>
 <a class="home" href="/" data-i="back"></a>
-<header><img src="assets/logo.jpg" alt=""><div class="brand"><b data-i="school"></b><span data-i="tagline"></span></div><button class="lang" id="lang" type="button">ދިވެހި</button></header>
+<header><img src="assets/logo.jpg" alt=""><div class="brand"><b data-i="school"></b><span data-i="tagline"></span></div><button class="lang" id="lang" type="button">&#x78B;&#x7A8;&#x788;&#x7AC;&#x780;&#x7A8;</button></header>
 <h1 data-i="title"></h1><p class="sub" data-i="intro"></p>
 <form id="f" novalidate>
  <fieldset><legend data-i="child"></legend>
@@ -80,22 +80,27 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
   <div class="f"><label for="fn" data-i="father"></label><input id="fn" type="text" maxlength="120"></div>
   <div class="f"><label for="fp" data-i="phone"></label><input id="fp" type="tel" inputmode="tel" maxlength="30"></div>
  </fieldset>
+ <fieldset><legend data-i="acct"></legend>
+  <div class="hint" data-i="acctHint"></div>
+  <div class="f"><label for="pw" data-i="pw"></label><input id="pw" type="password" autocomplete="new-password" minlength="6" maxlength="72" dir="ltr" required></div>
+  <div class="f"><label for="pw2" data-i="pw2"></label><input id="pw2" type="password" autocomplete="new-password" minlength="6" maxlength="72" dir="ltr" required></div>
+ </fieldset>
  <fieldset><legend data-i="payment"></legend>
-  <div class="feebox"><div class="hint" data-i="feeLabel"></div><div class="feeamt" id="feeamt" dir="ltr">…</div><div class="payinfo" id="payinfo" hidden></div></div>
+  <div class="feebox"><div class="hint" data-i="feeLabel"></div><div class="feeamt" id="feeamt" dir="ltr">&#x2026;</div><div class="payinfo" id="payinfo" hidden></div></div>
   <div class="file"><label for="slip"><span data-i="slip"></span> <span class="opt" data-i="optional"></span></label><input id="slip" type="file" accept="image/*,application/pdf"><div class="hint" data-i="slipHint"></div><div class="hint" data-i="slipOpt"></div></div>
  </fieldset>
  <div class="err" id="err" role="alert" hidden></div>
  <button class="go" id="go" type="submit" data-i="submit"></button>
 </form>
-<section class="done" id="done" hidden><div class="tick"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h2 data-i="thanks" style="margin:0"></h2><p data-i="thanksText" style="margin:0;color:var(--muted)"></p><div><div class="hint" data-i="refLabel"></div><div class="ref" id="ref"></div></div></section>
+<section class="done" id="done" hidden><div class="tick"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h2 data-i="thanks" style="margin:0"></h2><p data-i="thanksText2" style="margin:0;color:var(--muted)"></p><a class="go" id="portal" href="/parent" data-i="goPortal" style="text-decoration:none;display:block;text-align:center;color:var(--on-red)"></a><div><div class="hint" data-i="refLabel"></div><div class="ref" id="ref"></div></div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 const SUPABASE_URL='https://ermwbpwtxdbtgvodvwgo.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVybXdicHd0eGRidGd2b2R2d2dvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDIzNzMsImV4cCI6MjExMTY3ODM3M30.Cwx5E7PKhFATO2xO553fIC5_KMLbQoxrVtv1ZwDK7gM';
 const TX={
-en:{school:'Shining Stars Pre-school',tagline:'Laying the foundation for tomorrow',title:'Admission Form',intro:'Please fill in the details of your child. The school will contact you after receiving this form.',child:'Child',name:'Student name (as in ID card)',dob:'Date of birth',age:'Age',gender:'Gender',male:'Male',female:'Female',address:'Address',island:'Island',parents:'Parents',mother:'Parent name (Mother)',father:'Parent name (Father)',phone:'Phone number',payment:'Payment',slip:'Payment slip',optional:'(optional)',slipHint:'Upload a photo or PDF of the slip. Maximum 5 MB.',submit:'Submit application',agePh:'Choose the date of birth to see the age',yrs:'years',mos:'months',req:'Please fill in: ',fName:'student name',fDob:'date of birth',fGender:'gender',fAddr:'address',fIsland:'island',big:'The file is larger than 5 MB.',type:'Only a photo or PDF can be uploaded.',fail:'Could not send the form. Check the internet and try again.',thanks:'Thank you',thanksText:'Your application has been received. The school will contact you.',refLabel:'Reference number',future:'The date of birth cannot be in the future.',sending:'Sending…',idc:'Student ID card number',idcHint:'Letters and numbers only (4–20). The parent will use this number to sign in to the Parent Portal.',fIdc:'ID card number',badIdc:'The ID card number must be 4–20 letters or numbers.',fee:'Admission fee',feeLabel:'Admission fee to pay',feeNone:'No admission fee is set at the moment.',payInfo:'How to pay',slipOpt:'Upload the payment slip, or pay at the school office.',mvr:'MVR',feeOnForm:'Admission fee',back:'← Home'},
-dv:{school:'ޝައިނިންގ ސްޓާރސް ޕްރީ ސްކޫލް',tagline:'މާދަމާގެ ބިންގަލް ޤާއިމްކުރަނީ',title:'އެޑްމިޝަން ފޯމް',intro:'ތިޔަބޭފުޅުންގެ ދަރިފުޅުގެ މައުލޫމާތު ފުރިހަމަކުރައްވާ. ފޯމް ލިބުމުން ސްކޫލުން ގުޅާނެއެވެ.',child:'ދަރިފުޅު',name:'ދަރިވަރުގެ ނަން (ކާޑުގައިވާ ގޮތަށް)',dob:'އުފަން ތާރީޚް',age:'އުމުރު',gender:'ޖިންސް',male:'ފިރިހެން',female:'އަންހެން',address:'އެޑްރެސް',island:'ރަށް',parents:'ބެލެނިވެރިން',mother:'ބެލެނިވެރިޔާގެ ނަން (މަންމަ)',father:'ބެލެނިވެރިޔާގެ ނަން (ބައްޕަ)',phone:'ފޯނު ނަންބަރު',payment:'ފައިސާ',slip:'ޕޭމަންޓް ސްލިޕް',optional:'(ބޭނުންނަމަ)',slipHint:'ސްލިޕްގެ ފޮޓޯ ނުވަތަ PDF އަޕްލޯޑް ކުރައްވާ. އެންމެ ބޮޑު 5 MB.',submit:'ފޯމް ފޮނުއްވާ',agePh:'އުމުރު ދައްކާނެ ގޮތަށް އުފަން ތާރީޚް ހޮވާ',yrs:'އަހަރު',mos:'މަސް',req:'ފުރިހަމަ ކުރައްވާ: ',fName:'ދަރިވަރުގެ ނަން',fDob:'އުފަން ތާރީޚް',fGender:'ޖިންސް',fAddr:'އެޑްރެސް',fIsland:'ރަށް',big:'ފައިލް 5 MB އަށްވުރެ ބޮޑުވެއްޖެ.',type:'ފޮޓޯ ނުވަތަ PDF ހަމައެކަނި އަޕްލޯޑް ކުރެވެއެވެ.',fail:'ފޯމް ފޮނުވެން ނެތް. އިންޓަނެޓް ބަލާ އަލުން މަސައްކަތް ކުރައްވާ.',thanks:'ޝުކުރިއްޔާ',thanksText:'ތިޔަބޭފުޅުންގެ ފޯމް ލިބިއްޖެ. ސްކޫލުން ގުޅާނެއެވެ.',refLabel:'ރެފަރެންސް ނަންބަރު',future:'އުފަން ތާރީޚް މުސްތަޤްބަލުގައި ނުވާނެއެވެ.',sending:'ފޮނުވަނީ…',idc:'ދަރިވަރުގެ އައިޑީ ކާޑު ނަންބަރު',idcHint:'އަކުރު އަދި ނަންބަރު ގޮތުން ހަމައެކަނި (4–20). މި ނަންބަރުން ބެލެނިވެރިޔާ ޕެރަންޓް ޕޯޓަލްއަށް ވަދެވޭނެއެވެ.',fIdc:'އައިޑީ ކާޑު ނަންބަރު',badIdc:'އައިޑީ ކާޑު ނަންބަރަކީ 4 އިން 20 އަކުރު ނުވަތަ ނަންބަރު ކަމުގައި ވާންޖެހެއެވެ.',fee:'އެޑްމިޝަން ފީ',feeLabel:'ދައްކަންޖެހޭ އެޑްމިޝަން ފީ',feeNone:'މިހާރު އެޑްމިޝަން ފީ ކަނޑައަޅާފައެއް ނުވޭ.',payInfo:'ފައިސާ ދައްކާނެ ގޮތް',slipOpt:'ޕޭމަންޓް ސްލިޕް އަޕްލޯޑް ކުރައްވާ، ނުވަތަ ސްކޫލް އޮފީހުގައި ދައްކަވާ.',mvr:'ރ.',feeOnForm:'އެޑްމިޝަން ފީ',back:'← ހޯމް'}
+en:{school:'Shining Stars Pre-school',tagline:'Laying the foundation for tomorrow',title:'Admission Form',intro:'Please fill in the details of your child. The school will contact you after receiving this form.',child:'Child',name:'Student name (as in ID card)',dob:'Date of birth',age:'Age',gender:'Gender',male:'Male',female:'Female',address:'Address',island:'Island',parents:'Parents',mother:'Parent name (Mother)',father:'Parent name (Father)',phone:'Phone number',payment:'Payment',slip:'Payment slip',optional:'(optional)',slipHint:'Upload a photo or PDF of the slip. Maximum 5 MB.',submit:'Submit application',agePh:'Choose the date of birth to see the age',yrs:'years',mos:'months',req:'Please fill in: ',fName:'student name',fDob:'date of birth',fGender:'gender',fAddr:'address',fIsland:'island',big:'The file is larger than 5 MB.',type:'Only a photo or PDF can be uploaded.',fail:'Could not send the form. Check the internet and try again.',thanks:'Thank you',thanksText:'Your application has been received. The school will contact you.',refLabel:'Reference number',future:'The date of birth cannot be in the future.',sending:'Sending…',idc:'Student ID card number',idcHint:'Letters and numbers only (4–20). The parent will use this number to sign in to the Parent Portal.',fIdc:'ID card number',badIdc:'The ID card number must be 4–20 letters or numbers.',fee:'Admission fee',feeLabel:'Admission fee to pay',feeNone:'No admission fee is set at the moment.',payInfo:'How to pay',slipOpt:'Upload the payment slip, or pay at the school office.',mvr:'MVR',feeOnForm:'Admission fee',back:'← Home',acct:'Parent Portal account',acctHint:'Your user name is the student ID card number above. Choose a password (at least 6 characters).',pw:'Password',pw2:'Confirm password',fPw:'password',fPhone:'a parent phone number',pwShort:'The password must be at least 6 characters.',pwMatch:'The two passwords do not match.',pwBad:'Please choose a different password.',thanksText2:'Your child is registered and your application has been received. Sign in to the Parent Portal with your child\'s ID card number and the password you chose.',goPortal:'Open the Parent Portal'},
+dv:{school:'ޝައިނިންގ ސްޓާރސް ޕްރީ ސްކޫލް',tagline:'މާދަމާގެ ބިންގަލް ޤާއިމްކުރަނީ',title:'އެޑްމިޝަން ފޯމް',intro:'ތިޔަބޭފުޅުންގެ ދަރިފުޅުގެ މައުލޫމާތު ފުރިހަމަކުރައްވާ. ފޯމް ލިބުމުން ސްކޫލުން ގުޅާނެއެވެ.',child:'ދަރިފުޅު',name:'ދަރިވަރުގެ ނަން (ކާޑުގައިވާ ގޮތަށް)',dob:'އުފަން ތާރީޚް',age:'އުމުރު',gender:'ޖިންސް',male:'ފިރިހެން',female:'އަންހެން',address:'އެޑްރެސް',island:'ރަށް',parents:'ބެލެނިވެރިން',mother:'ބެލެނިވެރިޔާގެ ނަން (މަންމަ)',father:'ބެލެނިވެރިޔާގެ ނަން (ބައްޕަ)',phone:'ފޯނު ނަންބަރު',payment:'ފައިސާ',slip:'ޕޭމަންޓް ސްލިޕް',optional:'(ބޭނުންނަމަ)',slipHint:'ސްލިޕްގެ ފޮޓޯ ނުވަތަ PDF އަޕްލޯޑް ކުރައްވާ. އެންމެ ބޮޑު 5 MB.',submit:'ފޯމް ފޮނުއްވާ',agePh:'އުމުރު ދައްކާނެ ގޮތަށް އުފަން ތާރީޚް ހޮވާ',yrs:'އަހަރު',mos:'މަސް',req:'ފުރިހަމަ ކުރައްވާ: ',fName:'ދަރިވަރުގެ ނަން',fDob:'އުފަން ތާރީޚް',fGender:'ޖިންސް',fAddr:'އެޑްރެސް',fIsland:'ރަށް',big:'ފައިލް 5 MB އަށްވުރެ ބޮޑުވެއްޖެ.',type:'ފޮޓޯ ނުވަތަ PDF ހަމައެކަނި އަޕްލޯޑް ކުރެވެއެވެ.',fail:'ފޯމް ފޮނުވެން ނެތް. އިންޓަނެޓް ބަލާ އަލުން މަސައްކަތް ކުރައްވާ.',thanks:'ޝުކުރިއްޔާ',thanksText:'ތިޔަބޭފުޅުންގެ ފޯމް ލިބިއްޖެ. ސްކޫލުން ގުޅާނެއެވެ.',refLabel:'ރެފަރެންސް ނަންބަރު',future:'އުފަން ތާރީޚް މުސްތަޤްބަލުގައި ނުވާނެއެވެ.',sending:'ފޮނުވަނީ…',idc:'ދަރިވަރުގެ އައިޑީ ކާޑު ނަންބަރު',idcHint:'އަކުރު އަދި ނަންބަރު ގޮތުން ހަމައެކަނި (4–20). މި ނަންބަރުން ބެލެނިވެރިޔާ ޕެރަންޓް ޕޯޓަލްއަށް ވަދެވޭނެއެވެ.',fIdc:'އައިޑީ ކާޑު ނަންބަރު',badIdc:'އައިޑީ ކާޑު ނަންބަރަކީ 4 އިން 20 އަކުރު ނުވަތަ ނަންބަރު ކަމުގައި ވާންޖެހެއެވެ.',fee:'އެޑްމިޝަން ފީ',feeLabel:'ދައްކަންޖެހޭ އެޑްމިޝަން ފީ',feeNone:'މިހާރު އެޑްމިޝަން ފީ ކަނޑައަޅާފައެއް ނުވޭ.',payInfo:'ފައިސާ ދައްކާނެ ގޮތް',slipOpt:'ޕޭމަންޓް ސްލިޕް އަޕްލޯޑް ކުރައްވާ، ނުވަތަ ސްކޫލް އޮފީހުގައި ދައްކަވާ.',mvr:'ރ.',feeOnForm:'އެޑްމިޝަން ފީ',back:'← ހޯމް',acct:'ޕެރަންޓް ޕޯޓަލް އެކައުންޓް',acctHint:'ތިޔަބޭފުޅުންގެ ޔޫޒަރނެއިމަކީ މަތީގައިވާ ދަރިވަރުގެ އައިޑީ ކާޑު ނަންބަރެވެ. ޕާސްވޯޑެއް (މަދުވެގެން 6 އަކުރު) ހިއްސާކުރައްވާ.',pw:'ޕާސްވޯޑް',pw2:'ޕާސްވޯޑް އަލުން ޖަހާ',fPw:'ޕާސްވޯޑް',fPhone:'ބެލެނިވެރިއެއްގެ ފޯނު ނަންބަރު',pwShort:'ޕާސްވޯޑަކީ މަދުވެގެން 6 އަކުރު ކަމުގައި ވާންޖެހެއެވެ.',pwMatch:'ޕާސްވޯޑް ދެފަހަރު ޖެހިފައިވަނީ ތަފާތަށެވެ.',pwBad:'އެހެން ޕާސްވޯޑެއް ހޮވާ.',thanksText2:'ތިޔަބޭފުޅުންގެ ދަރިފުޅު ރެޖިސްޓަރީ ކުރެވި، ފޯމް ލިބިއްޖެ. ދަރިވަރުގެ އައިޑީ ކާޑު ނަންބަރާއި ހޮވާފައިވާ ޕާސްވޯޑުން ޕެރަންޓް ޕޯޓަލްއަށް ވަދެވޭނެއެވެ.',goPortal:'ޕެރަންޓް ޕޯޓަލް ހުޅުވާ'}
 };
 let L='en';const $=id=>document.getElementById(id);
 function tr(k){return TX[L][k]}
@@ -117,6 +122,8 @@ $('f').addEventListener('submit',async ev=>{
   if(miss.length)return showErr(tr('req')+miss.join(', '));
   if(ageText(v.dob)===tr('future'))return showErr(tr('future'));
   if(!/^[A-Z0-9]{4,20}$/.test(v.idc))return showErr(tr('badIdc'));
+  if(!$('mp').value.trim()&&!$('fp').value.trim())return showErr(tr('req')+tr('fPhone'));
+  const pw=$('pw').value;if(pw.length<6)return showErr(tr('pwShort'));if(pw!==$('pw2').value)return showErr(tr('pwMatch'));if(/^0+$/.test(pw)||pw.toLowerCase()==='welcome@123')return showErr(tr('pwBad'));
   const file=$('slip').files[0];
   if(file){if(file.size>5*1024*1024)return showErr(tr('big'));if(!/^image\//.test(file.type)&&file.type!=='application/pdf')return showErr(tr('type'))}
   if(!sb)return showErr(tr('fail'));
@@ -125,10 +132,10 @@ $('f').addEventListener('submit',async ev=>{
     const id=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));let slip=null;
     if(file){const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,5)||'jpg';slip=id+'/slip.'+ext;
       const up=await sb.storage.from('slips').upload(slip,file,{contentType:file.type,upsert:false});if(up.error)throw up.error}
-    const ins=await sb.from('applications').insert({id,student_name:v.name,dob:v.dob,gender:g.value,address:v.addr,island:v.island,id_card:v.idc,mother_name:$('mn').value.trim()||null,mother_phone:$('mp').value.trim()||null,father_name:$('fn').value.trim()||null,father_phone:$('fp').value.trim()||null,slip_path:slip});
+    const ins=await sb.rpc('submit_admission',{p_id:id,p_password:pw,p_student_name:v.name,p_dob:v.dob,p_gender:g.value,p_address:v.addr,p_island:v.island,p_id_card:v.idc,p_mother_name:$('mn').value.trim()||null,p_mother_phone:$('mp').value.trim()||null,p_father_name:$('fn').value.trim()||null,p_father_phone:$('fp').value.trim()||null,p_slip_path:slip});
     if(ins.error)throw ins.error;
     $('ref').textContent=id.slice(0,8).toUpperCase();$('f').hidden=true;$('done').hidden=false;window.scrollTo({top:0});
-  }catch(e){console.error(e);showErr(tr('fail'));btn.disabled=false;btn.textContent=old}
+  }catch(e){console.error(e);showErr(e&&e.code==='P0001'&&e.message?e.message:tr('fail'));btn.disabled=false;btn.textContent=old}
 });
 apply();
 </script>
