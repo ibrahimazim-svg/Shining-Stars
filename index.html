@@ -3,124 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Admission Form · Shining Stars Pre-school</title>
+<title>Shining Stars Pre-school</title>
+<meta name="description" content="Shining Stars Pre-school: admission form, parent portal and staff portal">
 <link rel="icon" href="assets/logo.jpg">
 <script src="assets/theme.js" data-tokens="form"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+Thaana:wght@400;700&display=swap">
 <style>
-:root{--bg:#F3F2F4;--surface:#fff;--ink:#1B1618;--muted:#6B6367;--line:#E0DBDD;--red:#D6191F;--red-ink:#B0121A;--red-soft:#FCE9EA;--ok:#17794F;--ok-soft:#E3F4EB;--bad:#A31621;--bad-soft:#FBE4E6;--on-red:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#110E10;--surface:#1D191B;--ink:#F3EFF0;--muted:#A99FA3;--line:#342E31;--red:#F0484F;--red-ink:#FF8A90;--red-soft:#3A1A1D;--ok:#4CC38A;--ok-soft:#173226;--bad:#FF7A84;--bad-soft:#3F1A1E;--on-red:#140A0C;color-scheme:dark}}
+:root{--bg:#F3F2F4;--surface:#fff;--ink:#1B1618;--muted:#6B6367;--line:#E0DBDD;--red:#D6191F;--red-ink:#B0121A;--red-soft:#FCE9EA;--on-red:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#110E10;--surface:#1D191B;--ink:#F3EFF0;--muted:#A99FA3;--line:#342E31;--red:#F0484F;--red-ink:#FF8A90;--red-soft:#3A1A1D;--on-red:#140A0C;color-scheme:dark}}
 *{box-sizing:border-box}
-[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;overflow-x:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Public Sans',system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-block:0 40px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Public Sans',system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-block:24px 40px}
 body[dir=rtl]{font-family:'Noto Sans Thaana',sans-serif;line-height:1.8}
-body[dir=rtl] h1,body[dir=rtl] h2,body[dir=rtl] .brand b{font-family:'Noto Sans Thaana',sans-serif}
-main{max-width:560px;width:100%;margin:0 auto;min-width:0}
-header{display:flex;align-items:center;gap:12px;padding:16px 0 8px}
-header img{width:56px;height:56px;border-radius:14px;background:#fff;border:1px solid var(--line);padding:3px;object-fit:contain;flex:none}
-.brand{flex:1;min-width:0}.brand b{display:block;color:var(--red);font-size:18px;line-height:1.25;text-transform:uppercase;letter-spacing:.01em}
-body[dir=rtl] .brand b{text-transform:none}
-.brand span{display:block;color:var(--muted);font-size:13px}
+main{max-width:480px;margin:0 auto;display:grid;gap:14px}
+.top{display:flex;justify-content:flex-end}
 .lang{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-weight:600;cursor:pointer}
-h1{font-size:26px;line-height:1.25;margin:18px 0 4px}
-.sub{color:var(--muted);margin:0 0 16px}
-form,.done{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;min-width:0}
-fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;min-inline-size:0}
-legend{font-weight:700;color:var(--red-ink);margin-bottom:8px;padding:0}
-.f{display:grid;gap:6px;min-width:0}
-label,.lab{font-weight:600;font-size:14px}
-.opt{color:var(--muted);font-weight:400}
-input[type=text],input[type=tel],input[type=date]{display:block;width:100%;max-width:100%;height:50px;-webkit-appearance:none;appearance:none;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
-input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.age{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;color:var(--muted)}
-.age b{color:var(--ink)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg input{position:absolute;opacity:0}
-.seg label{display:block;text-align:center;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;cursor:pointer;font-weight:600}
-.seg input:checked+label{background:var(--red);border-color:var(--red);color:var(--on-red)}
-.seg input:focus-visible+label{outline:3px solid var(--red);outline-offset:2px}
-.seg div{position:relative}
-.file{border:1px dashed var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px}
-.file{min-width:0}.file input{font:inherit;max-width:100%;width:100%;min-width:0}
-.hint{color:var(--muted);font-size:13px}
-button.go{border:0;border-radius:14px;background:var(--red);color:var(--on-red);font:inherit;font-weight:700;font-size:17px;padding:14px;cursor:pointer}
-button.go[disabled]{opacity:.6;cursor:wait}
-.err{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:10px 14px;font-weight:600}
-.done{text-align:center;justify-items:center}
-.tick{width:64px;height:64px;border-radius:50%;background:var(--ok-soft);display:grid;place-items:center}
-.tick svg{width:34px;height:34px;fill:none;stroke:var(--ok);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-.ref{font-weight:700;font-size:20px;letter-spacing:.06em;direction:ltr}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.two>*{min-width:0}
-input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
-@media (max-width:480px){.two{grid-template-columns:minmax(0,1fr)}form,.done{padding:16px;border-radius:18px}h1{font-size:24px}.brand b{font-size:16px}}
+.hero{text-align:center;display:grid;justify-items:center;gap:6px;padding:8px 0 6px}
+.hero img{width:92px;height:92px;border-radius:22px;background:#fff;border:1px solid var(--line);padding:6px;object-fit:contain}
+h1{margin:6px 0 0;font-size:26px;line-height:1.25;color:var(--red);text-transform:uppercase;letter-spacing:.01em}
+body[dir=rtl] h1{text-transform:none}
+.hero p{margin:0;color:var(--muted)}
+a.card{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;color:inherit;text-decoration:none}
+a.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a.card.main{background:var(--red);border-color:var(--red);color:var(--on-red)}
+a.card.main .s{color:inherit;opacity:.9}
+.ico{width:46px;height:46px;border-radius:14px;background:var(--red-soft);color:var(--red-ink);display:grid;place-items:center;flex:none}
+.main .ico{background:rgba(255,255,255,.2);color:inherit}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.t{flex:1;min-width:0}.t b{display:block;font-size:17px}.s{display:block;color:var(--muted);font-size:14px}
+.arr{flex:none;opacity:.6}body[dir=rtl] .arr{transform:scaleX(-1)}
 </style>
 </head>
 <body dir="ltr">
 <main>
-<header><img src="assets/logo.jpg" alt=""><div class="brand"><b data-i="school"></b><span data-i="tagline"></span></div><button class="lang" id="lang" type="button">ދިވެހި</button></header>
-<h1 data-i="title"></h1><p class="sub" data-i="intro"></p>
-<form id="f" novalidate>
- <fieldset><legend data-i="child"></legend>
-  <div class="f"><label for="name" data-i="name"></label><input id="name" type="text" autocomplete="off" maxlength="120" required></div>
-  <div class="f"><label for="dob" data-i="dob"></label><input id="dob" type="date" required></div>
-  <div class="f"><span class="lab" data-i="age"></span><div class="age" id="age" aria-live="polite"></div></div>
-  <div class="f"><span class="lab" data-i="gender"></span><div class="seg" role="radiogroup"><div><input type="radio" name="g" id="gm" value="Male"><label for="gm" data-i="male"></label></div><div><input type="radio" name="g" id="gf" value="Female"><label for="gf" data-i="female"></label></div></div></div>
-  <div class="two"><div class="f"><label for="addr" data-i="address"></label><input id="addr" type="text" maxlength="200" required></div><div class="f"><label for="island" data-i="island"></label><input id="island" type="text" maxlength="80" required></div></div>
- </fieldset>
- <fieldset><legend data-i="parents"></legend>
-  <div class="f"><label for="mn" data-i="mother"></label><input id="mn" type="text" maxlength="120"></div>
-  <div class="f"><label for="mp" data-i="phone"></label><input id="mp" type="tel" inputmode="tel" maxlength="30"></div>
-  <div class="f"><label for="fn" data-i="father"></label><input id="fn" type="text" maxlength="120"></div>
-  <div class="f"><label for="fp" data-i="phone"></label><input id="fp" type="tel" inputmode="tel" maxlength="30"></div>
- </fieldset>
- <fieldset><legend data-i="payment"></legend>
-  <div class="file"><label for="slip"><span data-i="slip"></span> <span class="opt" data-i="optional"></span></label><input id="slip" type="file" accept="image/*,application/pdf"><div class="hint" data-i="slipHint"></div></div>
- </fieldset>
- <div class="err" id="err" role="alert" hidden></div>
- <button class="go" id="go" type="submit" data-i="submit"></button>
-</form>
-<section class="done" id="done" hidden><div class="tick"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h2 data-i="thanks" style="margin:0"></h2><p data-i="thanksText" style="margin:0;color:var(--muted)"></p><div><div class="hint" data-i="refLabel"></div><div class="ref" id="ref"></div></div></section>
+<div class="top"><button class="lang" id="lang" type="button">ދިވެހި</button></div>
+<div class="hero"><img src="assets/logo.jpg" alt=""><h1 data-i="school"></h1><p data-i="tagline"></p></div>
+<a class="card main" href="/admission"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><div class="t"><b data-i="adm"></b><span class="s" data-i="admS"></span></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+<a class="card" href="/parent"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.4 3-5.2 6-5.2s5.5 1.8 6 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14.2c2.2.2 3.7 1.7 4 4.3"/></svg></div><div class="t"><b data-i="par"></b><span class="s" data-i="parS"></span></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+<a class="card" href="/portal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.2 7.7 8 9 4.8-1.3 8-4.5 8-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></div><div class="t"><b data-i="stf"></b><span class="s" data-i="stfS"></span></div><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const SUPABASE_URL='https://ermwbpwtxdbtgvodvwgo.supabase.co';
-const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVybXdicHd0eGRidGd2b2R2d2dvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDIzNzMsImV4cCI6MjExMTY3ODM3M30.Cwx5E7PKhFATO2xO553fIC5_KMLbQoxrVtv1ZwDK7gM';
-const TX={
-en:{school:'Shining Stars Pre-school',tagline:'Laying the foundation for tomorrow',title:'Admission Form',intro:'Please fill in the details of your child. The school will contact you after receiving this form.',child:'Child',name:'Student name (as in ID card)',dob:'Date of birth',age:'Age',gender:'Gender',male:'Male',female:'Female',address:'Address',island:'Island',parents:'Parents',mother:'Parent name (Mother)',father:'Parent name (Father)',phone:'Phone number',payment:'Payment',slip:'Payment slip',optional:'(optional)',slipHint:'Upload a photo or PDF of the slip. Maximum 5 MB.',submit:'Submit application',agePh:'Choose the date of birth to see the age',yrs:'years',mos:'months',req:'Please fill in: ',fName:'student name',fDob:'date of birth',fGender:'gender',fAddr:'address',fIsland:'island',big:'The file is larger than 5 MB.',type:'Only a photo or PDF can be uploaded.',fail:'Could not send the form. Check the internet and try again.',thanks:'Thank you',thanksText:'Your application has been received. The school will contact you.',refLabel:'Reference number',future:'The date of birth cannot be in the future.',sending:'Sending…'},
-dv:{school:'ޝައިނިންގ ސްޓާރސް ޕްރީ ސްކޫލް',tagline:'މާދަމާގެ ބިންގަލް ޤާއިމްކުރަނީ',title:'އެޑްމިޝަން ފޯމް',intro:'ތިޔަބޭފުޅުންގެ ދަރިފުޅުގެ މައުލޫމާތު ފުރިހަމަކުރައްވާ. ފޯމް ލިބުމުން ސްކޫލުން ގުޅާނެއެވެ.',child:'ދަރިފުޅު',name:'ދަރިވަރުގެ ނަން (ކާޑުގައިވާ ގޮތަށް)',dob:'އުފަން ތާރީޚް',age:'އުމުރު',gender:'ޖިންސް',male:'ފިރިހެން',female:'އަންހެން',address:'އެޑްރެސް',island:'ރަށް',parents:'ބެލެނިވެރިން',mother:'ބެލެނިވެރިޔާގެ ނަން (މަންމަ)',father:'ބެލެނިވެރިޔާގެ ނަން (ބައްޕަ)',phone:'ފޯނު ނަންބަރު',payment:'ފައިސާ',slip:'ޕޭމަންޓް ސްލިޕް',optional:'(ބޭނުންނަމަ)',slipHint:'ސްލިޕްގެ ފޮޓޯ ނުވަތަ PDF އަޕްލޯޑް ކުރައްވާ. އެންމެ ބޮޑު 5 MB.',submit:'ފޯމް ފޮނުއްވާ',agePh:'އުމުރު ދައްކާނެ ގޮތަށް އުފަން ތާރީޚް ހޮވާ',yrs:'އަހަރު',mos:'މަސް',req:'ފުރިހަމަ ކުރައްވާ: ',fName:'ދަރިވަރުގެ ނަން',fDob:'އުފަން ތާރީޚް',fGender:'ޖިންސް',fAddr:'އެޑްރެސް',fIsland:'ރަށް',big:'ފައިލް 5 MB އަށްވުރެ ބޮޑުވެއްޖެ.',type:'ފޮޓޯ ނުވަތަ PDF ހަމައެކަނި އަޕްލޯޑް ކުރެވެއެވެ.',fail:'ފޯމް ފޮނުވެން ނެތް. އިންޓަނެޓް ބަލާ އަލުން މަސައްކަތް ކުރައްވާ.',thanks:'ޝުކުރިއްޔާ',thanksText:'ތިޔަބޭފުޅުންގެ ފޯމް ލިބިއްޖެ. ސްކޫލުން ގުޅާނެއެވެ.',refLabel:'ރެފަރެންސް ނަންބަރު',future:'އުފަން ތާރީޚް މުސްތަޤްބަލުގައި ނުވާނެއެވެ.',sending:'ފޮނުވަނީ…'}
-};
+const TX={en:{school:'Shining Stars Pre-school',tagline:'Laying the foundation for tomorrow',adm:'Admission form',admS:'Apply for a place for your child',par:'Parent Portal',parS:'Attendance, fees and report books',stf:'Staff Portal',stfS:'Admins and teachers sign in'},
+dv:{school:'ޝައިނިންގ ސްޓާރސް ޕްރީ ސްކޫލް',tagline:'މާދަމާގެ ބިންގަލް ޤާއިމްކުރަނީ',adm:'އެޑްމިޝަން ފޯމް',admS:'ދަރިފުޅަށް ޖާގައެއް އެދި ފޯމް ފުރަވާ',par:'ޕެރަންޓް ޕޯޓަލް',parS:'އެޓެންޑެންސް، ފީ އަދި ރިޕޯޓް ފޮތް',stf:'ސްޓާފް ޕޯޓަލް',stfS:'އެޑްމިން އަދި ޓީޗަރުން ވަދެވޭނެ'}};
 let L='en';const $=id=>document.getElementById(id);
-function tr(k){return TX[L][k]}
-function ageText(v){if(!v)return tr('agePh');const [y,m,d]=v.split('-').map(Number),n=new Date();let mo=(n.getFullYear()-y)*12+(n.getMonth()+1-m);if(n.getDate()<d)mo--;if(mo<0)return tr('future');const yy=Math.floor(mo/12),mm=mo%12;return '<b>'+yy+'</b> '+tr('yrs')+(mm?' <b>'+mm+'</b> '+tr('mos'):'')}
-function apply(){document.body.dir=L==='dv'?'rtl':'ltr';document.documentElement.lang=L;document.querySelectorAll('[data-i]').forEach(e=>{const v=tr(e.dataset.i);if(v!=null)e.textContent=v});$('lang').textContent=L==='en'?'ދިވެހި':'English';$('age').innerHTML=ageText($('dob').value);document.title=tr('title')+' · '+tr('school')}
-$('lang').onclick=()=>{L=L==='en'?'dv':'en';apply()};
-$('dob').max=new Date().toISOString().slice(0,10);
-$('dob').addEventListener('input',()=>{$('age').innerHTML=ageText($('dob').value)});
-const sb=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false}}):null;
-function showErr(m){const e=$('err');e.textContent=m;e.hidden=false;e.scrollIntoView({block:'center',behavior:'smooth'})}
-$('f').addEventListener('submit',async ev=>{
-  ev.preventDefault();$('err').hidden=true;
-  const g=document.querySelector('input[name=g]:checked'),v={name:$('name').value.trim(),dob:$('dob').value,addr:$('addr').value.trim(),island:$('island').value.trim()};
-  const miss=[];if(!v.name)miss.push(tr('fName'));if(!v.dob)miss.push(tr('fDob'));if(!g)miss.push(tr('fGender'));if(!v.addr)miss.push(tr('fAddr'));if(!v.island)miss.push(tr('fIsland'));
-  if(miss.length)return showErr(tr('req')+miss.join(', '));
-  if(ageText(v.dob)===tr('future'))return showErr(tr('future'));
-  const file=$('slip').files[0];
-  if(file){if(file.size>5*1024*1024)return showErr(tr('big'));if(!/^image\//.test(file.type)&&file.type!=='application/pdf')return showErr(tr('type'))}
-  if(!sb)return showErr(tr('fail'));
-  const btn=$('go');btn.disabled=true;const old=btn.textContent;btn.textContent=tr('sending');
-  try{
-    const id=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));let slip=null;
-    if(file){const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,5)||'jpg';slip=id+'/slip.'+ext;
-      const up=await sb.storage.from('slips').upload(slip,file,{contentType:file.type,upsert:false});if(up.error)throw up.error}
-    const ins=await sb.from('applications').insert({id,student_name:v.name,dob:v.dob,gender:g.value,address:v.addr,island:v.island,mother_name:$('mn').value.trim()||null,mother_phone:$('mp').value.trim()||null,father_name:$('fn').value.trim()||null,father_phone:$('fp').value.trim()||null,slip_path:slip});
-    if(ins.error)throw ins.error;
-    $('ref').textContent=id.slice(0,8).toUpperCase();$('f').hidden=true;$('done').hidden=false;window.scrollTo({top:0});
-  }catch(e){console.error(e);showErr(tr('fail'));btn.disabled=false;btn.textContent=old}
-});
-apply();
+function apply(){document.body.dir=L==='dv'?'rtl':'ltr';document.documentElement.lang=L;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=TX[L][e.dataset.i]);$('lang').textContent=L==='en'?'ދިވެހި':'English'}
+$('lang').onclick=()=>{L=L==='en'?'dv':'en';apply()};apply();
 </script>
 </body>
 </html>
