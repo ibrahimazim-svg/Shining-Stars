@@ -14,6 +14,7 @@ st.textContent=`.rb2{box-sizing:border-box;width:182mm;height:268mm;margin:0 aut
 .rb2-cov .lg{width:210px;max-width:60%;height:auto;border:0;border-radius:0;background:none;object-fit:contain}
 .rb2-cov h1{margin:0;font-size:27px;letter-spacing:.04em;color:#D6191F}
 .rb2-cov .tm{font-size:15px;font-weight:600;margin:0}.rb2-cov .dt{margin:0;color:#555}
+.rb2-cov .nmdv{margin:12px 0 0;font:400 34px/1.5 'MV Waheed','Faruma',sans-serif;max-width:100%;overflow-wrap:anywhere}.rb2-cov .nmdv+.nm{margin-top:2px;font-size:19px;font-weight:600}
 .rb2-cov .nm{margin:10px 0 0;font-size:26px;font-weight:700;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
 .rb2-dl{display:grid;grid-template-columns:150px 1fr;width:100%;text-align:start;border:1px solid #e3e3e3;border-radius:10px;overflow:hidden;margin:6px 0 0}
 .rb2-dl b{background:#fdf0f0;padding:7px 12px;border-bottom:1px solid #eee;font-weight:600}
@@ -68,13 +69,13 @@ const fromRow=r=>({sid:r.student_id,id:r.id,term:r.term,from:r.from_date,to:r.to
 function pages(d){
 const sn=d.snap||{},s=Object.assign({},sn,stu(d.sid)||{}),a=sn.att||{},its=sn.items||[],done=its.filter(i=>i.done).length;
 const to=d.to<today()?d.to:today(),days=CAL.count(d.from,to),pct=a.marked?Math.round(((a.present||0)+(a.late||0))/a.marked*100):null;
-const dv=isDv(d),X=dv?DV:null,fd=dv?dvDate:fdate,tm=dv?dvTerm(d.term):semEn(d.term),cl=dv?' dv':'',dr=dv?' dir="rtl"':'';
+const ndv=((sn.ndv!==undefined?sn.ndv:s.name_dv)||'').trim(),dv=isDv(d),X=dv?DV:null,fd=dv?dvDate:fdate,tm=dv?dvTerm(d.term):semEn(d.term),cl=dv?' dv':'',dr=dv?' dir="rtl"':'';
 const head=p=>`<div class="rb2-h"><img src="${LOGO}" alt=""><div><b>${dv?X.sch:SCHOOL}</b><span>${dv?X.sub:'Student Report Book'}</span></div><div class="r">${esc(tm)}<br>${esc(fd(d.from))} – ${esc(fd(d.to))}</div></div>`;
-const foot=p=>`<div class="rb2-f"><span>${dv?X.sch+' · '+X.rep:SCHOOL+' · Report Book'}</span><span dir="auto">${esc((dv&&s.name_dv)||s.name||'')}</span><span>${dv?X.pg+' '+p+' / 2':'Page '+p+' of 2'}</span></div>`;
+const foot=p=>`<div class="rb2-f"><span>${dv?X.sch+' · '+X.rep:SCHOOL+' · Report Book'}</span><span dir="auto">${esc((dv&&ndv)||s.name||'')}</span><span>${dv?X.pg+' '+p+' / 2':'Page '+p+' of 2'}</span></div>`;
 const row=(k,v)=>`<b>${k}</b><span dir="auto">${v==null||v===''?'–':esc(v)}</span>`;
 const place=[s.address,s.island].filter(Boolean).join(', ');
 const p1=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b rb2-cov"><img class="lg" src="${COVER}" alt=""><h1>${dv?X.sub:'STUDENT REPORT BOOK'}</h1><p class="tm">${esc(tm)}</p><p class="dt">${esc(fd(d.from))} – ${esc(fd(d.to))}</p>
-<p class="nm" dir="auto">${esc((dv&&s.name_dv)||s.name||'')}</p></div>${foot(1)}</section>`;
+${!dv&&ndv?`<p class="nmdv" dir="rtl" lang="dv">${esc(ndv)}</p>`:''}<p class="nm" dir="auto">${esc((dv&&ndv)||s.name||'')}</p></div>${foot(1)}</section>`;
 const box=(t,v)=>`<div class="rb2-g"><h3>${t}</h3><div class="rb2-box" dir="auto">${esc(v||'')}</div></div>`;
 const shown=its.slice(0,20);
 const p2=`<section class="rb2${cl}${dv?' p2':''}"${dr}>${head()}<div class="rb2-b">${box(dv?X.imp:'Need to improve',d.next_steps)}${box(dv?X.won:'Student improvements',sn.improve)}${box(dv?X.cm:'Class teacher comment',d.comment)}
@@ -105,10 +106,11 @@ const attOf=(sid,from,to)=>all(()=>sb.from('attendance').select('*').eq('student
 const snapOf=(s,att)=>{const c=k=>att.filter(a=>a.status===k).length;return{att:{present:c('present'),absent:c('absent'),late:c('late'),marked:att.length},items:S.items.filter(i=>i.active).map(i=>({title:i.title,done:S.marks.some(m=>m.student_id===s.id&&m.item_id===i.id&&m.done)}))}};
 
 function keep(){const d=ui.rbd,f=document.querySelector('#ov form[data-s=rb-save]');if(!d||!f)return;const v=fm(f);
-d.next_steps=v.next_steps||'';d.comment=v.comment||'';d.snap=Object.assign({},d.snap,{improve:v.improve||'',teacher:(v.tname||'').trim()||TEACHER,sig:v.sig?1:0,lang:v.lang==='dv'?'dv':'en'})}
+d.next_steps=v.next_steps||'';d.comment=v.comment||'';d.snap=Object.assign({},d.snap,{ndv:(v.name_dv||'').trim(),improve:v.improve||'',teacher:(v.tname||'').trim()||TEACHER,sig:v.sig?1:0,lang:v.lang==='dv'?'dv':'en'})}
 function sheetHtml(d){const s=stu(d.sid)||{},a=(d.snap||{}).att||{present:0,late:0,absent:0},its=(d.snap||{}).items||[],done=its.filter(i=>i.done).length,sn=d.snap||{},dvOn=isDv(d);
 return`<div class="row nw">${av(s.name,'lg')}<div class="fl"><h2 class="wrap" dir="auto" style="font-size:19px">${esc(s.name)}</h2><div class="mut sm">${esc(semEn(d.term))} · ${esc(fdate(d.from))} – ${esc(fdate(d.to))}</div><div class="mt2">${d.id?badge('Saved','ok'):badge('Not saved yet','warn')}</div></div></div>
 <form data-s="rb-save" class="mt" novalidate>
+<label class="f"><span>Student name in Dhivehi · ދަރިވަރުގެ ނަން</span><input name="name_dv" dir="rtl" lang="dv" maxlength="120" style="font-family:'Faruma',sans-serif;font-size:19px" value="${esc((sn.ndv!==undefined?sn.ndv:s.name_dv)||'')}"></label>
 <label class="f"><span>Report book language</span><select name="lang" data-i="rblang"><option value="en" ${dvOn?'':'selected'}>English</option><option value="dv" ${dvOn?'selected':''}>ދިވެހި (Dhivehi)</option></select></label>
 <label class="f"><span>Need to improve${dvOn?' · '+DV.imp:''}</span><textarea name="next_steps" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(d.next_steps||'')}</textarea></label>
 <label class="f"><span>Student improvements${dvOn?' · '+DV.won:''}</span><textarea name="improve" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(sn.improve||'')}</textarea></label>
