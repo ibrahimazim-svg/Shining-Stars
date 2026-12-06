@@ -8,15 +8,15 @@ TABS.teacher.splice(Math.max(0,TABS.teacher.findIndex(t=>t[0]==='reports'))+1,0,
 ui.pfc='';ui.pfq='';ui.pfl='en';ui.pfs=null;
 const st=document.createElement('style');
 st.textContent=`.rb2.pf{background:#FFF8EC;border:0;border-radius:0;align-items:center;text-align:center}
-.pf-top{position:relative;width:100%;height:78px;background:#D6191F;color:#fff;padding-top:20px;flex:none}
+.pf-top{position:relative;width:100%;height:104px;color:#fff;padding-top:20px;flex:none}.pf-top b{position:relative;z-index:1}.pf-top svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;transform:scaleY(-1)}
 .pf-top b{display:block;font-size:20px;letter-spacing:.04em;line-height:1.3}
 .pf-wv{position:absolute;left:0;bottom:-34px;width:100%;height:36px;display:block}
-.pf-lg{position:relative;flex:none;width:124px;height:117px;margin-top:30px;display:flex;align-items:center;justify-content:center}
+.pf-lg{position:relative;flex:none;width:124px;height:117px;margin-top:10px;display:flex;align-items:center;justify-content:center}
 .pf-lg img{width:100%;height:100%;object-fit:contain;display:block}
 .pf-t{margin:4px 0 0;font:400 64px/1.4 'MV Waheed','Faruma',sans-serif;color:#D6191F;letter-spacing:0}
 .pf-te{margin:0;font-size:15px;font-weight:700;letter-spacing:.5em;color:#1a1a1a;padding-inline-start:.5em}
 .pf-yr{margin:12px 0 0;display:inline-block;padding:4px 22px;border-radius:999px;background:#1a1a1a;color:#fff;font-weight:700;font-size:16px;letter-spacing:.12em}
-.pf-phw{position:relative;flex:none;width:196px;height:196px;margin-top:14px;border-radius:50%;background:#fff;border:7px solid #D6191F;box-shadow:0 0 0 6px #FFF8EC,0 0 0 9px #fff;overflow:hidden}
+.pf-phw{position:relative;flex:none;width:196px;height:196px;margin-top:14px;border-radius:50%;background:#fff;border:7px solid #D6191F;box-shadow:0 0 0 3px #1a1a1a,0 0 0 9px #FFF8EC,0 0 0 12px #fff;overflow:hidden}
 .pf-phw img{width:100%;height:100%;object-fit:cover;display:block}
 .pf-ini{width:100%;height:100%;background:#fdecec;color:#D6191F;font:700 64px/182px 'Public Sans',system-ui,sans-serif;text-align:center}
 .pf-st{position:absolute;width:26px;height:26px}
@@ -41,7 +41,7 @@ function cover(s){const dv=ui.pfl==='dv',T=L[dv?'dv':'en'],nm=(s.name||'').trim(
 ini=nm.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(''),
 fd=v=>{if(!v)return'–';if(!dv)return fdate(v);const [y,m,d]=String(v).slice(0,10).split('-').map(Number);return d+' '+MON[m-1]+' '+y},
 cell=(k,v,ltr)=>`<div><small>${k}</small><span dir="${ltr?'ltr':'auto'}"${ltr&&dv?' style="text-align:right"':''}>${v==null||v===''?'–':esc(v)}</span></div>`;
-return`<section class="rb2 pf${dv?' dv':''}"${dv?' dir="rtl"':''}><div class="pf-top"><b>${dv?SCH_DV:SCH}</b><svg class="pf-wv" viewBox="0 0 688 36" preserveAspectRatio="none"><path d="M0 0H688V8C560 44 430 -8 300 14S90 40 0 12Z" fill="#D6191F"/></svg></div>
+return`<section class="rb2 pf${dv?' dv':''}"${dv?' dir="rtl"':''}><div class="pf-top"><b>${dv?SCH_DV:SCH}</b><svg viewBox="0 0 688 104" preserveAspectRatio="none"><path d="M0 22C140 -8 250 48 380 22S590 -10 688 18V104H0Z" fill="#1a1a1a"/><path d="M0 36C150 10 260 58 390 34S600 4 688 30V104H0Z" fill="#D6191F"/></svg></div>
 <div class="pf-lg"><img src="${PCOVER}" alt=""></div><h1 class="pf-t">${TITLE_DV}</h1>${dv?'':'<p class="pf-te">PORTFOLIO</p>'}
 <div class="pf-phw">${s.photo?`<img src="${s.photo}" alt="">`:`<div class="pf-ini">${esc(ini)}</div>`}</div>
 <div class="pf-n">${ndv?`<div class="d" dir="rtl" lang="dv">${esc(ndv)}</div>`:''}${dv&&ndv?'':`<div class="e" dir="auto">${esc(nm)}</div>`}</div>
