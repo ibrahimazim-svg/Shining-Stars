@@ -2,7 +2,7 @@
 (function(){
 const MON=['ޖެނުއަރީ','ފެބްރުއަރީ','މާރިޗު','އޭޕްރިލް','މެއި','ޖޫން','ޖުލައި','އޯގަސްޓް','ސެޕްޓެމްބަރު','އޮކްޓޯބަރު','ނޮވެމްބަރު','ޑިސެމްބަރު'];
 const TITLE_DV='ޕޯޓްފޯލިއޯ',SCH='Shining Stars Pre-school',SCH_DV='ޝައިނިންގ ސްޓާރސް ޕްރީ-ސުކޫލް';
-const L={en:{cls:'Class',dob:'Date of birth',yr:'Age',gd:'Guardian name',ph:'Guardian phone number'},dv:{cls:'ކުލާސް',dob:'އުފަން ތާރީޚް',yr:'އުމުރު',gd:'ބެލެނިވެރިޔާގެ ނަން',ph:'ބެލެނިވެރިޔާގެ ފޯނު ނަންބަރު'}};
+const L={en:{cls:'Class',dob:'Date of birth',idc:'ID card number',yr:'Age',gd:'Guardian name',ph:'Guardian phone number'},dv:{cls:'ކުލާސް',dob:'އުފަން ތާރީޚް',idc:'އައިޑީ ކާޑު ނަންބަރު',yr:'އުމުރު',gd:'ބެލެނިވެރިޔާގެ ނަން',ph:'ބެލެނިވެރިޔާގެ ފޯނު ނަންބަރު'}};
 TABS.admin.splice(Math.max(0,TABS.admin.findIndex(t=>t[0]==='reports'))+1,0,['portfolio','Portfolio · '+TITLE_DV,'book']);
 TABS.teacher.splice(Math.max(0,TABS.teacher.findIndex(t=>t[0]==='reports'))+1,0,['portfolio','Portfolio · '+TITLE_DV,'book']);
 ui.pfc='';ui.pfq='';ui.pfl='en';ui.pfs=null;
@@ -45,7 +45,7 @@ return`<section class="rb2 pf${dv?' dv':''}"${dv?' dir="rtl"':''}><div class="pf
 <div class="pf-lg"><img src="${PCOVER}" alt=""></div><h1 class="pf-t">${TITLE_DV}</h1>${dv?'':'<p class="pf-te">PORTFOLIO</p>'}
 <div class="pf-phw">${s.photo?`<img src="${s.photo}" alt="">`:`<div class="pf-ini">${esc(ini)}</div>`}</div>
 <div class="pf-n">${ndv?`<div class="d" dir="rtl" lang="dv">${esc(ndv)}</div>`:''}${dv&&ndv?'':`<div class="e" dir="auto">${esc(nm)}</div>`}</div>
-<div class="pf-g">${cell(T.cls,s.class_name)}${cell(T.yr,ageTxt(s.dob,dv))}${cell(T.dob,s.dob?fd(s.dob):'')}${cell(T.gd,gd)}<div style="grid-column:1/-1"><small>${T.ph}</small><span dir="ltr"${dv?' style="text-align:right"':''}>${gp?esc(gp):'–'}</span></div></div>
+<div class="pf-g">${cell(T.cls,s.class_name)}${cell(T.yr,ageTxt(s.dob,dv))}${cell(T.dob,s.dob?fd(s.dob):'')}${cell(T.idc,s.id_card,1)}${cell(T.gd,gd)}${cell(T.ph,gp,1)}</div>
 <div class="pf-bot"><svg viewBox="0 0 688 104" preserveAspectRatio="none"><path d="M0 22C140 -8 250 48 380 22S590 -10 688 18V104H0Z" fill="#1a1a1a"/><path d="M0 36C150 10 260 58 390 34S600 4 688 30V104H0Z" fill="#D6191F"/></svg><span>${dv?SCH_DV:SCH}</span></div></section>`}
 /* logo rasterised once so PDF/print show it whole */
 let PCOVER='assets/logo.svg';
