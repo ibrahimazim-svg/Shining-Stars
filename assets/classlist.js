@@ -26,7 +26,7 @@ function pagesFor(names){const out=[];names.forEach(n=>{const l=active().filter(
 function render(pg){const label=pg.n==='~none'?'No class':pg.n;
   const rows=pg.l.map((s,i)=>{const gd=(s.mother_name||s.father_name||'').trim(),ph=(s.mother_phone||s.father_phone||'').trim();
     return`<tr><td class="n">${pg.off+i+1}</td><td><b dir="auto">${esc(s.name)}</b>${s.name_dv?`<div class="d" dir="rtl" lang="dv">${esc(s.name_dv)}</div>`:''}</td><td dir="ltr">${esc(s.id_card||s.reg_no||'–')}</td><td>${s.dob?esc(fdate(s.dob)):'–'}</td><td dir="auto">${esc(gd||'–')}</td><td dir="ltr">${esc(ph||'–')}</td></tr>`}).join('');
-  return`<section class="rb2 cl"><div class="cl-h"><img src="${LOGO}" alt=""><div class="t"><b>${SCH} · Class list</b><h1 dir="auto">${esc(label)}</h1></div><div class="m">${pg.all} student${pg.all===1?'':'s'}<br>${esc(fdate(today()))}</div></div>
+  return`<section class="rb2 cl"><div class="cl-h"><img src="${LOGO}" alt=""><div class="t"><b>${SCH} · Class list${window.SSYEAR?' · '+SSYEAR():''}</b><h1 dir="auto">${esc(label)}</h1></div><div class="m">${pg.all} student${pg.all===1?'':'s'}<br>${esc(fdate(today()))}</div></div>
 <table class="cl-t"><thead><tr><th class="n">#</th><th>Student</th><th>ID card no.</th><th>Date of birth</th><th>Guardian</th><th>Phone</th></tr></thead><tbody>${rows||'<tr><td colspan="6" style="text-align:center;color:#777;padding:24px">No students in this class</td></tr>'}</tbody></table>
 <div class="cl-f"><span>${SCH}</span><span>Page ${pg.p} of ${pg.tot}</span></div></section>`}
 const btn=(a,v,t)=>`<button class="btn p blk mt2" data-cl="${a}"${v!=null?` data-v="${esc(v)}"`:''}>${ic('download',16)} ${t}</button>`;
