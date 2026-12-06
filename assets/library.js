@@ -2,15 +2,19 @@
    Book files live in the GitHub repo under /books and are served through jsDelivr (pinned to a commit so they never change by accident).
    To add a book: put the PDF (and a first-page .jpg) in /books/<class>/<level>/ and add one line to BOOKS below. */
 (function(){
-const CDN='https://cdn.jsdelivr.net/gh/ibrahimazim-svg/Shining-Stars@74bdd6e94e3b596c413be6605b7628f3a679e7c5/books/';
-const RAW='https://raw.githubusercontent.com/ibrahimazim-svg/Shining-Stars/74bdd6e94e3b596c413be6605b7628f3a679e7c5/books/';
+const CDN='https://cdn.jsdelivr.net/gh/ibrahimazim-svg/Shining-Stars@b9aa15ffd71b62be9fe5f751657491be10db962f/books/';
+const RAW='https://raw.githubusercontent.com/ibrahimazim-svg/Shining-Stars/b9aa15ffd71b62be9fe5f751657491be10db962f/books/';
 const CLS=[['nursery','Nursery'],['baby','Baby Nursery']];
 const SUB=[['maths','Mathematics','Numbers'],['arabic','Arabic','ޢަރަބި'],['dhivehi','Dhivehi','ތާނަ'],['english','English','Alphabet']];
 const LV=[1,2];
 const BOOKS={'baby|1|maths':{p:'baby-nursery/level-1/mathematics',t:'First Step · Numbers',n:24,mb:9.5},
  'baby|1|arabic':{p:'baby-nursery/level-1/arabic',t:'First Step · Arabic',n:33,mb:6.1},
  'baby|1|dhivehi':{p:'baby-nursery/level-1/dhivehi',t:'First Step · Dhivehi (Thaana)',n:27,mb:4.5},
- 'baby|1|english':{p:'baby-nursery/level-1/english',t:'First Step · Alphabets',n:29,mb:6.6}};
+ 'baby|1|english':{p:'baby-nursery/level-1/english',t:'First Step · Alphabets',n:29,mb:6.6},
+ 'baby|2|maths':{p:'baby-nursery/level-2/mathematics',t:'First Step · Numbers',n:24,mb:7.6},
+ 'baby|2|arabic':{p:'baby-nursery/level-2/arabic',t:'First Step · Arabic',n:33,mb:4.1},
+ 'baby|2|dhivehi':{p:'baby-nursery/level-2/dhivehi',t:'First Step · Dhivehi (Thaana)',n:27,mb:3.4},
+ 'baby|2|english':{p:'baby-nursery/level-2/english',t:'First Step · Alphabets',n:29,mb:3.8}};
 const key=(c,l,s)=>c+'|'+l+'|'+s,get=(c,l,s)=>BOOKS[key(c,l,s)];
 const cname=c=>(CLS.find(x=>x[0]===c)||[])[1]||'',sname=s=>{const x=SUB.find(y=>y[0]===s)||[];return x[1]+' ('+x[2]+')'};
 const count=(c,l)=>SUB.filter(s=>get(c,l,s[0])).length;
