@@ -7,7 +7,7 @@ TABS.admin.splice(Math.max(0,TABS.admin.findIndex(t=>t[0]==='reports'))+1,0,['po
 TABS.teacher.splice(Math.max(0,TABS.teacher.findIndex(t=>t[0]==='reports'))+1,0,['portfolio','Portfolio · '+TITLE_DV,'book']);
 ui.pfc='';ui.pfq='';ui.pfl='en';ui.pfs=null;
 const st=document.createElement('style');
-st.textContent=`.rb2.pf{background:#FFF8EC;border:0;border-radius:0;align-items:center;text-align:center}
+st.textContent=`.rb2.pf{background:#fff;border:0;border-radius:0;align-items:center;text-align:center}
 .pf-top{position:relative;width:100%;height:104px;color:#fff;padding-top:20px;flex:none}.pf-top b{position:relative;z-index:1}.pf-top svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;transform:scaleY(-1)}
 .pf-top b{display:block;font-size:20px;letter-spacing:.04em;line-height:1.3}
 .pf-wv{position:absolute;left:0;bottom:-34px;width:100%;height:36px;display:block}
@@ -16,7 +16,8 @@ st.textContent=`.rb2.pf{background:#FFF8EC;border:0;border-radius:0;align-items:
 .pf-t{margin:4px 0 0;font:400 64px/1.4 'MV Waheed','Faruma',sans-serif;color:#D6191F;letter-spacing:0}
 .pf-te{margin:0;font-size:15px;font-weight:700;letter-spacing:.5em;color:#1a1a1a;padding-inline-start:.5em}
 .pf-yr{margin:12px 0 0;display:inline-block;padding:4px 22px;border-radius:999px;background:#1a1a1a;color:#fff;font-weight:700;font-size:16px;letter-spacing:.12em}
-.pf-phw{position:relative;flex:none;width:196px;height:196px;margin-top:14px;border-radius:50%;background:#fff;border:7px solid #D6191F;box-shadow:0 0 0 3px #1a1a1a,0 0 0 9px #FFF8EC,0 0 0 12px #fff;overflow:hidden}
+.pf-phw{position:relative;flex:none;width:196px;height:196px;margin-top:14px;border-radius:50%;background:#fff;border:7px solid #D6191F;box-shadow:0 0 0 3px #1a1a1a,0 0 0 12px #fff;overflow:hidden;z-index:1}
+.pf-row{position:relative;width:100%;display:flex;justify-content:center;margin-top:14px}.pf-row .pf-phw{margin-top:0}.pf-ln{position:absolute;left:0;top:-22px;width:100%;height:240px;display:block;z-index:0}
 .pf-phw img{width:100%;height:100%;object-fit:cover;display:block}
 .pf-ini{width:100%;height:100%;background:#fdecec;color:#D6191F;font:700 64px/182px 'Public Sans',system-ui,sans-serif;text-align:center}
 .pf-st{position:absolute;width:26px;height:26px}
@@ -24,7 +25,7 @@ st.textContent=`.rb2.pf{background:#FFF8EC;border:0;border-radius:0;align-items:
 .pf-n .d{font:400 38px/1.45 'MV Waheed','Faruma',sans-serif;overflow-wrap:anywhere}
 .pf-n .e{font-size:22px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.pf-n .d+.e{font-size:19px;font-weight:600;color:#444}
 .pf-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:calc(100% - 64px);margin-top:14px;text-align:start}
-.pf-g div{background:#fff;border-radius:12px;border-inline-start:6px solid #D6191F;padding:9px 14px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.pf-g div{background:#fff;border-radius:12px;border-inline-start:6px solid #D6191F;padding:9px 14px;box-shadow:0 1px 5px rgba(0,0,0,.18)}
 .pf-g small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a1216;font-weight:700}
 .pf-g span{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere;margin-top:2px}
 .pf-bot{position:relative;margin-top:auto;width:100%;height:104px;flex:none;color:#fff;font-size:13px;letter-spacing:.05em}
@@ -43,7 +44,7 @@ fd=v=>{if(!v)return'–';if(!dv)return fdate(v);const [y,m,d]=String(v).slice(0,
 cell=(k,v,ltr)=>`<div><small>${k}</small><span dir="${ltr?'ltr':'auto'}"${ltr&&dv?' style="text-align:right"':''}>${v==null||v===''?'–':esc(v)}</span></div>`;
 return`<section class="rb2 pf${dv?' dv':''}"${dv?' dir="rtl"':''}><div class="pf-top"><b>${dv?SCH_DV:SCH}</b><svg viewBox="0 0 688 104" preserveAspectRatio="none"><path d="M0 22C140 -8 250 48 380 22S590 -10 688 18V104H0Z" fill="#1a1a1a"/><path d="M0 36C150 10 260 58 390 34S600 4 688 30V104H0Z" fill="#D6191F"/></svg></div>
 <div class="pf-lg"><img src="${PCOVER}" alt=""></div><h1 class="pf-t">${TITLE_DV}</h1>${dv?'':'<p class="pf-te">PORTFOLIO</p>'}
-<div class="pf-phw">${s.photo?`<img src="${s.photo}" alt="">`:`<div class="pf-ini">${esc(ini)}</div>`}</div>
+<div class="pf-row"><svg class="pf-ln" viewBox="0 0 688 240" preserveAspectRatio="none" fill="none" stroke="#D6191F" stroke-linecap="round"><g><path d="M0 70C60 40 110 100 170 72S260 60 332 82" stroke-width="2.6" opacity="0.95"/><path d="M0 94C70 72 120 122 190 98S270 92 336 106" stroke-width="2.2" opacity="0.8"/><path d="M0 118C60 102 130 142 200 120S280 114 338 126" stroke-width="2.8" opacity="1"/><path d="M0 142C70 130 120 168 190 146S270 142 336 148" stroke-width="2.2" opacity="0.8"/><path d="M0 166C60 152 130 190 200 168S280 162 336 170" stroke-width="2.6" opacity="0.9"/><path d="M0 190C80 178 140 208 210 188S290 184 334 192" stroke-width="2.0" opacity="0.6"/></g><g transform="rotate(180 344 120)"><path d="M0 70C60 40 110 100 170 72S260 60 332 82" stroke-width="2.6" opacity="0.95"/><path d="M0 94C70 72 120 122 190 98S270 92 336 106" stroke-width="2.2" opacity="0.8"/><path d="M0 118C60 102 130 142 200 120S280 114 338 126" stroke-width="2.8" opacity="1"/><path d="M0 142C70 130 120 168 190 146S270 142 336 148" stroke-width="2.2" opacity="0.8"/><path d="M0 166C60 152 130 190 200 168S280 162 336 170" stroke-width="2.6" opacity="0.9"/><path d="M0 190C80 178 140 208 210 188S290 184 334 192" stroke-width="2.0" opacity="0.6"/></g></svg><div class="pf-phw">${s.photo?`<img src="${s.photo}" alt="">`:`<div class="pf-ini">${esc(ini)}</div>`}</div></div>
 <div class="pf-n">${ndv?`<div class="d" dir="rtl" lang="dv">${esc(ndv)}</div>`:''}${dv&&ndv?'':`<div class="e" dir="auto">${esc(nm)}</div>`}</div>
 <div class="pf-g">${cell(T.cls,s.class_name)}${cell(T.yr,ageTxt(s.dob,dv))}${cell(T.dob,s.dob?fd(s.dob):'')}${cell(T.idc,s.id_card,1)}${cell(T.gd,gd)}${cell(T.ph,gp,1)}</div>
 <div class="pf-bot"><svg viewBox="0 0 688 104" preserveAspectRatio="none"><path d="M0 22C140 -8 250 48 380 22S590 -10 688 18V104H0Z" fill="#1a1a1a"/><path d="M0 36C150 10 260 58 390 34S600 4 688 30V104H0Z" fill="#D6191F"/></svg><span>${dv?SCH_DV:SCH}</span></div></section>`}
