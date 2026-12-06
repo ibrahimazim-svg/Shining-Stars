@@ -36,7 +36,7 @@ st.textContent=`.rb2.pf{background:#FFF8EC;border:0;border-radius:0;align-items:
 document.head.appendChild(st);
 const star=(c,x,y)=>`<svg class="pf-st" style="left:${x};top:${y}" viewBox="0 0 24 24"><path fill="${c}" d="M12 1.5l3 7 7.5.7-5.7 5 1.8 7.4L12 17.6l-6.6 4 1.8-7.4-5.7-5L9 8.5z"/></svg>`;
 const ageTxt=(dob,dv)=>{if(!dob)return'';const [y,m,d]=String(dob).slice(0,10).split('-').map(Number),n=today().split('-').map(Number);let mo=(n[0]-y)*12+(n[1]-m)-(n[2]<d?1:0);if(!(mo>=0))return'';const Y=Math.floor(mo/12),M=mo%12;
-return dv?[Y?Y+' \u0787\u07a6\u0780\u07a6\u0783\u07aa':'',M||!Y?M+' \u0789\u07a6\u0790\u07b0':''].filter(Boolean).join(' '):[Y?Y+(Y===1?' year':' years'):'',M||!Y?M+(M===1?' month':' months'):''].filter(Boolean).join(' ')};
+return dv?[Y?Y+' އަހަރު':'',M||!Y?M+' މަސް':''].filter(Boolean).join(' '):[Y?Y+(Y===1?' year':' years'):'',M||!Y?M+(M===1?' month':' months'):''].filter(Boolean).join(' ')};
 function cover(s){const dv=ui.pfl==='dv',T=L[dv?'dv':'en'],nm=(s.name||'').trim(),ndv=(s.name_dv||'').trim(),gd=(s.mother_name||s.father_name||'').trim(),gp=(s.mother_phone||s.father_phone||'').trim(),
 ini=nm.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(''),
 fd=v=>{if(!v)return'–';if(!dv)return fdate(v);const [y,m,d]=String(v).slice(0,10).split('-').map(Number);return d+' '+MON[m-1]+' '+y},
