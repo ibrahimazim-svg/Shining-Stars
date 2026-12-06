@@ -8,22 +8,22 @@ TABS.teacher.splice(Math.max(0,TABS.teacher.findIndex(t=>t[0]==='reports'))+1,0,
 ui.pfc='';ui.pfq='';ui.pfl='en';ui.pfs=null;
 const st=document.createElement('style');
 st.textContent=`.rb2.pf{background:#FFF8EC;border:0;border-radius:0;align-items:center;text-align:center}
-.pf-top{position:relative;width:100%;height:118px;background:#D6191F;color:#fff;padding-top:20px;flex:none}
+.pf-top{position:relative;width:100%;height:78px;background:#D6191F;color:#fff;padding-top:20px;flex:none}
 .pf-top b{display:block;font-size:20px;letter-spacing:.04em;line-height:1.3}
 .pf-wv{position:absolute;left:0;bottom:-34px;width:100%;height:36px;display:block}
-.pf-lg{position:relative;flex:none;width:148px;height:148px;border-radius:50%;background:#fff;border:5px solid #FFF8EC;box-shadow:0 0 0 4px #1a1a1a;margin-top:-52px;padding:12px;display:flex;align-items:center;justify-content:center}
+.pf-lg{position:relative;flex:none;width:124px;height:117px;margin-top:30px;display:flex;align-items:center;justify-content:center}
 .pf-lg img{width:100%;height:100%;object-fit:contain;display:block}
-.pf-t{margin:14px 0 0;font:400 64px/1.4 'MV Waheed','Faruma',sans-serif;color:#D6191F;letter-spacing:0}
+.pf-t{margin:4px 0 0;font:400 64px/1.4 'MV Waheed','Faruma',sans-serif;color:#D6191F;letter-spacing:0}
 .pf-te{margin:0;font-size:15px;font-weight:700;letter-spacing:.5em;color:#1a1a1a;padding-inline-start:.5em}
 .pf-yr{margin:12px 0 0;display:inline-block;padding:4px 22px;border-radius:999px;background:#1a1a1a;color:#fff;font-weight:700;font-size:16px;letter-spacing:.12em}
-.pf-phw{position:relative;flex:none;width:196px;height:196px;margin-top:22px;border-radius:50%;background:#fff;border:7px solid #D6191F;box-shadow:0 0 0 6px #FFF8EC,0 0 0 9px #fff;overflow:hidden}
+.pf-phw{position:relative;flex:none;width:196px;height:196px;margin-top:14px;border-radius:50%;background:#fff;border:7px solid #D6191F;box-shadow:0 0 0 6px #FFF8EC,0 0 0 9px #fff;overflow:hidden}
 .pf-phw img{width:100%;height:100%;object-fit:cover;display:block}
 .pf-ini{width:100%;height:100%;background:#fdecec;color:#D6191F;font:700 64px/182px 'Public Sans',system-ui,sans-serif;text-align:center}
 .pf-st{position:absolute;width:26px;height:26px}
-.pf-n{margin:20px 0 0;max-width:86%}
+.pf-n{margin:14px 0 0;max-width:86%}
 .pf-n .d{font:400 38px/1.45 'MV Waheed','Faruma',sans-serif;overflow-wrap:anywhere}
 .pf-n .e{font-size:22px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.pf-n .d+.e{font-size:19px;font-weight:600;color:#444}
-.pf-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:calc(100% - 64px);margin-top:20px;text-align:start}
+.pf-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:calc(100% - 64px);margin-top:14px;text-align:start}
 .pf-g div{background:#fff;border-radius:12px;border-inline-start:6px solid #D6191F;padding:9px 14px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .pf-g small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a1216;font-weight:700}
 .pf-g span{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere;margin-top:2px}
@@ -50,7 +50,7 @@ return`<section class="rb2 pf${dv?' dv':''}"${dv?' dir="rtl"':''}><div class="pf
 /* logo rasterised once so PDF/print show it whole */
 let PCOVER='assets/logo.svg';
 const coverP=fetch('assets/logo.svg').then(r=>r.text()).then(t=>new Promise(ok=>{const u=URL.createObjectURL(new Blob([t.replace('width="586" height="552"','width="1400" height="1319"')],{type:'image/svg+xml'})),i=new Image();
-i.onload=()=>{try{const c=document.createElement('canvas');c.width=1400;c.height=1319;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1400,1319);x.drawImage(i,0,0,1400,1319);PCOVER=c.toDataURL('image/png')}catch(e){console.error(e)}URL.revokeObjectURL(u);ok()};i.onerror=()=>ok();i.src=u})).catch(()=>{});
+i.onload=()=>{try{const c=document.createElement('canvas');c.width=1400;c.height=1319;const x=c.getContext('2d');x.drawImage(i,0,0,1400,1319);PCOVER=c.toDataURL('image/png')}catch(e){console.error(e)}URL.revokeObjectURL(u);ok()};i.onerror=()=>ok();i.src=u})).catch(()=>{});
 const low=v=>String(v||'').trim().toLowerCase();
 const classes=()=>{const m=new Map();(S.classes||[]).forEach(c=>m.set(low(c.name),c.name.trim()));active().forEach(s=>{const n=(s.class_name||'').trim();if(n&&!m.has(low(n)))m.set(low(n),n)});return[...m.values()].sort((a,b)=>a.localeCompare(b))};
 const pfClass=()=>active().filter(s=>!ui.pfc||low(s.class_name)===low(ui.pfc));
