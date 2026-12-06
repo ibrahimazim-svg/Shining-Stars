@@ -2,21 +2,21 @@
 (function(){
 const MON=['ޖެނުއަރީ','ފެބްރުއަރީ','މާރިޗު','އޭޕްރިލް','މެއި','ޖޫން','ޖުލައި','އޯގަސްޓް','ސެޕްޓެމްބަރު','އޮކްޓޯބަރު','ނޮވެމްބަރު','ޑިސެމްބަރު'];
 const TITLE_DV='ޕޯޓްފޯލިއޯ',SCH='Shining Stars Pre-school',SCH_DV='ޝައިނިންގ ސްޓާރސް ޕްރީ-ސުކޫލް';
-const L={en:{cls:'Class',dob:'Date of birth',yr:'Year',gd:'Guardian name',ph:'Guardian phone number'},dv:{cls:'ކުލާސް',dob:'އުފަން ތާރީޚް',yr:'އަހަރު',gd:'ބެލެނިވެރިޔާގެ ނަން',ph:'ބެލެނިވެރިޔާގެ ފޯނު ނަންބަރު'}};
+const L={en:{cls:'Class',dob:'Date of birth',yr:'Age',gd:'Guardian name',ph:'Guardian phone number'},dv:{cls:'ކުލާސް',dob:'އުފަން ތާރީޚް',yr:'އުމުރު',gd:'ބެލެނިވެރިޔާގެ ނަން',ph:'ބެލެނިވެރިޔާގެ ފޯނު ނަންބަރު'}};
 TABS.admin.splice(Math.max(0,TABS.admin.findIndex(t=>t[0]==='reports'))+1,0,['portfolio','Portfolio · '+TITLE_DV,'book']);
 TABS.teacher.splice(Math.max(0,TABS.teacher.findIndex(t=>t[0]==='reports'))+1,0,['portfolio','Portfolio · '+TITLE_DV,'book']);
-ui.pfc='';ui.pfq='';ui.pfl='en';ui.pfy=String(new Date().getFullYear());ui.pfs=null;
+ui.pfc='';ui.pfq='';ui.pfl='en';ui.pfs=null;
 const st=document.createElement('style');
 st.textContent=`.rb2.pf{background:#FFF8EC;border:0;border-radius:0;align-items:center;text-align:center}
 .pf-top{position:relative;width:100%;height:118px;background:#D6191F;color:#fff;padding-top:20px;flex:none}
 .pf-top b{display:block;font-size:20px;letter-spacing:.04em;line-height:1.3}
 .pf-wv{position:absolute;left:0;bottom:-34px;width:100%;height:36px;display:block}
-.pf-lg{position:relative;flex:none;width:148px;height:148px;border-radius:50%;background:#fff;border:5px solid #FFF8EC;box-shadow:0 0 0 4px #F2B705;margin-top:-52px;padding:12px;display:flex;align-items:center;justify-content:center}
+.pf-lg{position:relative;flex:none;width:148px;height:148px;border-radius:50%;background:#fff;border:5px solid #FFF8EC;box-shadow:0 0 0 4px #1a1a1a;margin-top:-52px;padding:12px;display:flex;align-items:center;justify-content:center}
 .pf-lg img{width:100%;height:100%;object-fit:contain;display:block}
 .pf-t{margin:14px 0 0;font:400 64px/1.4 'MV Waheed','Faruma',sans-serif;color:#D6191F;letter-spacing:0}
 .pf-te{margin:0;font-size:15px;font-weight:700;letter-spacing:.5em;color:#1a1a1a;padding-inline-start:.5em}
 .pf-yr{margin:12px 0 0;display:inline-block;padding:4px 22px;border-radius:999px;background:#1a1a1a;color:#fff;font-weight:700;font-size:16px;letter-spacing:.12em}
-.pf-phw{position:relative;flex:none;width:196px;height:196px;margin-top:22px;border-radius:50%;background:#fff;border:7px solid #D6191F;box-shadow:0 0 0 6px #FFF8EC,0 0 0 9px #F2B705;overflow:hidden}
+.pf-phw{position:relative;flex:none;width:196px;height:196px;margin-top:22px;border-radius:50%;background:#fff;border:7px solid #D6191F;box-shadow:0 0 0 6px #FFF8EC,0 0 0 9px #fff;overflow:hidden}
 .pf-phw img{width:100%;height:100%;object-fit:cover;display:block}
 .pf-ini{width:100%;height:100%;background:#fdecec;color:#D6191F;font:700 64px/182px 'Public Sans',system-ui,sans-serif;text-align:center}
 .pf-st{position:absolute;width:26px;height:26px}
@@ -25,17 +25,18 @@ st.textContent=`.rb2.pf{background:#FFF8EC;border:0;border-radius:0;align-items:
 .pf-n .e{font-size:22px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.pf-n .d+.e{font-size:19px;font-weight:600;color:#444}
 .pf-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:calc(100% - 64px);margin-top:20px;text-align:start}
 .pf-g div{background:#fff;border-radius:12px;border-inline-start:6px solid #D6191F;padding:9px 14px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.pf-g div:nth-child(even){border-inline-start-color:#F2B705}
 .pf-g small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a1216;font-weight:700}
 .pf-g span{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere;margin-top:2px}
-.pf-bot{position:relative;margin-top:auto;width:100%;height:70px;flex:none;color:#fff;font-size:13px;letter-spacing:.05em}
+.pf-bot{position:relative;margin-top:auto;width:100%;height:104px;flex:none;color:#fff;font-size:13px;letter-spacing:.05em}
 .pf-bot svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-.pf-bot span{position:absolute;left:0;right:0;bottom:12px;text-align:center}
+.pf-bot span{position:absolute;left:0;right:0;bottom:34px;text-align:center}
 .rb2.pf.dv .pf-top b,.rb2.pf.dv .pf-t{font-family:'MV Waheed','Faruma',sans-serif;font-weight:400}
 .rb2.pf.dv .pf-top b{font-size:28px}.rb2.pf.dv .pf-g small{font-size:16px;letter-spacing:0;text-transform:none;font-weight:400;font-family:'Faruma',sans-serif}.rb2.pf.dv .pf-g span{font-size:18px;text-align:right}.rb2.pf.dv .pf-n .d{font-size:44px}.rb2.pf.dv .pf-bot{font-size:17px;letter-spacing:0}
 .pf-pv{overflow:hidden;border:1px solid var(--line,#e3e3e3);border-radius:10px;margin:10px 0;background:#eee}.pf-pv>div{transform-origin:0 0}`;
 document.head.appendChild(st);
 const star=(c,x,y)=>`<svg class="pf-st" style="left:${x};top:${y}" viewBox="0 0 24 24"><path fill="${c}" d="M12 1.5l3 7 7.5.7-5.7 5 1.8 7.4L12 17.6l-6.6 4 1.8-7.4-5.7-5L9 8.5z"/></svg>`;
+const ageTxt=(dob,dv)=>{if(!dob)return'';const [y,m,d]=String(dob).slice(0,10).split('-').map(Number),n=today().split('-').map(Number);let mo=(n[0]-y)*12+(n[1]-m)-(n[2]<d?1:0);if(!(mo>=0))return'';const Y=Math.floor(mo/12),M=mo%12;
+return dv?[Y?Y+' \u0787\u07a6\u0780\u07a6\u0783\u07aa':'',M||!Y?M+' \u0789\u07a6\u0790\u07b0':''].filter(Boolean).join(' '):[Y?Y+(Y===1?' year':' years'):'',M||!Y?M+(M===1?' month':' months'):''].filter(Boolean).join(' ')};
 function cover(s){const dv=ui.pfl==='dv',T=L[dv?'dv':'en'],nm=(s.name||'').trim(),ndv=(s.name_dv||'').trim(),gd=(s.mother_name||s.father_name||'').trim(),gp=(s.mother_phone||s.father_phone||'').trim(),
 ini=nm.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(''),
 fd=v=>{if(!v)return'–';if(!dv)return fdate(v);const [y,m,d]=String(v).slice(0,10).split('-').map(Number);return d+' '+MON[m-1]+' '+y},
@@ -44,8 +45,8 @@ return`<section class="rb2 pf${dv?' dv':''}"${dv?' dir="rtl"':''}><div class="pf
 <div class="pf-lg"><img src="${PCOVER}" alt=""></div><h1 class="pf-t">${TITLE_DV}</h1>${dv?'':'<p class="pf-te">PORTFOLIO</p>'}
 <div class="pf-phw">${s.photo?`<img src="${s.photo}" alt="">`:`<div class="pf-ini">${esc(ini)}</div>`}</div>
 <div class="pf-n">${ndv?`<div class="d" dir="rtl" lang="dv">${esc(ndv)}</div>`:''}${dv&&ndv?'':`<div class="e" dir="auto">${esc(nm)}</div>`}</div>
-<div class="pf-g">${cell(T.cls,s.class_name)}${cell(T.yr,ui.pfy,1)}${cell(T.dob,s.dob?fd(s.dob):'')}${cell(T.gd,gd)}<div style="grid-column:1/-1"><small>${T.ph}</small><span dir="ltr"${dv?' style="text-align:right"':''}>${gp?esc(gp):'–'}</span></div></div>
-<div class="pf-bot"><svg viewBox="0 0 688 70" preserveAspectRatio="none"><path d="M0 26C140 -4 250 52 380 26S590 -6 688 22V70H0Z" fill="#1a1a1a"/><path d="M0 40C150 14 260 62 390 38S600 8 688 34V70H0Z" fill="#D6191F"/></svg><span>${dv?SCH_DV:SCH}</span></div></section>`}
+<div class="pf-g">${cell(T.cls,s.class_name)}${cell(T.yr,ageTxt(s.dob,dv))}${cell(T.dob,s.dob?fd(s.dob):'')}${cell(T.gd,gd)}<div style="grid-column:1/-1"><small>${T.ph}</small><span dir="ltr"${dv?' style="text-align:right"':''}>${gp?esc(gp):'–'}</span></div></div>
+<div class="pf-bot"><svg viewBox="0 0 688 104" preserveAspectRatio="none"><path d="M0 22C140 -8 250 48 380 22S590 -10 688 18V104H0Z" fill="#1a1a1a"/><path d="M0 36C150 10 260 58 390 34S600 4 688 30V104H0Z" fill="#D6191F"/></svg><span>${dv?SCH_DV:SCH}</span></div></section>`}
 /* logo rasterised once so PDF/print show it whole */
 let PCOVER='assets/logo.svg';
 const coverP=fetch('assets/logo.svg').then(r=>r.text()).then(t=>new Promise(ok=>{const u=URL.createObjectURL(new Blob([t.replace('width="586" height="552"','width="1400" height="1319"')],{type:'image/svg+xml'})),i=new Image();
@@ -59,14 +60,14 @@ const row=s=>`<button class="li" style="${BTN}" data-a="pf-open" data-id="${s.id
 const list=()=>{const l=pfFind();return l.length?l.map(row).join(''):empty('users','No students')};
 function vPortfolio(){const cl=classes(),n=pfClass().length;
 return head('Portfolio · '+TITLE_DV,'Cover page for each child’s portfolio')+
-`<div class="card"><div class="g2"><label class="f" style="margin:0"><span>Cover language</span><select data-i="pfl"><option value="en" ${ui.pfl==='en'?'selected':''}>English</option><option value="dv" ${ui.pfl==='dv'?'selected':''}>ދިވެހި (Dhivehi)</option></select></label><label class="f" style="margin:0"><span>Year · އަހަރު</span><input data-i="pfy" inputmode="numeric" maxlength="9" value="${esc(ui.pfy)}"></label></div></div>
+`<div class="card"><div class="g2"><label class="f" style="margin:0"><span>Cover language</span><select data-i="pfl"><option value="en" ${ui.pfl==='en'?'selected':''}>English</option><option value="dv" ${ui.pfl==='dv'?'selected':''}>ދިވެހި (Dhivehi)</option></select></label></div></div>
 <div class="srch">${ic('search',18)}<input data-i="pfq" type="search" placeholder="Search student" value="${esc(ui.pfq)}" aria-label="Search students"></div>
 <div class="row nw mt2"><select data-i="pfc" class="fl" aria-label="Class"><option value="">All classes (${active().length})</option>${cl.map(x=>`<option value="${esc(x)}" ${low(ui.pfc)===low(x)?'selected':''}>${esc(x)}</option>`).join('')}</select><button class="btn p" data-a="pf-all" ${n?'':'disabled'}>${ic('download',16)} Covers (${n})</button></div>
 <div class="card pad0 mt" id="pflist">${list()}</div>`}
 const _page=page;
 page=function(){return tab==='portfolio'?vPortfolio():_page()};
 function sheet(s){return`<div class="row nw">${s.photo?`<img class="ph-av" alt="" src="${s.photo}" style="width:56px;height:56px;border-radius:50%;object-fit:cover">`:av(s.name,'lg')}<div class="fl"><h2 class="wrap" dir="auto" style="font-size:19px">${esc(s.name)}</h2><div class="mut sm" dir="ltr">${esc([s.class_name,s.name_dv].filter(Boolean).join(' · '))}</div></div></div>
-<div class="g2 mt"><label class="f" style="margin:0"><span>Cover language</span><select data-i="pfl"><option value="en" ${ui.pfl==='en'?'selected':''}>English</option><option value="dv" ${ui.pfl==='dv'?'selected':''}>ދިވެހި (Dhivehi)</option></select></label><label class="f" style="margin:0"><span>Year · އަހަރު</span><input data-i="pfy" inputmode="numeric" maxlength="9" value="${esc(ui.pfy)}"></label></div>
+<div class="g2 mt"><label class="f" style="margin:0"><span>Cover language</span><select data-i="pfl"><option value="en" ${ui.pfl==='en'?'selected':''}>English</option><option value="dv" ${ui.pfl==='dv'?'selected':''}>ދިވެހި (Dhivehi)</option></select></label></div>
 <div class="pf-pv" id="pfpv"><div></div></div>
 <p class="xs mut">Photo, Dhivehi name, class, date of birth and guardian details come from the student profile.</p>
 <div class="row mt2"><button class="btn p fl" data-a="pf-dl">${ic('download',16)} Download PDF</button><button class="btn fl" data-a="pf-print">${ic('file',16)} Print</button></div>
@@ -79,7 +80,7 @@ if(a==='pf-dl'&&s)return coverP.then(()=>RB2.makePdf([s],'Portfolio-Cover-'+RB2.
 if(a==='pf-print'&&s)return coverP.then(()=>RB2.printHtml(cover(s)));
 if(a==='pf-all'){const l=pfClass();if(!l.length)return toast('No students',true);return coverP.then(()=>RB2.makePdf(l,'Portfolio-Covers-'+RB2.fname(ui.pfc||'All-classes')+'.pdf',cover))}},true);
 document.addEventListener('input',e=>{const t=e.target,i=t.dataset&&t.dataset.i;if(i==='pfq'){ui.pfq=t.value;const l=document.getElementById('pflist');if(l)l.innerHTML=list()}
-if(i==='pfy'){ui.pfy=t.value.trim();clearTimeout(draw2.t);draw2.t=setTimeout(draw2,150)}});
+});
 document.addEventListener('change',e=>{const t=e.target,i=t.dataset&&t.dataset.i;if(!i||i.slice(0,2)!=='pf')return;
 if(i==='pfc'){ui.pfc=t.value;return redraw()}
 if(i==='pfl'){ui.pfl=t.value==='dv'?'dv':'en';if(document.getElementById('pfpv'))return draw2();return redraw()}});
