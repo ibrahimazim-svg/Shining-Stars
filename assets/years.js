@@ -17,6 +17,7 @@ async function fetchYears(){let p;RAW=true;try{p=sb.from('students').select('yea
   YEARS=[...new Set((r.data||[]).map(x=>x.year))].sort((a,b)=>b-a);
   if(YEARS.length&&!YEARS.includes(YEAR))YEAR=YEARS[0];if(!YEARS.length)YEARS=[YEAR]}
 const _gs=sb.auth.getSession.bind(sb.auth);
-sb.auth.getSession=async function(){const r=await _gs.apply(null,arguments);try{if(r&&r.data&&r.data.session)await fetchYears()}catch(e){console.error(e)}return r};
+let GB=false,GD=false;
+sb.auth.getSession=async function(){const r=await _gs.apply(null,arguments);if(!GB&&!GD&&r&&r.data&&r.data.session){GB=true;try{await fetchYears();GD=true}catch(e){console.error(e)}finally{GB=false}}return r};
 window.SSY={get years(){return YEARS},get year(){return YEAR},set year(y){YEAR=y;try{localStorage.setItem('ss_year',String(y))}catch(_){}},now:NOW,fetchYears,addYear(y){if(!YEARS.includes(y))YEARS=[y].concat(YEARS).sort((a,b)=>b-a)}};
 })();
