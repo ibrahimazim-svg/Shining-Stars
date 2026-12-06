@@ -14,6 +14,7 @@ st.textContent=`.rb2{box-sizing:border-box;width:182mm;height:268mm;margin:0 aut
 .rb2-cov .lg{width:210px;max-width:60%;height:auto;border:0;border-radius:0;background:none;object-fit:contain}
 .rb2-cov h1{margin:0;font-size:27px;letter-spacing:.04em;color:#D6191F}
 .rb2-cov .tm{font-size:15px;font-weight:600;margin:0}.rb2-cov .dt{margin:0;color:#555}
+.rb2-cov .ph{width:130px;height:130px;border-radius:16px;object-fit:cover;border:1px solid #ddd;background:#fff;margin-top:6px}
 .rb2-cov .nmdv{margin:12px 0 0;font:400 34px/1.5 'MV Waheed','Faruma',sans-serif;max-width:100%;overflow-wrap:anywhere}.rb2-cov .nmdv+.nm{margin-top:2px;font-size:19px;font-weight:600}
 .rb2-cov .nm{margin:10px 0 0;font-size:26px;font-weight:700;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
 .rb2-dl{display:grid;grid-template-columns:150px 1fr;width:100%;text-align:start;border:1px solid #e3e3e3;border-radius:10px;overflow:hidden;margin:6px 0 0}
@@ -74,7 +75,7 @@ const head=p=>`<div class="rb2-h"><img src="${LOGO}" alt=""><div><b>${dv?X.sch:S
 const foot=p=>`<div class="rb2-f"><span>${dv?X.sch+' · '+X.rep:SCHOOL+' · Report Book'}</span><span dir="auto">${esc((dv&&ndv)||s.name||'')}</span><span>${dv?X.pg+' '+p+' / 2':'Page '+p+' of 2'}</span></div>`;
 const row=(k,v)=>`<b>${k}</b><span dir="auto">${v==null||v===''?'–':esc(v)}</span>`;
 const place=[s.address,s.island].filter(Boolean).join(', ');
-const p1=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b rb2-cov"><img class="lg" src="${COVER}" alt=""><h1>${dv?X.sub:'STUDENT REPORT BOOK'}</h1><p class="tm">${esc(tm)}</p><p class="dt">${esc(fd(d.from))} – ${esc(fd(d.to))}</p>
+const p1=`<section class="rb2${cl}"${dr}>${head()}<div class="rb2-b rb2-cov"><img class="lg" src="${COVER}" alt=""><h1>${dv?X.sub:'STUDENT REPORT BOOK'}</h1><p class="tm">${esc(tm)}</p><p class="dt">${esc(fd(d.from))} – ${esc(fd(d.to))}</p>${s.photo?`<img class="ph" src="${s.photo}" alt="">`:''}
 ${!dv&&ndv?`<p class="nmdv" dir="rtl" lang="dv">${esc(ndv)}</p>`:''}<p class="nm" dir="auto">${esc((dv&&ndv)||s.name||'')}</p></div>${foot(1)}</section>`;
 const box=(t,v)=>`<div class="rb2-g"><h3>${t}</h3><div class="rb2-box" dir="auto">${esc(v||'')}</div></div>`;
 const shown=its.slice(0,20);
