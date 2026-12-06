@@ -139,6 +139,13 @@ await must(sb.from('students').update({photo:thumb,photo_hd:path}).eq('id',pid))
 await reload('students');S.audit=null;redraw();stuSheet(pid);toast('Photo saved')}
 catch(e){console.error(e);if(btn){btn.disabled=false;btn.textContent='Save photo'}toast(errText(e),true)}}
 
+/* show the photo instead of the initials in student lists */
+let lq=false;
+function lists(){lq=false;try{document.querySelectorAll('[data-a="stu"][data-id] .av').forEach(a=>{const r=a.closest('[data-a="stu"]'),s=r&&stu(r.dataset.id);if(!s||!s.photo)return;
+const im=document.createElement('img');im.className='ph-av ph-li';im.alt='';im.src=s.photo;const w=a.offsetWidth||44;im.style.width=im.style.height=w+'px';im.style.borderRadius='50%';a.replaceWith(im)})}catch(e){console.error(e)}}
+new MutationObserver(()=>{if(!lq){lq=true;requestAnimationFrame(lists)}}).observe(document.body,{childList:true,subtree:true});
+lists();
+
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;if(a.slice(0,3)!=='ph-')return;e.stopImmediatePropagation();
 if(a==='ph-pick'){if(t.dataset.id)pid=t.dataset.id;if(!pid)return;file.value='';return file.click()}
 if(a==='ph-cancel'){closeSheet();return stuSheet(pid)}
