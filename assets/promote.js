@@ -19,8 +19,13 @@ const chips=()=>{const b=(v,l)=>`<button type="button" class="btn s ${ui.pr.cls=
  return b('','All')+activeClasses().map(c=>b(c||'~none',c||'No class')).join('')};
 const list=()=>{const l=shown();return l.length?l.map(s=>`<label class="li" style="cursor:pointer"><input type="checkbox" data-pm="stu" data-id="${s.id}" ${ui.pr.sel.has(s.id)?'checked':''} style="width:20px;height:20px;flex:none">${av(s.name)}<div class="fl"><b class="ell" style="display:block" dir="auto">${esc(s.name)}</b><span class="mut xs">${esc(cn(s)||'No class')}${s.reg_no?' · '+esc(s.reg_no):''}</span></div></label>`).join(''):empty('users','No students here')};
 const destOpts=()=>`<option value="" ${ui.pr.dest===''?'selected':''}>Choose a class…</option>`+known().map(c=>`<option value="${esc(c)}" ${ui.pr.dest===c?'selected':''}>Move to ${esc(c)}</option>`).join('')+`<option value="~left" ${ui.pr.dest==='~left'?'selected':''}>Leaves school (completed)</option>`;
+const lastYear=()=>{const y=(window.SSY&&SSY.years||[]).filter(Number.isFinite);return y.length?Math.max(...y):null};
+function yearCards(){const last=lastYear();if(!window.SSY||!last)return '';let h='';
+ if(SSY.year<last)h+=`<div class="card" style="border-color:var(--warn,#c80)"><b>You are looking at ${SSY.year}.</b><p class="sm mt2">Promote in ${last} so that ${SSY.year} stays exactly as it was.</p><button class="btn p blk mt2" data-a="pm-yr" data-v="${last}">Go to ${last}</button></div>`;
+ else if(isAdmin()&&SSY.years.length>1)h+=`<div class="card"><h2>${ic('users',18)} Bring all students into ${SSY.year}</h2><p class="sm mt2">Adds the students from ${SSY.year-1} who are not in ${SSY.year} yet, fills missing details, and gives them the same parent logins.</p><button class="btn blk mt2" data-a="pm-sync">Bring all students into ${SSY.year}</button></div>`;
+ return h}
 function vPromote(){if(!ui.pr)init();const u=readUndo(),a=act();
- return head('Promote students',`${a.length} active students`)+
+ return head('Promote students',`${a.length} active students`+(SSY&&SSY.year?' · School year '+SSY.year:''))+yearCards()+
  `<div class="card flat"><p class="sm">Use this at the end of the academic year. First select the students, then choose the class they go to.</p></div>`+
  (a.length?`<div class="card"><h2>${ic('users',18)} 1. Select students</h2>
  <div class="row mt2" id="pmchips" style="flex-wrap:wrap;gap:6px">${chips()}</div>
@@ -44,6 +49,10 @@ document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.p
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.pm==='why'&&ui.pr)ui.pr.why=t.value},true);
 function redrawList(){const l=document.getElementById('pmlist'),c=document.getElementById('pmchips');if(l)l.innerHTML=list();if(c)c.innerHTML=chips();refresh()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;if(a.slice(0,3)!=='pm-')return;e.stopImmediatePropagation();
+ if(a==='pm-yr'){const sel=document.querySelector('select[data-i=ssyr]');if(sel){sel.value=t.dataset.v;sel.dispatchEvent(new Event('change',{bubbles:true}))}return}
+ if(a==='pm-sync')return guard(async()=>{const y=SSY.year,ok=await ask('Bring all students into '+y,'Students from '+(y-1)+' who are not in '+y+' yet will be added, with the same parent logins. Nothing in '+(y-1)+' changes.','Bring them in');if(!ok)return;
+  const r=await sb.rpc('sync_school_year',{p_year:y});if(r.error)throw r.error;const d=r.data||{};
+  await Promise.all([reload('students'),reload('links')]);ui.pr=null;redraw();toast(`${d.added||0} added · ${d.linked||0} parent logins linked · ${d.filled||0} filled in`)});
  if(a==='pm-cls'){ui.pr.cls=t.dataset.v;return redrawList()}
  if(a==='pm-all'){shown().forEach(s=>ui.pr.sel.add(s.id));return redrawList()}
  if(a==='pm-clr'){ui.pr.sel.clear();return redrawList()}
