@@ -20,7 +20,7 @@ function slipSheet(month){
   const k=kid(),unp=feesOf(k.id).filter(f=>!f.paid_on),months=[...new Set([...unp.map(f=>f.month),today().slice(0,7)])].sort().reverse(),pick=month||months[0],fe=feesOf(k.id).find(f=>f.month===pick);
   openSheet(`<h2>Upload payment slip</h2><p class="mut sm mt2 wrap" dir="auto">For ${esc(k.name)}. A photo or PDF, up to 5 MB.</p><form data-s="fsup" class="mt" novalidate>
   <label class="f"><span>Month</span><select name="month">${months.map(m=>`<option value="${m}" ${m===pick?'selected':''}>${monthName(m)}</option>`).join('')}</select></label>
-  <label class="f"><span>Amount paid (MVR)</span><input name="amount" type="number" inputmode="decimal" min="0" step="0.01" value="${fe?esc(fe.amount):''}" required></label>
+  <label class="f"><span>Monthly fee (MVR)</span><input name="amount" type="number" inputmode="decimal" value="${esc(Number(k.monthly_fee)||500)}" readonly required style="background:var(--sf2)"></label>
   <label class="f"><span>Payment slip</span><input name="file" type="file" accept="image/*,application/pdf" required></label>
   <label class="f"><span>Note (optional)</span><input name="note" maxlength="300" dir="auto"></label>
   <button class="btn p blk">Send slip</button></form><button class="btn g blk mt2" style="min-height:40px;font-size:14px" data-a="close">Cancel</button>`)}
