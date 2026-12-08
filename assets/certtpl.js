@@ -27,7 +27,7 @@ st.textContent=`.ec{position:relative;box-sizing:border-box;background:#fff;colo
 .ec-p{margin-top:24px;font-size:19px;color:#555;line-height:1.2}
 .ec-nm{display:block;margin-top:10px;font-size:58px;font-weight:700;color:#b51c1c;line-height:1.1;overflow-wrap:anywhere;max-width:900px}
 .ec-nl{width:360px;border-top:2px solid #b51c1c;margin-top:8px;flex:none}
-.ec-nd{display:block;margin-top:6px;font:400 38px/1.2 'MV Waheed','Faruma',sans-serif;direction:rtl;color:#333}
+.ec-nd{display:block;margin-top:2px;font:400 46px/1.25 'MV Waheed','Faruma',sans-serif;direction:rtl;color:#b51c1c;text-shadow:.6px 0 0 #b51c1c,-.6px 0 0 #b51c1c}
 .ec-bt{margin-top:30px;font-size:21px;font-weight:400;line-height:1.35;color:#222;max-width:860px;overflow-wrap:anywhere}
 .ec-tk{margin-top:14px;font-size:18px;color:#555;line-height:1.2}
 .ec-sp{flex:1;min-height:6px}
@@ -50,7 +50,7 @@ function html(c){const dv=String(c.name_dv||'').trim(),ev=E(c.event),dt=E(long(c
 <div class="ec-ct"><div class="ec-ti">Certificate of Participation</div><div class="ec-ev" dir="auto">${ev}</div>
 <div class="ec-dv"><i></i><b></b><em></em><b></b><i></i></div>
 <div class="ec-p">This certificate is proudly presented to</div>
-<span class="ec-nm" dir="auto">${E(c.name)}</span><div class="ec-nl"></div>${dv?`<span class="ec-nd">${E(dv)}</span>`:''}
+<span class="ec-nm" dir="auto">${E(c.name)}</span>${dv?`<span class="ec-nd" lang="dv" dir="rtl">${E(dv)}</span>`:''}<div class="ec-nl"></div>
 <div class="ec-bt">for taking part in ${ev}, held on ${dt}.</div>
 <div class="ec-tk">Thank you for your effort. We wish you every success!</div>
 <div class="ec-sp"></div>
@@ -67,7 +67,7 @@ const lib=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.
 async function libs(){if(!window.html2canvas)await lib('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');if(!window.jspdf)await lib('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js')}
 let working=false;
 async function makePdf(list,file){if(working)return;working=true;let host;
- try{if(typeof toast==='function')toast(list.length>1?'Preparing '+list.length+' certificates…':'Preparing certificate…');
+ try{if(typeof toast==='function')toast(list.length>1?'Preparing '+list.length+' certificates\u2026':'Preparing certificate\u2026');
   await libs();await lgP;await fonts();
   host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0;width:'+PX+'px';host.innerHTML=list.map(html).join('');document.body.appendChild(host);
   await Promise.all([...host.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));await new Promise(r=>setTimeout(r,60));
@@ -77,7 +77,7 @@ async function makePdf(list,file){if(working)return;working=true;let host;
   pdf.save(file);if(typeof toast==='function')toast('Downloaded '+file)}
  catch(e){console.error(e);if(typeof toast==='function')toast(typeof errText==='function'?errText(e):String(e&&e.message||e),true)}
  finally{if(host)host.remove();working=false}}
-const fname=s=>String(s||'').trim().replace(/[^\wހ-޿]+/g,'-').replace(/^-+|-+$/g,'')||'x';
+const fname=s=>String(s||'').trim().replace(/[^\w\u0780-\u07BF]+/g,'-').replace(/^-+|-+$/g,'')||'x';
 function preview(c,box){const k=Math.min(1,box.clientWidth/PX);box.style.height=Math.ceil(PH*k)+'px';box.innerHTML=`<div style="width:${PX}px;transform-origin:0 0;transform:scale(${k})">${html(c)}</div>`;lgP.then(()=>{box.querySelectorAll('.ec-bd img,.ec-bg img').forEach(i=>i.src=LG)});fonts()}
 window.ECERT={html,makePdf,fname,preview,long,PX,PH};
 })();
