@@ -16,13 +16,13 @@ vHome=function(){const h=_h();if(isAdmin())return h;
  const att=(keep.find(k=>k[0]==='att')||[])[1]||'',cls=(keep.find(k=>k[0]==='cls')||[])[1]||'';
  const d=today(),a=active(),rows=S.att[d]||[],c=k=>rows.filter(x=>x.status===k).length,marked=rows.filter(x=>stu(x.student_id)&&stu(x.student_id).status==='active').length,un=Math.max(0,a.length-marked);
  const lp=S.lp||[],n=s=>lp.filter(p=>p.status===s).length,dr=lp.length-n('approved')-n('pending')-n('rejected');
- const items=(S.items||[]).filter(i=>i.active!==false),ids=new Set(a.map(s=>s.id)),done=(S.marks||[]).filter(m=>m.done&&ids.has(m.student_id)&&items.some(i=>i.id===m.item_id)).length,tot=a.length*items.length,pct=tot?Math.round(done/tot*100):0;
+ const C=window.CL,s1=C?C.stats(1):{done:0,total:0,pct:0},s2=C?C.stats(2):{done:0,total:0,pct:0},ct=s1.total+s2.total,cd=s1.done+s2.done,pct=ct?Math.round(cd/ct*100):0;
  const nm=(me.full_name||'there').split(' ')[0],ph=window.SPH?window.SPH.avatar(me.user_id,64):'';
  return`<div class="thh">${ph}<div><h1>Assalaam Alaikum, ${esc(nm)}</h1><p>${esc(new Date().toLocaleDateString('en',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</p></div></div>`+att+
  `<div class="th">`+
  bar('attendance',ic('check',22),'ok',a.length+' student'+(a.length===1?'':'s'),`<b>Students attendance</b> · Today: ${c('present')} present · ${c('absent')} absent · ${c('late')} late${un?' · '+un+' not marked':''}`,`<div class="bar2"><i style="width:${a.length?Math.round(marked/a.length*100):0}%"></i></div>`)+
  bar('lessons',ic('book',22),n('rejected')?'warn':'info',lp.length+' lesson plan'+(lp.length===1?'':'s'),`<b>Lesson plan</b> · ${n('approved')} approved · ${n('pending')} waiting${n('rejected')?' · '+n('rejected')+' returned':''}${dr?' · '+dr+' draft':''}`)+
- bar('checklist',ic('list',22),'info',pct+'%',`<b>Check lists</b> · ${items.length} goal${items.length===1?'':'s'} · ${done} of ${tot} marked done`,`<div class="bar2"><i style="width:${pct}%"></i></div>`)+
+ bar('checklist',ic('list',22),'info',pct+'%',`<b>Check lists</b> · Semester 1: ${s1.pct}% · Semester 2: ${s2.pct}%`,`<div class="bar2"><i style="width:${pct}%"></i></div>`)+
  `</div>`+cls};
 if(me&&typeof draw==='function')draw();
 })();
