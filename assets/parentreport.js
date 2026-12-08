@@ -15,8 +15,9 @@ function needRB(){if(window.RB2)return Promise.resolve();if(rbP)return rbP;
 /* Home card */
 const MK='<div class="card pad0"><div class="ch" style="padding:16px 16px 6px"><h2>';
 const _vh=vHome;
-vHome=function(){const h=_vh(),k=kid(),l=k?mine():[];if(!l.length)return h;
- const card=`<button class="card" style="display:flex;width:100%;text-align:start;cursor:pointer;color:inherit;font:inherit;border:1px solid var(--line);align-items:center;gap:12px;margin-bottom:12px" data-a="tab" data-t="report"><div class="chip brand" style="flex:none">${ic('book',22)}</div><div class="fl" style="min-width:0"><div class="v" style="font-size:20px;font-weight:700">Report book</div><div class="l mut sm wrap">${esc(semEn(l[0].term))} · ready to view</div></div><span class="mut" style="flex:none">${ic('chev',20)}</span></button>`;
+vHome=function(){let h=_vh();const k=kid();if(!k)return h;const l=mine();
+ h=h.replace('>–</div><div class="l mut sm wrap"><b>Attendance</b>','>Attendance</div><div class="l mut sm wrap"><b>Attendance</b>');
+ const card=`<button class="card" style="display:flex;width:100%;text-align:start;cursor:pointer;color:inherit;font:inherit;border:1px solid var(--line);align-items:center;gap:12px;margin-bottom:12px" data-a="tab" data-t="report"><div class="chip brand" style="flex:none">${ic('book',22)}</div><div class="fl" style="min-width:0"><div class="v" style="font-size:20px;font-weight:700">Report book</div><div class="l mut sm wrap"><b>Report book</b> · ${l.length?esc(semEn(l[0].term))+' · ready to view':'not shared yet'}</div></div><span class="mut" style="flex:none">${ic('chev',20)}</span></button>`;
  const i=h.indexOf(MK);return i<0?h+card:h.slice(0,i)+card+h.slice(i)};
 /* Report book page */
 function vReport(){const k=kid(),l=mine();
