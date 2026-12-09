@@ -4,10 +4,11 @@
 const BTN='width:100%;border:0;background:none;text-align:start;cursor:pointer;color:inherit;font:inherit';
 const low=v=>String(v||'').trim().toLowerCase();
 const teachers=()=>S.profiles.filter(p=>p.role==='teacher'&&p.active);
-const mine=()=>S.classes.filter(c=>c.teacher_id&&me&&c.teacher_id===me.user_id);
+const mine=()=>S.classes.filter(c=>me&&(c.teacher_id===me.user_id||c.teacher2_id===me.user_id));
 const canList=n=>isAdmin()||(n!==''&&mine().some(c=>low(c.name)===low(n)));
 const clsNames=()=>{const m=new Map();S.classes.forEach(c=>m.set(low(c.name),c.name.trim()));S.students.forEach(s=>{const n=(s.class_name||'').trim();if(n&&!m.has(low(n)))m.set(low(n),n)});return[...m.values()].sort((a,b)=>a.localeCompare(b))};
-const teacherOf=n=>{const c=S.classes.find(c=>low(c.name)===low(n));return c&&c.teacher_id?profOf(c.teacher_id):null};
+const tlabel=c=>[c.teacher_id,c.teacher2_id].filter(Boolean).map(id=>{const p=profOf(id);return p&&(p.full_name||p.email)||''}).filter(Boolean).join(' and ')||String(c.teachers_label||'').replace(/ & /g,' and ');
+const teacherOf=n=>{const c=S.classes.find(c=>low(c.name)===low(n));if(!c||!(c.teacher_id||c.teacher2_id))return null;const p=profOf(c.teacher_id||c.teacher2_id)||{};return Object.assign({},p,{full_name:tlabel(c)||p.full_name})};
 const parentName=s=>{const o=typeof ownerOf==='function'?ownerOf(s.id):null;return(o&&o.full_name)||s.mother_name||s.father_name||''};
 const phones=s=>[...new Set([s.mother_phone,s.father_phone].map(v=>String(v||'').trim()).filter(Boolean))].join(' / ');
 const idOf=s=>s.id_card||s.reg_no||'';
@@ -56,8 +57,8 @@ vStudents=function(){const a=active(),left=S.students.filter(s=>s.status!=='acti
 /* ---------- classes page: teachers ---------- */
 function teacherCard(){
   const ts=teachers();
-  return`<div class="card"><div class="ch"><h2>${ic('shield',18)} Class teachers</h2></div><p class="sm mut mt2">Choose the teacher for each class. The teacher then sees that class in their portal.</p>
-  ${S.classes.length?S.classes.map(c=>`<div class="li" style="align-items:center;gap:10px"><div class="fl"><b class="wrap" dir="auto">${esc(c.name)}</b><div class="xs mut">${listFor(c.name).length} student${listFor(c.name).length===1?'':'s'}</div></div><select data-i="cls-teacher" data-id="${c.id}" aria-label="Class teacher for ${esc(c.name)}" style="max-width:55%"><option value="">No teacher</option>${ts.map(p=>`<option value="${p.user_id}" ${c.teacher_id===p.user_id?'selected':''}>${esc(p.full_name||p.email)}</option>`).join('')}</select></div>`).join(''):`<p class="sm mut mt2">Create a class first.</p>`}
+  return`<div class="card"><div class="ch"><h2>${ic('shield',18)} Class teachers</h2></div><p class="sm mut mt2">Choose up to two teachers for each class. Both teachers see that class in their portal, and both names appear as Class teacher in the report book.</p>
+  ${S.classes.length?S.classes.map(c=>`<div class="li" style="align-items:center;gap:10px"><div class="fl"><b class="wrap" dir="auto">${esc(c.name)}</b><div class="xs mut">${listFor(c.name).length} student${listFor(c.name).length===1?'':'s'}</div></div><div style="display:flex;flex-direction:column;gap:6px;max-width:55%;flex:1"><select data-i="cls-teacher" data-id="${c.id}" aria-label="Class teacher for ${esc(c.name)}"><option value="">No teacher</option>${ts.map(p=>`<option value="${p.user_id}" ${c.teacher_id===p.user_id?'selected':''}>${esc(p.full_name||p.email)}</option>`).join('')}</select><select data-i="cls-teacher2" data-id="${c.id}" aria-label="Second class teacher for ${esc(c.name)}"><option value="">No second teacher</option>${ts.map(p=>`<option value="${p.user_id}" ${c.teacher2_id===p.user_id?'selected':''}>${esc(p.full_name||p.email)}</option>`).join('')}</select></div></div>`).join(''):`<p class="sm mut mt2">Create a class first.</p>`}
   ${ts.length?'':`<p class="sm mt2" style="color:var(--warn)">No active teachers yet. Add one in Teachers.</p>`}</div>
   <div class="card"><div class="ch"><h2>${ic('download',18)} Class list</h2></div><p class="sm mut mt2">Student name, class, parent name, phone number, date of birth and ID card number.</p>
   <label class="f mt2" style="margin-bottom:0"><span>Class</span><select data-i="cl-pick"><option value="">All classes</option>${clsNames().map(n=>`<option value="${esc(n)}" ${n===(ui.clpick||'')?'selected':''}>${esc(n)}</option>`).join('')}</select></label>${dlBtns(ui.clpick||'')}</div>`}
@@ -89,7 +90,11 @@ document.addEventListener('change',e=>{const t=e.target,i=t.dataset&&t.dataset.i
   if(i==='scls'){e.stopImmediatePropagation();ui.scls=t.value;const l=$('list');if(l)l.innerHTML=stuList();return}
   if(i==='cl-pick'){e.stopImmediatePropagation();ui.clpick=t.value;return draw()}
   if(i==='cls-teacher'){e.stopImmediatePropagation();const c=S.classes.find(x=>x.id===t.dataset.id);if(!c)return;
-    return guard(async()=>{await must(sb.from('classes').update({teacher_id:t.value||null}).eq('id',c.id));c.teacher_id=t.value||null;toast(t.value?'Class teacher saved':'Class teacher removed')})}
+    if(t.value&&t.value===c.teacher2_id){toast('This teacher is already the second teacher',true);t.value=c.teacher_id||'';return}
+    return guard(async()=>{await must(sb.from('classes').update({teacher_id:t.value||null}).eq('id',c.id));c.teacher_id=t.value||null;c.teachers_label=tlabel(c);toast(t.value?'Class teacher saved':'Class teacher removed')})}
+  if(i==='cls-teacher2'){e.stopImmediatePropagation();const c=S.classes.find(x=>x.id===t.dataset.id);if(!c)return;
+    if(t.value&&t.value===c.teacher_id){toast('Choose a different teacher for the second place',true);t.value=c.teacher2_id||'';return}
+    return guard(async()=>{await must(sb.from('classes').update({teacher2_id:t.value||null}).eq('id',c.id));c.teacher2_id=t.value||null;c.teachers_label=tlabel(c);toast(t.value?'Second teacher saved':'Second teacher removed')})}
 },true);
 if(me&&typeof draw==='function'&&(tab==='students'||tab==='classes'))draw();
 })();

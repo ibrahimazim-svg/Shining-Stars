@@ -54,7 +54,7 @@ const MON=['ޖެނުއަރީ','ފެބްރުއަރީ','މާރިޗު','އޭޕްރ�
 const dvDate=v=>{if(!v)return'–';const [y,m,d]=String(v).slice(0,10).split('-').map(Number);return d+' '+MON[m-1]+' '+y};
 const semEn=t=>String(t||'').replace(/^Term\b/i,'Semester');
 const dvTerm=t=>{const m=/^Term\s*(\d+)\s*(\d{4})?/i.exec(t||'');return m?'ސެމިސްޓަރ '+m[1]+(m[2]?' '+m[2]:''):t};
-const DV={sch:'ޝައިނިންގ ސްޓާރސް ޕްރީ-ސުކޫލް',sub:'ރިޕޯޓް ފޮތް',att:'ހާޒިރީ',pr:'ހާޒިރު',la:'ލަސްވި',ab:'ނުހާޒިރު',days:'ސްކޫލް ދުވަސް',lp:'ދަސްކުރުމުގެ ކުރިއެރުން',sk:'ހުނަރު',none:'ޗެކްލިސްޓް ނެތް',more:'އިތުރު',imp:'އިތުރަށް މަސައްކަތް ކޮށްލަންވީ ބައިތަށް',won:'ދަރިވަރުގެ ކާމިޔާބީ',cm:'ކުލާސް ޓީޗަރުގެ ކޮމެންޓް',ct:'ކުލާސް ޓީޗަރު',pg:'ސަފްޙާ',rep:'ރިޕޯޓް ފޮތް',cls:'ކުލާސް',dob:'އުފަން ތާރީޚް',idc:'އައިޑީ ކާޑު ނަންބަރު',gd:'ބެލެނިވެރިޔާގެ ނަން',ph:'ފޯނު ނަންބަރު'};
+const DV={sch:'ޝައިނިންގ ސްޓާރސް ޕްރީ-ސުކޫލް',sub:'ރިޕޯޓް ފޮތް',att:'ހާޒިރީ',pr:'ހާޒިރު',la:'ލަސްވި',ab:'ނުހާޒިރު',days:'ސްކޫލް ދުވަސް',lp:'ދަސްކުރުމުގެ ކުރިއެރުން',sk:'ހުނަރު',none:'ޗެކްލިސްޓް ނެތް',more:'އިތުރު',imp:'އިތުރަށް މަސައްކަތް ކޮށްލަންވީ ބައިތަށް',won:'ދަރިވަރުގެ ކާމިޔާބީ',cm:'ކުލާސް ޓީޗަރުގެ ކޮމެންޓް',ap:'ތާއީދުކުރީ',ct:'ކުލާސް ޓީޗަރު',pg:'ސަފްޙާ',rep:'ރިޕޯޓް ފޮތް',cls:'ކުލާސް',dob:'އުފަން ތާރީޚް',idc:'އައިޑީ ކާޑު ނަންބަރު',gd:'ބެލެނިވެރިޔާގެ ނަން',ph:'ފޯނު ނަންބަރު'};
 const isDv=d=>(d.snap||{}).lang==='dv';
 /* Dhivehi fonts (Faruma, MV Waheed) are stored as small pieces and joined in the browser */
 const FP={'Faruma':'f0 f1 f2 f3 g0 g1 g2 g3 g4 g5 g6 g7 g8 g9 g10'.split(' '),'MV Waheed':'w0 w1 w2 w3 w4 w5 w6a w6b w7 w8 w9 w10 w11 w12 w13'.split(' ')};
@@ -70,7 +70,8 @@ let COVER='assets/logo.svg';
 const coverP=fetch('assets/logo.svg').then(r=>r.text()).then(t=>new Promise(ok=>{const u=URL.createObjectURL(new Blob([t.replace('width="586" height="552"','width="1400" height="1319"')],{type:'image/svg+xml'})),i=new Image();
 i.onload=()=>{try{const c=document.createElement('canvas');c.width=1400;c.height=1319;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1400,1319);x.drawImage(i,0,0,1400,1319);COVER=c.toDataURL('image/png')}catch(e){console.error(e)}URL.revokeObjectURL(u);ok()};i.onerror=()=>ok();i.src=u})).catch(()=>{});
 const sigOn=d=>{const s=d.snap||{};return s.sig===undefined?!d.id:!!s.sig};
-const tnameOf=d=>((d.snap||{}).teacher||(isDv(d)?TEACHER_DV:TEACHER));
+const clsLabel=d=>{try{if(typeof S==='undefined')return'';const st=stu(d.sid)||{},n=String(st.class_name||'').trim().toLowerCase(),c=S.classes.find(c=>String(c.name||'').trim().toLowerCase()===n);return c&&c.teachers_label?String(c.teachers_label).replace(/ & /g,' and '):''}catch(e){return''}};
+const tnameOf=d=>((d.snap||{}).teacher||clsLabel(d)||'');
 const fromRow=r=>({sid:r.student_id,id:r.id,term:r.term,from:r.from_date,to:r.to_date,snap:r.snapshot||{},effort:r.effort,comment:r.comment||'',next_steps:r.next_steps||''});
 
 function pages(d){return parts(d).join('')}
@@ -90,7 +91,7 @@ ${!dv&&ndv?`<p class="nmdv" dir="rtl" lang="dv">${esc(ndv)}</p>`:''}<p class="nm
 const box=(t,v)=>`<div class="rb2-g"><h3>${t}</h3><div class="rb2-box" dir="auto">${esc(v||'')}</div></div>`;
 const shown=its.slice(0,20);
 const p2=`<section class="rb2${cl}${dv?' p2':''}"${dr}>${head()}<div class="rb2-b">${box(dv?X.imp:'Need to improve',d.next_steps)}${box(dv?X.won:'Student improvements',sn.improve)}${box(dv?X.cm:'Class teacher comment',d.comment)}
-<div class="rb2-sg"><div><div class="rb2-sl">${sigOn(d)?`<img src="${SIG}" alt="">`:''}</div><b dir="auto">${esc(tnameOf(d))}</b><br>${dv?X.ct:'Class teacher'}</div></div></div>${foot(2)}</section>`;
+<div class="rb2-sg"><div><div class="rb2-sl" style="border:0"></div>${dv?X.ct:'Class teacher'}: <b dir="auto">${esc(tnameOf(d))||'–'}</b></div><div><div class="rb2-sl">${sigOn(d)?`<img src="${SIG}" alt="">`:''}</div>${dv?X.ap:'Approved by'}: <b dir="auto">${esc(dv?TEACHER_DV:TEACHER)}</b></div></div></div>${foot(2)}</section>`;
 return [p1,p2]}
 
 async function printHtml(h){await loadFonts();await coverP;const o=document.getElementById('pb');if(o)o.remove();const x=document.createElement('div');x.id='pb';x.innerHTML=h;document.body.appendChild(x);
@@ -117,7 +118,7 @@ const attOf=(sid,from,to)=>all(()=>sb.from('attendance').select('*').eq('student
 const snapOf=(s,att)=>{const c=k=>att.filter(a=>a.status===k).length;return{att:{present:c('present'),absent:c('absent'),late:c('late'),marked:att.length},items:S.items.filter(i=>i.active).map(i=>({title:i.title,done:S.marks.some(m=>m.student_id===s.id&&m.item_id===i.id&&m.done)}))}};
 
 function keep(){const d=ui.rbd,f=document.querySelector('#ov form[data-s=rb-save]');if(!d||!f)return;const v=fm(f);
-d.next_steps=v.next_steps||'';d.comment=v.comment||'';d.snap=Object.assign({},d.snap,{ndv:(v.name_dv||'').trim(),improve:v.improve||'',teacher:(v.tname||'').trim()||TEACHER,sig:v.sig?1:0,lang:v.lang==='dv'?'dv':'en'})}
+d.next_steps=v.next_steps||'';d.comment=v.comment||'';d.snap=Object.assign({},d.snap,{ndv:(v.name_dv||'').trim(),improve:v.improve||'',teacher:(v.tname||'').trim()||clsLabel(d)||'',sig:v.sig?1:0,lang:v.lang==='dv'?'dv':'en'})}
 function sheetHtml(d){const s=stu(d.sid)||{},a=(d.snap||{}).att||{present:0,late:0,absent:0},its=(d.snap||{}).items||[],done=its.filter(i=>i.done).length,sn=d.snap||{},dvOn=isDv(d);
 return`<div class="row nw">${av(s.name,'lg')}<div class="fl"><h2 class="wrap" dir="auto" style="font-size:19px">${esc(s.name)}</h2><div class="mut sm">${esc(semEn(d.term))} · ${esc(fdate(d.from))} – ${esc(fdate(d.to))}</div><div class="mt2">${d.id?badge('Saved','ok'):badge('Not saved yet','warn')}</div></div></div>
 <details class="mt" id="rb2pvd"${ui.rbpv?' open':''} style="margin-bottom:6px"><summary class="btn g blk" style="min-height:42px;cursor:pointer;list-style:none;text-align:center">Preview cover page</summary><div class="rb2-pv" id="rb2pv"><div></div></div></details>
@@ -128,7 +129,7 @@ return`<div class="row nw">${av(s.name,'lg')}<div class="fl"><h2 class="wrap" di
 <label class="f"><span>Student improvements${dvOn?' · '+DV.won:''}</span><textarea name="improve" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(sn.improve||'')}</textarea></label>
 <label class="f"><span>Class teacher comment${dvOn?' · '+DV.cm:''}</span><textarea name="comment" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="600" rows="4">${esc(d.comment||'')}</textarea></label>
 <label class="f"><span>Class teacher</span><input name="tname" dir="auto" maxlength="80" value="${esc(tnameOf(d))}"></label>
-<label class="row nw" style="gap:10px;margin-bottom:14px"><input type="checkbox" name="sig" value="1" ${sigOn(d)?'checked':''} style="width:auto;min-height:0"><span>Add teacher signature (${TEACHER})</span></label>
+<label class="row nw" style="gap:10px;margin-bottom:14px"><input type="checkbox" name="sig" value="1" ${sigOn(d)?'checked':''} style="width:auto;min-height:0"><span>Add signature for Approved by (${TEACHER})</span></label>
 <div class="row"><button class="btn p fl">Save</button><button type="button" class="btn fl" data-a="rb2-dl">${ic('download',16)} Download PDF</button></div>
 <div class="row mt2"><button type="button" class="btn fl" data-a="rb2-print">${ic('file',16)} Print</button>${isAdmin()&&d.id?`<button type="button" class="btn d fl" data-a="rb-del">Delete</button>`:''}</div>
 <button type="button" class="btn g blk mt2" style="min-height:40px;font-size:14px" data-a="close">Close</button></form>`}
