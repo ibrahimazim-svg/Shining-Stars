@@ -11,7 +11,7 @@ const CARD='display:flex;width:100%;text-align:start;cursor:pointer;color:inheri
 const _vh=vHome;
 vHome=function(){const h=_vh(),k=kid();if(!k)return h;
  const a=stat(k,1),b=stat(k,2),t=a.t+b.t,d=a.d+b.d,pct=t?Math.round(d/t*100):0;
- const bar=`<button class="card" style="${CARD};margin-bottom:12px" data-a="tab" data-t="learn"><div class="chip info" style="flex:none">${ic('list',22)}</div><div class="fl" style="min-width:0"><div class="v" style="font-size:20px;font-weight:700">${pct}%</div><div class="l mut sm wrap"><b>Learning progress</b> · Semester 1: ${a.d}/${a.t} · Semester 2: ${b.d}/${b.t}</div><div class="bar2" style="margin-top:8px"><i style="width:${pct}%"></i></div></div><span class="mut" style="flex:none">${ic('chev',20)}</span></button>`;
+ const bar=`<button class="card" style="${CARD};margin-bottom:12px" data-a="tab" data-t="learn"><div class="chip info" style="flex:none">${ic('list',22)}</div><div class="fl" style="min-width:0"><div class="v" style="font-size:20px;font-weight:700">Learning Progress</div><div class="l mut sm wrap"><b>${pct}%</b> · Semester 1: ${a.d}/${a.t} · Semester 2: ${b.d}/${b.t}</div><div class="bar2" style="margin-top:8px"><i style="width:${pct}%"></i></div></div><span class="mut" style="flex:none">${ic('chev',20)}</span></button>`;
  return h.replace(/<button class="card"[^>]*data-t="learn">[\s\S]*?<\/button>/,bar)};
 function vLearn2(){
  const k=kid(),sem=pui.sem||1,x=stat(k,sem),dn=x.l.filter(i=>isDone(k,i)),todo=x.l.filter(i=>!isDone(k,i)),s1=stat(k,1),s2=stat(k,2);
