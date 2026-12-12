@@ -3,7 +3,7 @@
 if(typeof window.stu!=='function')window.stu=id=>P.kids.find(k=>k.id===id);
 P.rbooks=[];
 const _load=load;
-load=async function(){await _load();try{const r=await sb.from('report_books').select('*').order('from_date',{ascending:false});P.rbooks=r.error?[]:(r.data||[])}catch(e){console.error(e);P.rbooks=[]}};
+load=async function(){await _load();try{let r=await sb.rpc('parent_reports');if(r.error)r=await sb.from('report_books').select('*');P.rbooks=r.error?[]:(r.data||[]).slice().sort((a,b)=>String(b.from_date||'').localeCompare(String(a.from_date||'')))}catch(e){console.error(e);P.rbooks=[]}};
 const st=document.createElement('style');
 st.textContent='.rpv{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#f6f6f6}.rpv .rb2{margin:0 0 16px}.rpv>div{transform-origin:0 0}';
 document.head.appendChild(st);
