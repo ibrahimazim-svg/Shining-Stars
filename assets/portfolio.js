@@ -8,8 +8,8 @@ TABS.teacher.splice(Math.max(0,TABS.teacher.findIndex(t=>t[0]==='reports'))+1,0,
 ui.pfc='';ui.pfq='';ui.pfl='en';ui.pfs=null;
 const st=document.createElement('style');
 st.textContent=`.rb2.pf{background:#fff;border:0;border-radius:0;align-items:center;text-align:center}
-.pf-top{position:relative;width:100%;height:104px;color:#fff;padding-top:20px;flex:none}.pf-top b{position:relative;z-index:1}.pf-top svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;transform:scaleY(-1)}
-.pf-top b{display:block;font-size:20px;letter-spacing:.04em;line-height:1.3}
+.pf-top{position:relative;width:100%;height:104px;color:#fff;flex:none}.pf-top svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.pf-top b{position:absolute;left:0;right:0;top:44px;height:56px;z-index:1;display:flex;align-items:center;justify-content:center;font-size:20px;letter-spacing:.04em;line-height:1.3;text-align:center}
 .pf-wv{position:absolute;left:0;bottom:-34px;width:100%;height:36px;display:block}
 .pf-lg{position:relative;flex:none;width:124px;height:117px;margin-top:10px;display:flex;align-items:center;justify-content:center}
 .pf-lg img{width:100%;height:100%;object-fit:contain;display:block}
@@ -42,7 +42,7 @@ function cover(s){const dv=ui.pfl==='dv',T=L[dv?'dv':'en'],nm=(s.name||'').trim(
 ini=nm.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(''),
 fd=v=>{if(!v)return'–';if(!dv)return fdate(v);const [y,m,d]=String(v).slice(0,10).split('-').map(Number);return d+' '+MON[m-1]+' '+y},
 cell=(k,v,ltr)=>`<div><small>${k}</small><span dir="${ltr?'ltr':'auto'}"${ltr&&dv?' style="text-align:right"':''}>${v==null||v===''?'–':esc(v)}</span></div>`;
-return`<section class="rb2 pf${dv?' dv':''}"${dv?' dir="rtl"':''}><div class="pf-top"><b>${dv?SCH_DV:SCH}</b><svg viewBox="0 0 688 104" preserveAspectRatio="none"><path d="M0 22C140 -8 250 48 380 22S590 -10 688 18V104H0Z" fill="#1a1a1a"/><path d="M0 36C150 10 260 58 390 34S600 4 688 30V104H0Z" fill="#D6191F"/></svg></div>
+return`<section class="rb2 pf${dv?' dv':''}"${dv?' dir="rtl"':''}><div class="pf-top"><svg viewBox="0 0 688 104" preserveAspectRatio="none"><path d="M0 22C140 -8 250 48 380 22S590 -10 688 18V104H0Z" fill="#1a1a1a"/><path d="M0 36C150 10 260 58 390 34S600 4 688 30V104H0Z" fill="#D6191F"/></svg><b>${dv?SCH_DV:SCH}</b></div>
 <div class="pf-lg"><img src="${PCOVER}" alt=""></div><h1 class="pf-t">${TITLE_DV}</h1>${dv?'':'<p class="pf-te">PORTFOLIO</p>'}
 <div class="pf-row"><div class="pf-phw">${s.photo?`<img src="${s.photo}" alt="">`:`<div class="pf-ini">${esc(ini)}</div>`}</div></div>
 <div class="pf-n">${ndv?`<div class="d" dir="rtl" lang="dv">${esc(ndv)}</div>`:''}${dv&&ndv?'':`<div class="e" dir="auto">${esc(nm)}</div>`}</div>
@@ -83,6 +83,6 @@ if(a==='pf-all'){const l=pfClass();if(!l.length)return toast('No students',true)
 document.addEventListener('input',e=>{const t=e.target,i=t.dataset&&t.dataset.i;if(i==='pfq'){ui.pfq=t.value;const l=document.getElementById('pflist');if(l)l.innerHTML=list()}
 });
 document.addEventListener('change',e=>{const t=e.target,i=t.dataset&&t.dataset.i;if(!i||i.slice(0,2)!=='pf')return;
-if(i==='pfc'){ui.pfc=t.value;return redraw()}
+if(i==='pfc'){ui.pfl===undefined;ui.pfc=t.value;return redraw()}
 if(i==='pfl'){ui.pfl=t.value==='dv'?'dv':'en';if(document.getElementById('pfpv'))return draw2();return redraw()}});
 })();
