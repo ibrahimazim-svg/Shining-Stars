@@ -97,21 +97,25 @@ return [p1,p2]}
 async function printHtml(h){await loadFonts();await coverP;const o=document.getElementById('pb');if(o)o.remove();const x=document.createElement('div');x.id='pb';x.innerHTML=h;document.body.appendChild(x);
 Promise.all([...x.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>setTimeout(()=>window.print(),80))}
 
-const lib=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Could not load the PDF tools. Check your internet connection and try again.'));document.head.appendChild(s)});
-async function libs(){if(!window.html2canvas)await lib('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');if(!window.jspdf)await lib('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js')}
+const lib1=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('Could not load the PDF tools. Check your internet connection and try again.'))};document.head.appendChild(s)});
+const lib=async src=>{const l=[].concat(src);let e;for(const u of l){try{return await lib1(u)}catch(x){e=x}}throw e};
+async function libs(){if(!window.html2canvas)await lib(['https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js']);if(!window.jspdf)await lib(['https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'])}
 const fname=s=>String(s||'').replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'-').slice(0,60)||'report';
 let working=false;
 async function makePdf(list,file,render){if(working)return;working=true;let host;const per=render?1:2;render=render||pages;
-try{toast('Preparing PDF…');await libs();await coverP;
+try{toast('Preparing PDF…');await coverP;
 host=document.createElement('div');host.id='rbx';host.innerHTML=list.map(render).join('');document.body.appendChild(host);
 await loadFonts();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
 await Promise.all([...host.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
-const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true}),secs=[...host.querySelectorAll('.rb2')];
-for(let i=0;i<secs.length;i++){if(secs.length>per&&i%per===0)toast('Preparing '+(i/per+1)+' of '+secs.length/per+'…');
-const c=await window.html2canvas(secs[i],{scale:3,backgroundColor:'#ffffff',useCORS:true,logging:false});
+const secs=[...host.querySelectorAll('.rb2')],step=(i)=>{if(secs.length>per&&i%per===0)toast('Preparing '+(i/per+1)+' of '+secs.length/per+'…')};
+let done=false;
+try{await libs();const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+for(let i=0;i<secs.length;i++){step(i);const c=await window.html2canvas(secs[i],{scale:3,backgroundColor:'#ffffff',useCORS:true,logging:false});
 if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',14,14,182,268,undefined,'FAST')}
-pdf.save(file);toast('Downloaded '+file)}
-catch(e){console.error(e);if(host)host.remove();host=null;if(/PDF tools/.test(String(e&&e.message))){toast('PDF download is not available right now. Opening the print view: choose Save as PDF.',true);printHtml(list.map(render).join(''))}else toast(errText(e),true)}
+pdf.save(file);done=true}
+catch(e1){console.error('PDF tools',e1);await lib('assets/pdfnative.js');await window.PDFN.make(secs,file,step);done=true}
+if(done)toast('Downloaded '+file)}
+catch(e){console.error(e);if(host)host.remove();host=null;toast('PDF download is not available right now. Opening the print view: choose Save as PDF.',true);try{printHtml(list.map(render).join(''))}catch(x){console.error(x)}}
 finally{if(host)host.remove();working=false}}
 
 const attOf=(sid,from,to)=>all(()=>sb.from('attendance').select('*').eq('student_id',sid).gte('day',from).lte('day',to).order('day'));
