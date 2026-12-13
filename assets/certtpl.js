@@ -78,7 +78,7 @@ const lib=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.
 async function libs(){if(!window.html2canvas)await lib('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');if(!window.jspdf)await lib('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js')}
 let working=false;
 async function makePdf(list,file){if(working)return;working=true;let host;
- try{if(typeof toast==='function')toast(list.length>1?'Preparing '+list.length+' certificates\u2026':'Preparing certificate\u2026');
+ try{if(typeof toast==='function')toast(list.length>1?'Preparing '+list.length+' certificates…':'Preparing certificate…');
   await libs();await lgP;await SSSTAMP.p;await fonts();
   host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0;width:'+PX+'px';host.innerHTML=list.map(html).join('');document.body.appendChild(host);
   await Promise.all([...host.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));await new Promise(r=>setTimeout(r,60));
@@ -88,7 +88,7 @@ async function makePdf(list,file){if(working)return;working=true;let host;
   pdf.save(file);if(typeof toast==='function')toast('Downloaded '+file)}
  catch(e){console.error(e);if(typeof toast==='function')toast(typeof errText==='function'?errText(e):String(e&&e.message||e),true)}
  finally{if(host)host.remove();working=false}}
-const fname=s=>String(s||'').trim().replace(/[^\w\u0780-\u07BF]+/g,'-').replace(/^-+|-+$/g,'')||'x';
+const fname=s=>String(s||'').trim().replace(/[^\wހ-޿]+/g,'-').replace(/^-+|-+$/g,'')||'x';
 function preview(c,box){const k=Math.min(1,box.clientWidth/PX);box.style.height=Math.ceil(PH*k)+'px';box.innerHTML=`<div style="width:${PX}px;transform-origin:0 0;transform:scale(${k})">${html(c)}</div>`;lgP.then(()=>{box.querySelectorAll('.ec-hl img,.ec-lg img,.ec-bg img').forEach(i=>i.src=LG)});SSSTAMP.p.then(()=>{if(SSSTAMP.url)box.querySelectorAll('.ec-sg .m').forEach(m=>m.innerHTML='<img class="ec-st" src="'+SSSTAMP.url+'" alt="">')});fonts()}
 window.ECERT={html,makePdf,fname,preview,long,PX,PH};
 })();
