@@ -45,6 +45,30 @@ st.textContent=`.rb2{box-sizing:border-box;width:182mm;height:268mm;margin:0 aut
 .rb2.dv .rb2-box{font-size:16.5px;line-height:1.75}.rb2.dv .rb2-sk{font-size:14px}.rb2.dv .rb2-stats span{font-size:14px}.rb2.dv .rb2-stats b{font-size:20px}.rb2.dv .rb2-f{font-size:13.5px}.rb2.dv .rb2-sg>div{font-size:15px}
 .rb2.dv .rb2-sg b,.rb2.dv .rb2-stats b{font-weight:400}
 .rb2.dv.p2,.rb2.dv.p2 *{letter-spacing:.07em!important}
+.rb2.n27 .rb2-b{gap:7px;padding:12px 20px}
+.rb2.n27 .rb2-cov{padding-top:12px;gap:0}
+.n27 .yr{margin:2px 0 0;font-size:12px;letter-spacing:.22em;font-weight:700;color:#8a1216}
+.n27 .rb2-cov .phw{margin-top:16px;width:150px;height:150px}.n27 .rb2-cov .ini{font-size:50px;line-height:136px}
+.n27 .rb2-cov .nm{margin-top:10px;font-size:24px}.n27 .rb2-cov .nmdv{margin-top:8px;font-size:30px}
+.n27 .dt4{display:grid;grid-template-columns:19% 31% 19% 31%;width:100%;text-align:start;border:1px solid #d9b3b3;border-radius:6px;overflow:hidden;margin:14px 0 0;font-size:12.5px}
+.n27 .dt4 b{background:#fdf0f0;color:#8a1216;padding:8px 10px;border-bottom:1px solid #ecd0d0;border-inline-end:1px solid #ecd0d0;font-weight:600}
+.n27 .dt4 span{padding:8px 10px;border-bottom:1px solid #ecd0d0;border-inline-end:1px solid #ecd0d0;overflow-wrap:anywhere}
+.n27 .dt4 span.w{grid-column:span 3}
+.n27 .cert27{margin-top:auto;width:100%;font-size:11px;color:#555;text-align:center;border-top:1px dashed #d9b3b3;padding-top:8px}
+.n27 .tb{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid #d9b3b3;border-radius:6px;overflow:hidden}
+.n27 .tb b{background:#D6191F;color:#fff;font-size:10.5px;font-weight:600;text-align:center;padding:5px 3px;border-inline-end:1px solid #fff3;letter-spacing:.02em}
+.n27 .tb span{text-align:center;font-size:16px;font-weight:700;padding:7px 3px;border-inline-end:1px solid #ecd0d0}
+.n27 .tb span:nth-child(n+13){background:#fdf0f0}
+.n27 .tb b:nth-child(7),.n27 .tb span:nth-child(14){border-inline-end:0}
+.n27 .pbar{height:9px;border-radius:5px;background:#f1dede;overflow:hidden;margin:2px 0 5px}.n27 .pbar i{display:block;height:100%;background:#1a7f37}
+.n27 .sk2{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;list-style:none;margin:0;padding:0;font-size:10.8px}.n27 .sk2 li{padding:1px 0;display:flex;gap:6px}.n27 .sk2 .y{color:#1a7f37;font-weight:700}.n27 .sk2 .n{color:#999}
+.n27 .rb2-g{flex:1 1 0}.n27 .rb2-box{min-height:36px;font-size:11.2px;line-height:1.35;padding:5px 9px}
+.n27 .sg3{display:grid;grid-template-columns:1fr 1fr 92px;gap:16px;align-items:end;margin-top:auto;padding-top:2px}
+.n27 .sg3>div{text-align:center;font-size:10.8px}
+.n27 .stamp{width:84px;height:84px;border:2px dashed #c9a3a3;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#b88;font-size:10px;text-align:center;margin:0 auto}
+.n27 .key{border:1px solid #eadada;background:#fdf7f7;border-radius:6px;padding:5px 9px;font-size:10px;color:#555;line-height:1.45}.n27 .key b{color:#8a1216}
+.rb2.dv.n27 .dt4{font-size:15px}.rb2.dv.n27 .dt4 b{font-weight:400}.rb2.dv.n27 .tb b{font-size:12.5px;font-weight:400}.rb2.dv.n27 .tb span{font-size:18px;font-weight:400}
+.rb2.dv.n27 .sk2{font-size:13px}.rb2.dv.n27 .key{font-size:12.5px}.rb2.dv.n27 .sg3>div{font-size:13.5px}.rb2.dv.n27 .stamp{font-size:13px}.rb2.dv.n27 .yr{font-size:15px;letter-spacing:0}.rb2.dv.n27 .rb2-box{font-size:14.5px;line-height:1.6}.rb2.dv.n27 .cert27{font-size:13px}
 @page{size:A4;margin:14mm}
 #rbx{position:fixed;left:-10000px;top:0;width:182mm}
 @media print{.rb2{break-after:page;page-break-after:always;border-radius:0}.rb2:last-child{break-after:auto;page-break-after:auto}}`;
@@ -54,8 +78,10 @@ const MON=['ޖެނުއަރީ','ފެބްރުއަރީ','މާރިޗު','އޭޕްރ�
 const dvDate=v=>{if(!v)return'–';const [y,m,d]=String(v).slice(0,10).split('-').map(Number);return d+' '+MON[m-1]+' '+y};
 const semEn=t=>String(t||'').replace(/^Term\b/i,'Semester');
 const dvTerm=t=>{const m=/^Term\s*(\d+)\s*(\d{4})?/i.exec(t||'');return m?'ސެމިސްޓަރ '+m[1]+(m[2]?' '+m[2]:''):t};
-const DV={sch:'ޝައިނިންގ ސްޓާރސް ޕްރީ-ސުކޫލް',sub:'ރިޕޯޓް ފޮތް',att:'ހާޒިރީ',pr:'ހާޒިރު',la:'ލަސްވި',ab:'ނުހާޒިރު',days:'ސްކޫލް ދުވަސް',lp:'ދަސްކުރުމުގެ ކުރިއެރުން',sk:'ހުނަރު',none:'ޗެކްލިސްޓް ނެތް',more:'އިތުރު',imp:'އިތުރަށް މަސައްކަތް ކޮށްލަންވީ ބައިތަށް',won:'ދަރިވަރުގެ ކާމިޔާބީ',cm:'ކުލާސް ޓީޗަރުގެ ކޮމެންޓް',ap:'ތާއީދުކުރީ',ct:'ކުލާސް ޓީޗަރު',pg:'ސަފްޙާ',rep:'ރިޕޯޓް ފޮތް',cls:'ކުލާސް',dob:'އުފަން ތާރީޚް',idc:'އައިޑީ ކާޑު ނަންބަރު',gd:'ބެލެނިވެރިޔާގެ ނަން',ph:'ފޯނު ނަންބަރު'};
+const DV={sch:'ޝައިނިންގ ސްޓާރސް ޕްރީ-ސުކޫލް',sub:'ރިޕޯޓް ފޮތް',att:'ހާޒިރީ',pr:'ހާޒިރު',la:'ލަސްވި',ab:'ނުހާޒިރު',days:'ސްކޫލް ދުވަސް',lp:'ދަސްކުރުމުގެ ކުރިއެރުން',sk:'ހުނަރު',none:'ޗެކްލިސްޓް ނެތް',more:'އިތުރު',imp:'އިތުރަށް މަސައްކަތް ކޮށްލަންވީ ބައިތަށް',won:'ދަރިވަރުގެ ކާމިޔާބީ',cm:'ކުލާސް ޓީޗަރުގެ ކޮމެންޓް',ap:'ތާއީދުކުރީ',ct:'ކުލާސް ޓީޗަރު',pg:'ސަފްޙާ',rep:'ރިޕޯޓް ފޮތް',cls:'ކުލާސް',dob:'އުފަން ތާރީޚް',idc:'އައިޑީ ކާޑު ނަންބަރު',gd:'ބެލެނިވެރިޔާގެ ނަން',ph:'ފޯނު ނަންބަރު',ht:'އުސްމިން (ސެ.މީ)',wt:'ބަރުދަން (ކ.ގ)',pc:'ހާޒިރީ %',act:'ކޯ-ކަރިކިއުލަރ ހަރަކާތްތައް',gn:'ޖިންސް',rg:'ރަޖިސްޓްރީ ނަންބަރު',ad:'އެޑްރެސް',pri:'ޕްރިންސިޕަލް',stp:'ސްކޫލް މުއްދަރު',yr:'ތައުލީމީ އަހަރު',key:'ރަމްޒު',ach:'ހާސިލްކުރި',wk:'މަސައްކަތް ކުރަނީ',gr:'ގްރޯތް',sp:'ދެ ބައިވަރު ރިކޯޑު',ofc:'މި ރިޕޯޓަކީ ޝައިނިންގ ސްޓާރސް ޕްރީ-ސުކޫލްގެ ރަސްމީ ރިކޯޑެކެވެ.',of:'ގެ',m:'ސްކިލް'};
 const isDv=d=>(d.snap||{}).lang==='dv';
+/* From 2027 the report book uses the new official format (attendance, height, weight, co-curricular activities, signature and stamp) */
+const is27=d=>Number(String(d.from||d.from_date||'').slice(0,4))>=2027||/2027/.test(d.term||'');
 /* Dhivehi fonts (Faruma, MV Waheed) are stored as small pieces and joined in the browser */
 const FP={'Faruma':'f0 f1 f2 f3 g0 g1 g2 g3 g4 g5 g6 g7 g8 g9 g10'.split(' '),'MV Waheed':'w0 w1 w2 w3 w4 w5 w6a w6b w7 w8 w9 w10 w11 w12 w13'.split(' ')};
 let fontsP=null;
@@ -76,6 +102,7 @@ const fromRow=r=>({sid:r.student_id,id:r.id,term:r.term,from:r.from_date,to:r.to
 
 function pages(d){return parts(d).join('')}
 function parts(d){
+if(is27(d))return parts27(d);
 const sn=d.snap||{},s=Object.assign({},sn,stu(d.sid)||{}),a=sn.att||{},its=sn.items||[],done=its.filter(i=>i.done).length;
 const to=d.to<today()?d.to:today(),days=CAL.count(d.from,to),pct=a.marked?Math.round(((a.present||0)+(a.late||0))/a.marked*100):null;
 const ndv=((sn.ndv!==undefined?sn.ndv:s.name_dv)||'').trim(),dv=isDv(d),X=dv?DV:null,fd=dv?dvDate:fdate,tm=dv?dvTerm(d.term):semEn(d.term),cl=dv?' dv':'',dr=dv?' dir="rtl"':'';
@@ -92,6 +119,33 @@ const box=(t,v)=>`<div class="rb2-g"><h3>${t}</h3><div class="rb2-box" dir="auto
 const shown=its.slice(0,20);
 const p2=`<section class="rb2${cl}${dv?' p2':''}"${dr}>${head()}<div class="rb2-b">${box(dv?X.imp:'Need to improve',d.next_steps)}${box(dv?X.won:'Student improvements',sn.improve)}${box(dv?X.cm:'Class teacher comment',d.comment)}
 <div class="rb2-sg"><div><div class="rb2-sl" style="border:0"></div>${dv?X.ct:'Class teacher'}: <b dir="auto">${esc(tnameOf(d))||'–'}</b></div><div><div class="rb2-sl">${sigOn(d)?`<img src="${SIG}" alt="">`:''}</div>${dv?X.ap:'Approved by'}: <b dir="auto">${esc(dv?TEACHER_DV:TEACHER)}</b></div></div></div>${foot(2)}</section>`;
+return [p1,p2]}
+
+function parts27(d){
+const sn=d.snap||{},s=Object.assign({},sn,stu(d.sid)||{}),a=sn.att||{},its=sn.items||[],done=its.filter(i=>i.done).length;
+const to=d.to<today()?d.to:today(),days=CAL.count(d.from,to),pct=a.marked?Math.round(((a.present||0)+(a.late||0))/a.marked*100):null;
+const ndv=((sn.ndv!==undefined?sn.ndv:s.name_dv)||'').trim(),dv=isDv(d),X=dv?DV:null,fd=dv?dvDate:fdate,tm=dv?dvTerm(d.term):semEn(d.term),cl=dv?' dv':'',dr=dv?' dir="rtl"':'';
+const yr=String(d.from||'').slice(0,4);
+const head=()=>`<div class="rb2-h"><img src="${LOGO}" alt=""><div><b>${dv?X.sch:SCHOOL}</b><span>${dv?X.sub:'Student Report Book'}</span></div><div class="r">${esc(tm)}<br>${esc(fd(d.from))} – ${esc(fd(d.to))}</div></div>`;
+const foot=p=>`<div class="rb2-f"><span>${dv?X.sch+' · '+X.rep:SCHOOL+' · Report Book'}</span><span dir="auto">${esc((dv&&ndv)||s.name||'')}</span><span>${dv?X.pg+' '+p+' / 2':'Page '+p+' of 2'}</span></div>`;
+const gd=(s.mother_name||s.father_name||'').trim(),gph=(s.mother_phone||s.father_phone||'').trim(),nmE=(s.name||'').trim(),ini=nmE.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+const c4=(k,v,ltr,wide)=>`<b>${k}</b><span${wide?' class="w"':''} dir="${ltr?'ltr':'auto'}">${v==null||v===''?'–':esc(v)}</span>`;
+const gender=s.gender?(dv?({male:'ފިރިހެން',female:'އަންހެން'}[String(s.gender).toLowerCase()]||s.gender):String(s.gender).replace(/^./,c=>c.toUpperCase())):'';
+const place=[s.address,s.island].filter(Boolean).join(', ');
+const p1=`<section class="rb2 n27${cl}"${dr}>${head()}<div class="rb2-b rb2-cov"><img class="lg" src="${COVER}" alt=""><h1>${dv?X.sub:'STUDENT REPORT BOOK'}</h1><p class="yr">${dv?X.yr+' '+yr:'ACADEMIC YEAR '+yr}</p><p class="tm">${esc(tm)}</p><p class="dt">${esc(fd(d.from))} – ${esc(fd(d.to))}</p><div class="phw">${s.photo?`<img class="ph" src="${s.photo}" alt="">`:`<div class="ini">${esc(ini)}</div>`}</div>
+${!dv&&ndv?`<p class="nmdv" dir="rtl" lang="dv">${esc(ndv)}</p>`:''}<p class="nm" dir="auto">${esc((dv&&ndv)||s.name||'')}</p>
+<div class="dt4">${c4(dv?X.cls:'Class',s.class_name)}${c4(dv?X.rg:'Reg. no.',s.reg_no,1)}${c4(dv?X.idc:'ID card no.',s.id_card,1)}${c4(dv?X.dob:'Date of birth',s.dob?fd(s.dob):'')}${c4(dv?X.gn:'Gender',gender)}${c4(dv?X.pr:'Semester',tm)}${c4(dv?X.gd:'Guardian',gd)}${c4(dv?X.ph:'Phone',gph,1)}${c4(dv?X.ad:'Address',place,0,1)}</div>
+<div class="cert27">${dv?X.ofc:'This report book is an official record of '+SCHOOL+'.'}</div></div>${foot(1)}</section>`;
+const box=(t,v)=>`<div class="rb2-g"><h3>${t}</h3><div class="rb2-box" dir="auto">${esc(v||'')}</div></div>`;
+const num=v=>v==null||String(v).trim()===''?'–':esc(String(v).trim());
+const tb=`<div class="tb"><b>${dv?X.days:'School days'}</b><b>${dv?X.pr:'Present'}</b><b>${dv?X.la:'Late'}</b><b>${dv?X.ab:'Absent'}</b><b>${dv?X.pc:'Attendance %'}</b><b>${dv?X.ht:'Height (cm)'}</b><b>${dv?X.wt:'Weight (kg)'}</b>
+<span>${days}</span><span>${a.marked?a.present||0:'–'}</span><span>${a.marked?a.late||0:'–'}</span><span>${a.marked?a.absent||0:'–'}</span><span>${pct==null?'–':pct+'%'}</span><span>${num(sn.height)}</span><span>${num(sn.weight)}</span></div>`;
+const shown=its.slice(0,20),ratio=its.length?Math.round(done/its.length*100):0;
+const lp=`<div class="rb2-g" style="flex:none"><h3>${dv?X.lp:'Learning progress'} · ${done} / ${its.length}</h3><div class="pbar"><i style="width:${ratio}%"></i></div>${shown.length?`<ul class="sk2">${shown.map(i=>`<li><span class="${i.done?'y':'n'}">${i.done?'✓':'○'}</span><span dir="auto">${esc(i.title)}</span></li>`).join('')}</ul>`:`<div class="mut" style="font-size:11px;color:#888">${dv?X.none:'No checklist'}</div>`}</div>`;
+const p2=`<section class="rb2 n27${cl}${dv?' p2':''}"${dr}>${head()}<div class="rb2-b"><div class="rb2-g" style="flex:none"><h3>${dv?X.att+' · '+X.ht.split(' ')[0]+' · '+X.wt.split(' ')[0]:'Attendance, height and weight'}</h3>${tb}</div>${lp}
+${box(dv?X.act:'Co-curricular activities',sn.act)}${box(dv?X.imp:'Need to improve',d.next_steps)}${box(dv?X.won:'Student improvements',sn.improve)}${box(dv?X.cm:'Class teacher comment',d.comment)}
+<div class="key"><b>${dv?X.key:'Key'}:</b> ✓ ${dv?X.ach:'Achieved'} · ○ ${dv?X.wk:'Working towards'} · ${dv?X.pc:'Attendance %'} = ${dv?'(ހާޒިރު + ލަސްވި) ÷ ފާހަގަކުރި ދުވަސް':'(Present + Late) ÷ days marked'}</div>
+<div class="sg3"><div><div class="rb2-sl" style="border-bottom:1px solid #111"></div>${dv?X.ct:'Class teacher'}: <b dir="auto">${esc(tnameOf(d))||'–'}</b></div><div><div class="rb2-sl">${sigOn(d)?`<img src="${SIG}" alt="">`:''}</div>${dv?X.ap+' ('+X.pri+')':'Approved by (Principal)'}: <b dir="auto">${esc(dv?TEACHER_DV:TEACHER)}</b></div><div><div class="stamp">${dv?X.stp:'School stamp'}</div></div></div></div>${foot(2)}</section>`;
 return [p1,p2]}
 
 async function printHtml(h){await loadFonts();await coverP;const o=document.getElementById('pb');if(o)o.remove();const x=document.createElement('div');x.id='pb';x.innerHTML=h;document.body.appendChild(x);
@@ -122,13 +176,16 @@ const attOf=(sid,from,to)=>all(()=>sb.from('attendance').select('*').eq('student
 const snapOf=(s,att)=>{const c=k=>att.filter(a=>a.status===k).length;return{att:{present:c('present'),absent:c('absent'),late:c('late'),marked:att.length},items:S.items.filter(i=>i.active).map(i=>({title:i.title,done:S.marks.some(m=>m.student_id===s.id&&m.item_id===i.id&&m.done)}))}};
 
 function keep(){const d=ui.rbd,f=document.querySelector('#ov form[data-s=rb-save]');if(!d||!f)return;const v=fm(f);
-d.next_steps=v.next_steps||'';d.comment=v.comment||'';d.snap=Object.assign({},d.snap,{ndv:(v.name_dv||'').trim(),improve:v.improve||'',teacher:(v.tname||'').trim()||clsLabel(d)||'',sig:v.sig?1:0,lang:v.lang==='dv'?'dv':'en'})}
+d.next_steps=v.next_steps||'';d.comment=v.comment||'';d.snap=Object.assign({},d.snap,{ndv:(v.name_dv||'').trim(),improve:v.improve||'',teacher:(v.tname||'').trim()||clsLabel(d)||'',sig:v.sig?1:0,lang:v.lang==='dv'?'dv':'en'},is27(d)?{height:(v.height||'').trim(),weight:(v.weight||'').trim(),act:v.act||''}:{})}
 function sheetHtml(d){const s=stu(d.sid)||{},a=(d.snap||{}).att||{present:0,late:0,absent:0},its=(d.snap||{}).items||[],done=its.filter(i=>i.done).length,sn=d.snap||{},dvOn=isDv(d);
 return`<div class="row nw">${av(s.name,'lg')}<div class="fl"><h2 class="wrap" dir="auto" style="font-size:19px">${esc(s.name)}</h2><div class="mut sm">${esc(semEn(d.term))} · ${esc(fdate(d.from))} – ${esc(fdate(d.to))}</div><div class="mt2">${d.id?badge('Saved','ok'):badge('Not saved yet','warn')}</div></div></div>
 <details class="mt" id="rb2pvd"${ui.rbpv?' open':''} style="margin-bottom:6px"><summary class="btn g blk" style="min-height:42px;cursor:pointer;list-style:none;text-align:center">Preview cover page</summary><div class="rb2-pv" id="rb2pv"><div></div></div></details>
 <form data-s="rb-save" class="mt" novalidate>
 <label class="f"><span>Student name in Dhivehi · ދަރިވަރުގެ ނަން</span><input name="name_dv" dir="rtl" lang="dv" maxlength="120" style="font-family:'Faruma',sans-serif;font-size:19px" value="${esc((sn.ndv!==undefined?sn.ndv:s.name_dv)||'')}"></label>
 <label class="f"><span>Report book language</span><select name="lang" data-i="rblang"><option value="en" ${dvOn?'':'selected'}>English</option><option value="dv" ${dvOn?'selected':''}>ދިވެހި (Dhivehi)</option></select></label>
+${is27(d)?`<div class="row nw" style="gap:10px"><label class="f fl"><span>Height (cm)</span><input name="height" inputmode="decimal" maxlength="6" value="${esc(sn.height||'')}"></label><label class="f fl"><span>Weight (kg)</span><input name="weight" inputmode="decimal" maxlength="6" value="${esc(sn.weight||'')}"></label></div>
+<div class="mut sm" style="margin:-4px 0 10px">Attendance ${a.marked?`: ${a.present||0} present, ${a.late||0} late, ${a.absent||0} absent`:': none marked yet'}. <button type="button" class="btn g" style="min-height:32px;padding:0 10px;font-size:13px" data-a="rb2-refresh">Refresh attendance</button></div>
+<label class="f"><span>Co-curricular activities${dvOn?' · '+DV.act:''}</span><textarea name="act" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="400" rows="3">${esc(sn.act||'')}</textarea></label>`:''}
 <label class="f"><span>Need to improve${dvOn?' · '+DV.imp:''}</span><textarea name="next_steps" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(d.next_steps||'')}</textarea></label>
 <label class="f"><span>Student improvements${dvOn?' · '+DV.won:''}</span><textarea name="improve" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="450" rows="3">${esc(sn.improve||'')}</textarea></label>
 <label class="f"><span>Class teacher comment${dvOn?' · '+DV.cm:''}</span><textarea name="comment" dir="auto" ${dvOn?'style="font-family:\'Faruma\',sans-serif;font-size:17px"':''} maxlength="600" rows="4">${esc(d.comment||'')}</textarea></label>
