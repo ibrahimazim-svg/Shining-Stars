@@ -1,8 +1,8 @@
-/* Academic calendar 2026 (Ministry of Education, Republic of Maldives, tentative 10.08.2025). Shared by staff and parent portals. */
+/* Academic calendar 2026 (Ministry of Education, Republic of Maldives, tentative 10.08.2025) and a tentative 2027 calendar built on the same pattern. Shared by staff and parent portals. */
 (function(w){
-const TERMS=[{name:'Term 1 2026',from:'2026-01-25',to:'2026-07-16',open:'2026-01-27'},{name:'Term 2 2026',from:'2026-08-02',to:'2026-12-17',open:'2026-08-02'}];
-const SCHOOL=[['2026-01-27','2026-07-16'],['2026-08-02','2026-12-17'],['2027-01-17','2027-01-31']];
-const COVER=['2026-01-01','2027-01-31'];
+const TERMS=[{name:'Term 1 2026',from:'2026-01-25',to:'2026-07-16',open:'2026-01-27'},{name:'Term 2 2026',from:'2026-08-02',to:'2026-12-17',open:'2026-08-02'},{name:'Term 1 2027',from:'2027-01-17',to:'2027-07-15',open:'2027-01-17'},{name:'Term 2 2027',from:'2027-08-01',to:'2027-12-16',open:'2027-08-01'}];
+const SCHOOL=[['2026-01-27','2026-07-16'],['2026-08-02','2026-12-17'],['2027-01-17','2027-07-15'],['2027-08-01','2027-12-16']];
+const COVER=['2026-01-01','2027-12-31'];
 const EV=[
 ['2026-01-01','2026-01-01','holiday','New Year 2026'],
 ['2026-01-25','2026-01-25','staff','Teachers’ Reporting Day'],
@@ -45,7 +45,38 @@ const EV=[
 ['2026-12-18','2027-01-12','break','Second Term Holidays'],
 ['2027-01-01','2027-01-01','holiday','New Year 2027'],
 ['2027-01-13','2027-01-13','staff','Teachers’ Reporting Day 2027'],
-['2027-01-17','2027-01-17','milestone','Beginning of Academic Year 2027']
+['2027-01-17','2027-01-17','milestone','Beginning of Academic Year 2027'],
+['2027-02-08','2027-02-08','holiday','First of Ramadan (expected)'],
+['2027-02-21','2027-02-27','pd','Professional Development Days'],
+['2027-02-28','2027-03-09','holiday','Last 10 days of Ramadan'],
+['2027-03-10','2027-03-10','holiday','Eid-al-Fitr (expected)'],
+['2027-03-11','2027-03-12','holiday','Eid-al-Fitr holidays'],
+['2027-05-01','2027-05-01','holiday','Labour Day'],
+['2027-05-10','2027-05-10','half','Children’s Day (half day)'],
+['2027-05-16','2027-05-22','break','First Term Mid-Break'],
+['2027-05-16','2027-05-16','holiday','Hajj Day (expected)'],
+['2027-05-17','2027-05-17','holiday','Eid-al-Adha (expected)'],
+['2027-05-18','2027-05-19','holiday','Eid-al-Adha holidays'],
+['2027-05-16','2027-06-14','info','School Transfer Period 1'],
+['2027-06-06','2027-06-06','holiday','Islamic New Year 1449 (expected)'],
+['2027-06-29','2027-07-08','exam','First Term Exam'],
+['2027-07-11','2027-07-15','prep','Report preparation'],
+['2027-07-15','2027-07-15','milestone','End of First Term 2027'],
+['2027-07-16','2027-07-31','break','First Term Holidays'],
+['2027-07-26','2027-07-26','holiday','Independence Day'],
+['2027-08-01','2027-08-01','milestone','Beginning of Second Term 2027'],
+['2027-08-14','2027-08-14','holiday','National Day'],
+['2027-08-15','2027-08-15','holiday','Prophet Muhammad’s (PBUH) Birthday (expected)'],
+['2027-09-12','2027-09-18','break','Second Term Mid-Break'],
+['2027-09-13','2027-09-13','holiday','The Day Maldives Embraced Islam'],
+['2027-10-05','2027-10-05','half','Teachers’ Day (half day)'],
+['2027-10-17','2027-11-16','info','School Transfer Period 2'],
+['2027-11-03','2027-11-03','holiday','Victory Day'],
+['2027-11-11','2027-11-11','holiday','Republic Day'],
+['2027-11-30','2027-12-09','exam','Second Term Exam'],
+['2027-12-12','2027-12-16','prep','Report preparation'],
+['2027-12-16','2027-12-16','milestone','End of Second Term 2027'],
+['2027-12-17','2027-12-31','break','Second Term Holidays']
 ].map(e=>({from:e[0],to:e[1],type:e[2],label:e[3]}));
 const NOSCHOOL=['holiday','break','pd'],PRI={holiday:0,break:1,pd:2,half:3,exam:4,prep:5,milestone:6,staff:7,info:8};
 const TYPES={holiday:['Public holiday','bad'],break:['No school','ok'],pd:['No school (staff PD)','warn'],half:['Half day','warn'],exam:['Exam period','info'],prep:['Report preparation','info'],milestone:['Term date','brand'],staff:['Staff only',''],info:['Notice',''],school:['School day','ok'],weekend:['Weekend',''],unknown:['','']};
@@ -89,8 +120,8 @@ w.CAL={TERMS,EV,day,on,count,term,upcoming,add,iso,monthHtml,monthEvents,legend,
 card(today,n){const {d,t}=status(today),ups=upcoming(today,n||4);
 const prog=t?Math.round(count(t.from,today<t.to?today:t.to)/count(t.from,t.to)*100):null;
 return`<div class="card"><div class="ch"><h2>Academic calendar</h2>${badge(d.type)}</div>
-<p class="sm"><b>Today:</b> ${esc(d.school===null?'Outside the 2026 calendar':d.label)}</p>${t?`<p class="xs mut mt2">${esc(t.name)} · ${prog}% of school days done</p><div class="bar2 mt2"><i style="width:${prog}%"></i></div>`:`<p class="xs mut mt2">Between terms</p>`}
+<p class="sm"><b>Today:</b> ${esc(d.school===null?'Outside the school calendar':d.label)}</p>${t?`<p class="xs mut mt2">${esc(t.name)} · ${prog}% of school days done</p><div class="bar2 mt2"><i style="width:${prog}%"></i></div>`:`<p class="xs mut mt2">Between terms</p>`}
 <div class="mt">${ups.map(e=>evRow(e,today)).join('')}</div></div>`},
 view(m,today){const ev=monthEvents(m);
-return`<div class="card">${monthHtml(m,today)}<div class="lgs">${legend()}</div></div><div class="card pad0">${ev.length?ev.map(e=>evRow(e,today)).join(''):'<div class="empty"><b>No events this month</b></div>'}</div><p class="xs mut" style="text-align:center;margin:12px 0">Source: Ministry of Education academic calendar 2026 (tentative, 10.08.2025). The school may announce changes.</p>`}};
+return`<div class="card">${monthHtml(m,today)}<div class="lgs">${legend()}</div></div><div class="card pad0">${ev.length?ev.map(e=>evRow(e,today)).join(''):'<div class="empty"><b>No events this month</b></div>'}</div><p class="xs mut" style="text-align:center;margin:12px 0">Source: Ministry of Education academic calendar 2026 (tentative, 10.08.2025). The 2027 dates are tentative and follow the same pattern. The school may announce changes.</p>`}};
 })(window);

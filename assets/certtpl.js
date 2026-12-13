@@ -34,8 +34,17 @@ st.textContent=`.ec{position:relative;box-sizing:border-box;background:#f6f7fb;c
 .ec-sl.d{height:40px;font:700 21px/1 'Barlow Condensed','Public Sans',Arial,sans-serif;letter-spacing:.02em;color:#1c2033;text-transform:none;padding-bottom:6px}
 .ec-sg .n{display:block;font:700 24px/1.1 'Barlow Condensed','Public Sans',Arial,sans-serif;letter-spacing:.02em;color:#1c2033;text-transform:none;margin-bottom:3px}
 .ec-sg .r{text-align:end}.ec-sg .r .ec-sl{justify-content:flex-end}
-.ec-sg .m{flex:0 0 auto;padding:0 10px}.ec-sg .m .ec-lg{width:78px;height:78px;background:#1d1214;border-radius:6px;display:flex;align-items:center;justify-content:center}.ec-sg .m .ec-lg img{width:60px;height:56px;object-fit:contain;display:block}`;
+.ec-sg .m{flex:0 0 auto;padding:0 10px}.ec-sg .m .ec-st{width:112px;height:112px;display:block;margin-bottom:-6px}.ec-sg .m .ec-lg{width:78px;height:78px;background:#1d1214;border-radius:6px;display:flex;align-items:center;justify-content:center}.ec-sg .m .ec-lg img{width:60px;height:56px;object-fit:contain;display:block}`;
 document.head.appendChild(st);
+if(!window.SSSTAMP){const o={url:'',p:null};window.SSSTAMP=o;
+o.p=fetch('assets/logo.svg').then(r=>r.text()).then(t=>new Promise(ok=>{const u=URL.createObjectURL(new Blob([t.replace('width="586" height="552"','width="600" height="565"')],{type:'image/svg+xml'})),i=new Image();
+i.onload=()=>{try{const N=520,C=N/2,INK='#1f3f9e',c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.strokeStyle=INK;x.fillStyle=INK;
+x.lineWidth=12;x.beginPath();x.arc(C,C,C-12,0,7);x.stroke();x.lineWidth=4;x.beginPath();x.arc(C,C,C-92,0,7);x.stroke();
+const ring=(txt,down,r,fs)=>{x.save();x.font='700 '+fs+'px "Public Sans",Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';const ls=4,ws=[...txt].map(ch=>x.measureText(ch).width+ls),tot=ws.reduce((a,b)=>a+b,0)/r;let acc=-tot/2;x.translate(C,C);
+ [...txt].forEach((ch,k)=>{const a=acc+ws[k]/2/r;acc+=ws[k]/r;x.save();x.rotate(down?-a:a);x.translate(0,down?r+fs*0.08:-r);x.fillText(ch,0,0);x.restore()});x.restore()};
+ring('SHINING STARS PRE-SCHOOL',false,C-54,40);ring('OFFICIAL SCHOOL STAMP',true,C-54,34);
+const w=250,h=Math.round(w*565/600),lc=document.createElement('canvas');lc.width=w;lc.height=h;const lx=lc.getContext('2d');lx.drawImage(i,0,0,w,h);lx.globalCompositeOperation='source-in';lx.fillStyle=INK;lx.fillRect(0,0,w,h);
+x.drawImage(lc,C-w/2,C-h/2);o.url=c.toDataURL('image/png')}catch(e){console.error(e)}URL.revokeObjectURL(u);ok()};i.onerror=()=>ok();i.src=u})).catch(()=>{})}
 let LG='assets/logo.svg';
 const lgP=fetch('assets/logo.svg').then(r=>r.text()).then(t=>new Promise(ok=>{const u=URL.createObjectURL(new Blob([t.replace('width="586" height="552"','width="1000" height="942"')],{type:'image/svg+xml'})),i=new Image();
 i.onload=()=>{try{const c=document.createElement('canvas');c.width=1000;c.height=942;c.getContext('2d').drawImage(i,0,0,1000,942);LG=c.toDataURL('image/png')}catch(e){console.error(e)}URL.revokeObjectURL(u);ok()};i.onerror=()=>ok();i.src=u})).catch(()=>{});
@@ -53,7 +62,7 @@ function html(c){const dv=String(c.name_dv||'').trim(),ev=E(c.event),dt=E(long(c
 <div class="ec-tk">Thank you for your effort. We wish you every success!</div>
 <div class="ec-sp"></div>
 <div class="ec-sg"><div><div class="ec-sl d">${dt}</div>Date issued</div>
-<div class="m"><div class="ec-lg"><img src="${LG}" alt=""></div></div>
+<div class="m">${SSSTAMP.url?`<img class="ec-st" src="${SSSTAMP.url}" alt="">`:`<div class="ec-lg"><img src="${LG}" alt=""></div>`}</div>
 <div class="r"><div class="ec-sl"><img src="${SIG}" alt=""></div><span class="n">${E(c.teacher||'Aminath Wasma')}</span>Teacher</div></div></div>
 </div></section>`}
 const FP={'Faruma':'f0 f1 f2 f3 g0 g1 g2 g3 g4 g5 g6 g7 g8 g9 g10'.split(' '),'MV Waheed':'w0 w1 w2 w3 w4 w5 w6a w6b w7 w8 w9 w10 w11 w12 w13'.split(' ')};
@@ -70,7 +79,7 @@ async function libs(){if(!window.html2canvas)await lib('https://cdn.jsdelivr.net
 let working=false;
 async function makePdf(list,file){if(working)return;working=true;let host;
  try{if(typeof toast==='function')toast(list.length>1?'Preparing '+list.length+' certificates\u2026':'Preparing certificate\u2026');
-  await libs();await lgP;await fonts();
+  await libs();await lgP;await SSSTAMP.p;await fonts();
   host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0;width:'+PX+'px';host.innerHTML=list.map(html).join('');document.body.appendChild(host);
   await Promise.all([...host.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));await new Promise(r=>setTimeout(r,60));
   const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'landscape',compress:true}),secs=[...host.querySelectorAll('.ec')];
@@ -80,6 +89,6 @@ async function makePdf(list,file){if(working)return;working=true;let host;
  catch(e){console.error(e);if(typeof toast==='function')toast(typeof errText==='function'?errText(e):String(e&&e.message||e),true)}
  finally{if(host)host.remove();working=false}}
 const fname=s=>String(s||'').trim().replace(/[^\w\u0780-\u07BF]+/g,'-').replace(/^-+|-+$/g,'')||'x';
-function preview(c,box){const k=Math.min(1,box.clientWidth/PX);box.style.height=Math.ceil(PH*k)+'px';box.innerHTML=`<div style="width:${PX}px;transform-origin:0 0;transform:scale(${k})">${html(c)}</div>`;lgP.then(()=>{box.querySelectorAll('.ec-hl img,.ec-lg img,.ec-bg img').forEach(i=>i.src=LG)});fonts()}
+function preview(c,box){const k=Math.min(1,box.clientWidth/PX);box.style.height=Math.ceil(PH*k)+'px';box.innerHTML=`<div style="width:${PX}px;transform-origin:0 0;transform:scale(${k})">${html(c)}</div>`;lgP.then(()=>{box.querySelectorAll('.ec-hl img,.ec-lg img,.ec-bg img').forEach(i=>i.src=LG)});SSSTAMP.p.then(()=>{if(SSSTAMP.url)box.querySelectorAll('.ec-sg .m').forEach(m=>m.innerHTML='<img class="ec-st" src="'+SSSTAMP.url+'" alt="">')});fonts()}
 window.ECERT={html,makePdf,fname,preview,long,PX,PH};
 })();

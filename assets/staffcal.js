@@ -13,12 +13,12 @@ if(d.school===null||(d.school&&d.type==='school'))return h;
 const b=`<div class="msg ${d.school?'info':'warn'}" role="status">${ic('calendar',16)} <b>${esc(fdate(ui.day))}:</b> ${esc(d.label)}${d.school?'':' — not a school day.'}</div>`;
 const k='<div class="card">',i=h.indexOf(k);return i<0?h:h.slice(0,i)+b+h.slice(i)};
 function vCal(){
-const m=ui.calm,[y,n]=m.split('-').map(Number),mv=d=>{const x=new Date(y,n-1+d,1);return x.getFullYear()+'-'+pad(x.getMonth()+1)},lo='2026-01',hi='2027-01';
-return head('Academic calendar','Ministry of Education 2026 (tentative)')+
+const m=ui.calm,[y,n]=m.split('-').map(Number),mv=d=>{const x=new Date(y,n-1+d,1);return x.getFullYear()+'-'+pad(x.getMonth()+1)},lo='2026-01',hi='2027-12';
+return head('Academic calendar','Ministry of Education 2026 · 2027 tentative')+
 `<div class="card"><div class="row sp nw"><button class="btn s" data-a="calm" data-v="${mv(-1)}" aria-label="Previous month" ${m<=lo?'disabled':''}>${ic('back',16)}</button><b>${monthName(m)}</b><button class="btn s" data-a="calm" data-v="${mv(1)}" aria-label="Next month" ${m>=hi?'disabled':''}>${ic('chev',16)}</button></div><div class="mt">${CAL.monthHtml(m,today())}</div><div class="lgs">${CAL.legend()}</div></div>`+
 `<div class="card pad0">${CAL.monthEvents(m).map(e=>CAL.evRow(e,today())).join('')||empty('calendar','No events this month')}</div>`+
 `<div class="card"><div class="ch"><h2>Terms</h2></div>${CAL.TERMS.map(t=>`<div class="li"><div class="fl"><b>${esc(t.name)}</b><div class="xs mut">${esc(fdate(t.from))} – ${esc(fdate(t.to))}</div></div><span class="sm mut">${CAL.count(t.from,t.to)} school days</span></div>`).join('')}</div>`+
-`<p class="xs mut" style="text-align:center;margin:12px 0">Source: Ministry of Education academic calendar 2026 (tentative, 10.08.2025). Changes announced by the Ministry apply.</p>`}
+`<p class="xs mut" style="text-align:center;margin:12px 0">Source: Ministry of Education academic calendar 2026 (tentative, 10.08.2025). The 2027 dates follow the same pattern and are tentative: Islamic holidays are expected dates and will be updated when the Ministry publishes the 2027 calendar.</p>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;
 if(t.dataset.a==='calm'){ui.calm=t.dataset.v;redraw()}},false);
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a="all-present"]');if(!t||t.__ok)return;const d=CAL.day(ui.day);if(d.school!==false)return;
